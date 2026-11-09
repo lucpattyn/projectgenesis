@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "question": "Does the bounded batch runner reproduce matched control and birth-runway outcomes across a cycle boundary? This is an infrastructure pilot, not independent validation of survival benefits.",
+  "primaryMetric": "bondTicks",
+  "groups": [
+    {
+      "block": "screening",
+      "ticks": 1200,
+      "treatments": [
+        {
+          "id": "control",
+          "planned": 3,
+          "completed": 1,
+          "failed": 0,
+          "missing": 2,
+          "means": {
+            "bondTicks": 64342,
+            "finalBonds": 78,
+            "totalDeaths": 53,
+            "starvationDeaths": 9,
+            "ageDeaths": 44,
+            "births": 86,
+            "longestLineageTicks": 743,
+            "lineagesOutlivingFounders": 2,
+            "longestMotifTicks": 433,
+            "operatingExpense": 42118.28777083797,
+            "pantryFed": 89.46779184131523,
+            "pantryBondFuel": 216.09184761726848
+          }
+        },
+        {
+          "id": "runway",
+          "planned": 3,
+          "completed": 0,
+          "failed": 0,
+          "missing": 3,
+          "means": {
+            "bondTicks": null,
+            "finalBonds": null,
+            "totalDeaths": null,
+            "starvationDeaths": null,
+            "ageDeaths": null,
+            "births": null,
+            "longestLineageTicks": null,
+            "lineagesOutlivingFounders": null,
+            "longestMotifTicks": null,
+            "operatingExpense": null,
+            "pantryFed": null,
+            "pantryBondFuel": null
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "treatment": "runway",
+          "control": "control",
+          "direction": "treatment minus control",
+          "missingSeeds": [
+            160104,
+            160121,
+            160138
+          ],
+          "metrics": {
+            "bondTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "finalBonds": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "totalDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "starvationDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "ageDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "births": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "longestLineageTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "lineagesOutlivingFounders": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "longestMotifTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "operatingExpense": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "pantryFed": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "pantryBondFuel": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "unrequestedBlocks": [
+    "validation"
+  ],
+  "warning": "Seeds are the paired units, not ticks, motifs or workers. Screening and validation are separate. Percentile bootstrap intervals (2000 fixed-RNG resamples) are descriptive, especially at small n; no multiple-comparison correction or general survival/intelligence claim. Missing/failed runs are explicit; no unpaired imputation. Runtime costs are not electrical energy."
+}

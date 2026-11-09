@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "400d7e8c0591211a0d565e3ae71b3d7aa59febd7dfb3f8fcb857fb0ad9725303",
+  "sourceHash": "039aa251550e17bd056d0560a6603fb7803c91c0fa55ce2d2790f568b20a1ebd",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "runway-infrastructure-pilot",
+    "question": "Does the bounded batch runner reproduce matched control and birth-runway outcomes across a cycle boundary? This is an infrastructure pilot, not independent validation of survival benefits.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      1200
+    ],
+    "seedBlocks": {
+      "screening": [
+        160104,
+        160121,
+        160138
+      ],
+      "validation": [
+        782113,
+        982451
+      ]
+    },
+    "control": "control",
+    "primaryMetric": "bondTicks",
+    "treatments": [
+      {
+        "id": "control",
+        "overrides": {}
+      },
+      {
+        "id": "runway",
+        "overrides": {
+          "bond.reproductionRunway.enabled": true,
+          "bond.reproductionRunway.horizonTicks": 60
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 2,
+      "maxJobSeconds": 900,
+      "workerHeapMb": 384
+    }
+  },
+  "requestedBlocks": [
+    "screening"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-11-09T11:39:18.551Z",
+      "workers": 2,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 6,
+      "identity": {
+        "sourceHash": "039aa251550e17bd056d0560a6603fb7803c91c0fa55ce2d2790f568b20a1ebd",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "c2f367ba0f752edacbf1221fd701368e36ec229f",
+        "branch": "codex/genesis-consolidation",
+        "dirtyStatus": "M research-results/guided-image-memory-task.json\n?? REINCARNATION_DEPLOYMENT_HANDOFF.md"
+      },
+      "finishedAt": "2026-11-09T11:41:10.867Z",
+      "completed": 6,
+      "failed": 0,
+      "cancelled": false
+    },
+    {
+      "startedAt": "2026-11-09T11:42:27.322Z",
+      "workers": 1,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 0,
+      "identity": {
+        "sourceHash": "039aa251550e17bd056d0560a6603fb7803c91c0fa55ce2d2790f568b20a1ebd",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "c2f367ba0f752edacbf1221fd701368e36ec229f",
+        "branch": "codex/genesis-consolidation",
+        "dirtyStatus": "M research-results/guided-image-memory-task.json\n?? REINCARNATION_DEPLOYMENT_HANDOFF.md\n?? research-results/batch-pilot-2026-11-09/"
+      },
+      "finishedAt": "2026-11-09T11:42:27.357Z",
+      "completed": 0,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}

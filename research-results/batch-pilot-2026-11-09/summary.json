@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "question": "Does the bounded batch runner reproduce matched control and birth-runway outcomes across a cycle boundary? This is an infrastructure pilot, not independent validation of survival benefits.",
+  "primaryMetric": "bondTicks",
+  "groups": [
+    {
+      "block": "screening",
+      "ticks": 1200,
+      "treatments": [
+        {
+          "id": "control",
+          "planned": 3,
+          "completed": 3,
+          "failed": 0,
+          "missing": 0,
+          "means": {
+            "bondTicks": 46212,
+            "finalBonds": 64.66666666666667,
+            "totalDeaths": 42.333333333333336,
+            "starvationDeaths": 8,
+            "ageDeaths": 34.333333333333336,
+            "births": 58,
+            "longestLineageTicks": 771.6666666666666,
+            "lineagesOutlivingFounders": 1,
+            "longestMotifTicks": 452.3333333333333,
+            "operatingExpense": 35132.10243418567,
+            "pantryFed": 77.52540344446358,
+            "pantryBondFuel": 135.08368164966836
+          }
+        },
+        {
+          "id": "runway",
+          "planned": 3,
+          "completed": 3,
+          "failed": 0,
+          "missing": 0,
+          "means": {
+            "bondTicks": 46222,
+            "finalBonds": 65.33333333333333,
+            "totalDeaths": 42.333333333333336,
+            "starvationDeaths": 8,
+            "ageDeaths": 34.333333333333336,
+            "births": 59,
+            "longestLineageTicks": 771.6666666666666,
+            "lineagesOutlivingFounders": 1,
+            "longestMotifTicks": 452.3333333333333,
+            "operatingExpense": 35145.03356708328,
+            "pantryFed": 77.52540344446358,
+            "pantryBondFuel": 135.16504080411013
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "treatment": "runway",
+          "control": "control",
+          "direction": "treatment minus control",
+          "missingSeeds": [],
+          "metrics": {
+            "bondTicks": {
+              "n": 3,
+              "meanDifference": 10,
+              "bootstrap95": [
+                0,
+                30
+              ]
+            },
+            "finalBonds": {
+              "n": 3,
+              "meanDifference": 0.6666666666666666,
+              "bootstrap95": [
+                0,
+                2
+              ]
+            },
+            "totalDeaths": {
+              "n": 3,
+              "meanDifference": 0,
+              "bootstrap95": [
+                0,
+                0
+              ]
+            },
+            "starvationDeaths": {
+              "n": 3,
+              "meanDifference": 0,
+              "bootstrap95": [
+                0,
+                0
+              ]
+            },
+            "ageDeaths": {
+              "n": 3,
+              "meanDifference": 0,
+              "bootstrap95": [
+                0,
+                0
+              ]
+            },
+            "births": {
+              "n": 3,
+              "meanDifference": 1,
+              "bootstrap95": [
+                0,
+                3
+              ]
+            },
+            "longestLineageTicks": {
+              "n": 3,
+              "meanDifference": 0,
+              "bootstrap95": [
+                0,
+                0
+              ]
+            },
+            "lineagesOutlivingFounders": {
+              "n": 3,
+              "meanDifference": 0,
+              "bootstrap95": [
+                0,
+                0
+              ]
+            },
+            "longestMotifTicks": {
+              "n": 3,
+              "meanDifference": 0,
+              "bootstrap95": [
+                0,
+                0
+              ]
+            },
+            "operatingExpense": {
+              "n": 3,
+              "meanDifference": 12.931132897603675,
+              "bootstrap95": [
+                0,
+                38.793398692811024
+              ]
+            },
+            "pantryFed": {
+              "n": 3,
+              "meanDifference": 0,
+              "bootstrap95": [
+                0,
+                0
+              ]
+            },
+            "pantryBondFuel": {
+              "n": 3,
+              "meanDifference": 0.08135915444176096,
+              "bootstrap95": [
+                0,
+                0.2440774633252829
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "unrequestedBlocks": [
+    "validation"
+  ],
+  "warning": "Seeds are the paired units, not ticks, motifs or workers. Screening and validation are separate. Percentile bootstrap intervals (2000 fixed-RNG resamples) are descriptive, especially at small n; no multiple-comparison correction or general survival/intelligence claim. Missing/failed runs are explicit; no unpaired imputation. Runtime costs are not electrical energy."
+}

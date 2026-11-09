@@ -46,7 +46,7 @@ Completed results are not re-executed or rewritten. Interrupted active jobs rest
 
 Ctrl+C requests cancellation, terminates active workers and preserves completed results. A lock permits one runner per output directory. After an abrupt crash, `--recover-lock` can remove a recognized local lock only if its owner PID is no longer alive. Never use concurrent recovery attempts. A live, foreign-host, unknown or malformed lock requires operator inspection; the harness does not kill another process or delete its results. Retain failed/corrupt files for diagnosis instead of using destructive cleanup.
 
-Resource limits include worker concurrency, a per-job wall timeout and worker old-generation heap limits. These are not OS-wide memory/RSS caps. Worker exits, exceptions and timeouts are recorded as failures; disk/provenance errors stop the batch. Atomic files are synced before rename; filesystem/power-loss guarantees depend on the host. Back up important studies separately.
+Resource limits include worker concurrency, a per-job wall timeout and worker old-generation heap limits. These are not OS-wide memory/RSS caps. There is no overall disk quota in this first harness: estimate large study sizes and monitor storage. Worker exits, exceptions and timeouts are recorded as failures; disk/provenance errors stop the batch. Atomic files are synced before rename; filesystem/power-loss guarantees depend on the host. Back up important studies separately.
 
 ## Determinism and measurement
 
@@ -76,4 +76,24 @@ Three development seeds are not strong validation; even 30 is not a magic thresh
 
 `test/batch-runner.mjs` covers schema/parameter validation, typed state/alias identity, short/long prefix parity, observer non-intervention, serial/parallel equality, completed-job resume/no rewrites, held-out blocks, result tampering, explicit failed-job retry, cancellation/resume, live/stale locks, real worker timeouts and structural founder-death/split/merge fixtures.
 
-The small pilot and its measured results will be recorded below after execution. Do not infer that templates have run. The next stage is the separately controlled local-messaging experiment, not automatic parameter tuning or deployment.
+## Measured infrastructure pilot
+
+Code commit: `c2f367ba0f752edacbf1221fd701368e36ec229f`, Node `v24.14.1`, source fingerprint `039aa251550e17bd056d0560a6603fb7803c91c0fa55ce2d2790f568b20a1ebd`.
+
+Six 1,200-tick jobs completed using two workers (7,200 ticks, no failures), each crossing a 1,000-tick cycle boundary. Re-invoking the same study with one worker executed zero jobs and skipped all six completed results. A separate fresh one-worker execution of seed 160104/control (another 1,200 ticks) matched its parallel counterpart's full deterministic outcome and final-state digests exactly. Its directory intentionally remains a one-job verification subset, not a second complete study.
+
+| Seed | Control / runway final bonds | Control / runway bond-ticks | Hunger deaths, both | Longest lineage, both | Founder-outliving lineages, both |
+|---|---:|---:|---:|---:|---:|
+|160104|78 / 80|64,342 / 64,372|9|743|2|
+|160121|67 / 67|44,577 / 44,577|10|931|1|
+|160138|49 / 49|29,717 / 29,717|5|641|0|
+
+Paired runway-minus-control mean bond-time difference: +10 bond-ticks, descriptive bootstrap interval [0,30], n=3. Mean final-bond difference: +0.67, interval [0,2]. Starvation difference: 0 on each seed. This short reused-seed pilot establishes **no meaningful survival improvement** and does not contradict the earlier mixed 2,000-tick results. The [0,0] bootstrap interval on hunger means identical observed differences here, not proof of equal future behavior.
+
+The observer recorded continuing groups whose original founders had all actually died in two seeds. For example, a seed-160121 lineage started at global elapsed tick 270, had lost all its founders by tick 919, and was still tracked at the 1,200-tick endpoint (931 observed ticks). These are definition-dependent, right-censored observations of the existing ecology—not independent replicates, permanent identity, new messaging or indefinite species survival. Both treatments showed the same events.
+
+Maximum recorded pantry ledger residual: approximately `8.74e-12`; circulation-loss residual: approximately `5.12e-12`, below the `1e-6` assertion tolerance. These checks cover those flows, not every possible legacy subsidy/accounting path.
+
+Raw pilot: `research-results/batch-pilot-2026-11-09/`. Fresh serial verification: `research-results/batch-pilot-serial-check-2026-11-09/`. The verification record in the main pilot directory identifies the matching digests. Runtime cost records are retained, but no parallel speedup or energy saving is claimed: jobs ran under different contention/JIT conditions, including other verification work.
+
+`npm run test:batch` passed. Stage 1's `npm run test:consolidation` also passed after adding the harness. Held-out seeds, the 30-seed template and the 10,000-tick soak template were **not run**. The next stage is the separately controlled local-messaging experiment, not automatic parameter tuning or deployment.

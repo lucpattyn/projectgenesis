@@ -1,0 +1,23 @@
+{
+  "purpose": "Infrastructure verification, not an additional independent ecological replicate",
+  "codeCommit": "c2f367ba0f752edacbf1221fd701368e36ec229f",
+  "sourceHash": "039aa251550e17bd056d0560a6603fb7803c91c0fa55ce2d2790f568b20a1ebd",
+  "pilotJobsCompleted": 6,
+  "pilotTicks": 7200,
+  "pilotWorkers": 2,
+  "resumeWorkers": 1,
+  "resumeJobsExecuted": 0,
+  "resumeJobsSkipped": 6,
+  "freshSerialVerification": {
+    "directory": "../batch-pilot-serial-check-2026-11-09",
+    "jobId": "a75545127b83e93a436cd77a63322c9a7673a8da1fdfd5992a5b1625ed6611b1",
+    "seed": 160104,
+    "treatment": "control",
+    "ticks": 1200,
+    "outcomeDigest": "f97397a01ffed6208068c887e0617cc91dfc81ea88929fda238acf7e0f3facd1",
+    "finalStateDigest": "c2775e535a49209cd7b3d8d2bec99acf727473dcfce6969a2b87ee5f0f0227bd",
+    "exactMatch": true
+  },
+  "notExecuted": ["held-out validation", "30-seed screen", "10000-tick soak"],
+  "tests": ["npm run test:batch", "npm run test:consolidation"]
+}

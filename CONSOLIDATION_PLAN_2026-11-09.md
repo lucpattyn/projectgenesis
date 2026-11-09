@@ -18,7 +18,7 @@ Acceptance: deterministic resume and crash recovery tests; existing release/pari
 
 Result: new checkpoint/viewer/process-restart tests passed, including independent environmental RNG, actual grown-structure carry, corrupt-file recovery and saved-preset precedence. Existing release/accounting/rendering/speed-parity suite passed. The 250-tick fixture went from 780,629 raw full-state bytes to 376,892 viewer bytes, or 41,396 viewer+gzip bytes (full+gzip: 65,389). See `CHECKPOINTS_AND_VIEWER_2026-11-09.md`. No CPU/energy-saving or biological improvement claim. Stages 3–5 remain unimplemented.
 
-## 2. Reusable multi-seed evaluation — implemented, pilot pending
+## 2. Reusable multi-seed evaluation — implemented and verified
 
 - Build a bounded worker/process pool around independent seeded simulations. Never parallelize one world's mutable tick across workers in the first implementation.
 - One manifest declares treatments, seed blocks, tick horizons, parameter values and research question. Record code identity, run configuration, costs, failed runs and raw results.
@@ -27,7 +27,7 @@ Result: new checkpoint/viewer/process-restart tests passed, including independen
 
 Acceptance: worker-count invariance, restart/resume of completed batch jobs without duplicate runs, deterministic results and an honest small pilot before costly validation.
 
-The harness and regression tests are implemented; see `MULTI_SEED_RUNNER_2026-11-09.md`. Tests verify worker-count/prefix identity, observer non-intervention, resume, explicit failure/retry/cancellation, locks/timeouts and founder-death/ambiguous lineage handling. A six-job development-seed pilot is the remaining measurement gate. Templates for 30-seed screens and 10,000-tick soaks exist but are not yet executed.
+The harness and regression tests passed; see `MULTI_SEED_RUNNER_2026-11-09.md`. Tests verify worker-count/prefix identity, observer non-intervention, resume, explicit failure/retry/cancellation, locks/timeouts and founder-death/ambiguous lineage handling. A six-job 1,200-tick development-seed pilot completed without failures; re-invocation skipped all six. A fresh serial 1,200-tick run matched its parallel counterpart's complete deterministic outcome. The pilot showed no meaningful reproduction-policy survival improvement, but detected founder-outliving continuity under the observer definition in two seeds. Held-out validation, the 30-seed screen and the 10,000-tick soak are not yet executed. Stage 3 messaging is next and remains unimplemented.
 
 ## 3. Narrow messaging experiment
 
