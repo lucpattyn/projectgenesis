@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "local-messaging-first-screen",
+  "question": "Do genuine paid demand messages and reverse-path edible food delivery improve useful delivery and survival relative to local-only and shuffled reports, without the centralized hunger gradient? No reinforcement is added.",
+  "profile": "adaptive-foraging",
+  "cycleTicks": 1000,
+  "sampleEvery": 250,
+  "horizons": [2000],
+  "seedBlocks": {"screening": [160104,160121,160138], "validation": [782113,982451]},
+  "control": "local-only",
+  "primaryMetric": "starvationDeaths",
+  "treatments": [
+    {"id":"reference","overrides":{"bond.localMessaging.mode":"reference"}},
+    {"id":"local-only","overrides":{"bond.localMessaging.mode":"local-only"}},
+    {"id":"real","overrides":{"bond.localMessaging.mode":"real"}},
+    {"id":"shuffled","overrides":{"bond.localMessaging.mode":"shuffled"}}
+  ],
+  "resources": {"maxWorkers":2,"maxJobSeconds":1200,"workerHeapMb":512}
+}

@@ -428,6 +428,8 @@ function syncControls(snapshot) {
     if(morphology?.enabled) colonyStatus.textContent=`${morphology.name??'Adaptive world'} · ${morphology.demoPhase??'custom field'} · ${morphology.colonies??0} colonies · largest ${morphology.largestComponent??0} members · ${morphology.moves??0} shape moves · ${morphology.renewalBirths??0} renewal births${morphology.resourcePatches?` · ${morphology.resourcePatches.relocations} patch shifts · ${morphology.genomeTypes??1} genome types`:''}`;
     const organismHarvest=snapshot.bonding?.organismHarvest;
     const circulation=snapshot.bonding?.loopCirculation;
+    const messaging=snapshot.bonding?.localMessaging;
+    if(messaging&&messaging.mode!=='reference')colonyStatus.textContent+=` · comm ${messaging.mode}: ${messaging.sent??0} hops · used ${(messaging.usefulConsumed??0).toFixed(1)} · cost ${(messaging.communicationCost??0).toFixed(2)}`;
     if(circulation?.enabled)colonyStatus.textContent+=` · fast loops ${circulation.compartments?.length??0} · circulated ${(circulation.delivered??0).toFixed(1)}`;
     if(organismHarvest?.enabled)colonyStatus.textContent+=` · harvested ${(organismHarvest.delivered??0).toFixed(1)} energy / ${organismHarvest.contacts??0} contacts`;
     const pantry=snapshot.bonding?.foodPantries;

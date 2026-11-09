@@ -7,6 +7,7 @@ import {pantrySnapshot,closedLoops} from '../simulation/food-pantries.js';
 import {applyOverrides,digest} from './batch-manifest.mjs';
 import {BatchObserver} from './batch-observer.mjs';
 import {simulationStateDigest} from './batch-state.mjs';
+import {messageSnapshot,validateMessaging} from '../simulation/local-messaging.js';
 
 const sum=object=>Object.values(object??{}).reduce((a,b)=>a+b,0);
 const deaths=sim=>sim.energyEconomics.deaths;
@@ -23,12 +24,16 @@ export function runJob(job,{onFinal}={}) {
     applyOverrides(sim.config,job.overrides);
     const controller=new ReincarnationController({seed:job.seed,cycleTicks:job.cycleTicks,adaptiveMorphologyEnabled:true});
     controller.applyRecipe(sim,controller.chooseRecipe());sim.stop();
+    validateMessaging(sim);
     const initialConfig=structuredClone(sim.config),rows=[],cycles=[];
     const metrics={bondTicks:0,totalDeaths:0,deathsByCause:{},starvationDeaths:0,ageDeaths:0,births:0,pantryFed:0,pantryBondFuel:0,
-      operatingExpense:0,energyLoss:0,maxPantryResidual:0,maxCirculationResidual:0};
+      operatingExpense:0,energyLoss:0,maxPantryResidual:0,maxCirculationResidual:0,maxCargoResidual:0,
+      messagesSent:0,communicationCost:0,cargoCommitted:0,messageArrived:0,messageUseful:0,messageFulfilled:0};
     let opening=pantrySnapshot(sim).stored??0,peakHeap=process.memoryUsage().heapUsed;
     function check() {
       const p=pantrySnapshot(sim),c=sim.loopCirculationStats;
+      const msg=messageSnapshot(sim);metrics.maxCargoResidual=Math.max(metrics.maxCargoResidual,Math.abs(msg.residual));
+      assert.ok(Math.abs(msg.residual)<1e-6,'Message cargo ledger mismatch');
       if(p.enabled) {
         const residual=opening+p.deposited-p.stored-p.memberDelivered-p.bondDelivered-p.transferLoss-p.spoiled-p.deathLost;
         metrics.maxPantryResidual=Math.max(metrics.maxPantryResidual,Math.abs(residual));
@@ -42,7 +47,7 @@ export function runJob(job,{onFinal}={}) {
     }
     observer.observe(sim,0,closedLoops(sim));
     for(let elapsed=1;elapsed<=job.ticks;elapsed++) {
-      const before={deaths:{...deaths(sim)},deathCount:sim.deaths,births:sim.births,pantry:{...sim.pantryStats},
+      const before={deaths:{...deaths(sim)},deathCount:sim.deaths,births:sim.births,pantry:{...sim.pantryStats},message:messageSnapshot(sim),
         expenses:sum(sim.energyEconomics.expenses),loss:sum(sim.energyEconomics.losses),alive:observer.alive(sim)};
       sim.step();observer.noteDeaths(before.alive,observer.alive(sim));
       assert.ok(sim.organisms.every(m=>Number.isFinite(m.energy)&&m.energy>=0),'Invalid organism energy');
@@ -57,17 +62,20 @@ export function runJob(job,{onFinal}={}) {
       metrics.pantryBondFuel+=(p.bondDelivered??0)-(before.pantry.bondDelivered??0);
       metrics.operatingExpense+=sum(sim.energyEconomics.expenses)-before.expenses;
       metrics.energyLoss+=sum(sim.energyEconomics.losses)-before.loss;
+      const msg=messageSnapshot(sim);
+      for(const [metric,key] of Object.entries({messagesSent:'sent',communicationCost:'communicationCost',cargoCommitted:'committed',
+        messageArrived:'arrived',messageUseful:'usefulConsumed',messageFulfilled:'fulfilled'}))metrics[metric]+=(msg[key]??0)-(before.message[key]??0);
       observer.observe(sim,elapsed,closedLoops(sim));
       if(elapsed%job.sampleEvery===0||sim.simulationTicks===job.cycleTicks||elapsed===job.ticks) {
         check();peakHeap=Math.max(peakHeap,process.memoryUsage().heapUsed);
         rows.push({elapsed,cycle:controller.cycle,tick:sim.simulationTicks,population:sim.organisms.length,bonds:sim.bonds.size,
           bondTicks:metrics.bondTicks,starvationDeaths:metrics.starvationDeaths,births:metrics.births,
-          stateDigest:stateHash(sim,controller)});
+          messagesSent:metrics.messagesSent,messageUseful:metrics.messageUseful,communicationCost:metrics.communicationCost,stateDigest:stateHash(sim,controller)});
       }
       if(elapsed<job.ticks&&sim.simulationTicks>=job.cycleTicks) {
-        check();const outgoing=controller.score(sim);
+        check();const outgoing=controller.score(sim),outgoingMessages=messageSnapshot(sim);
         controller.observe(sim);sim.stop();
-        cycles.push({elapsed,outgoing,carry:structuredClone(controller.lastCarry),recipe:structuredClone(controller.recipe)});
+        cycles.push({elapsed,outgoing,messages:outgoingMessages,carry:structuredClone(controller.lastCarry),recipe:structuredClone(controller.recipe)});
         opening=pantrySnapshot(sim).stored??0;
         // Carry preserves private observation IDs. Cycle removal is NOT counted
         // as physical death; observe the remapped surviving graph immediately.
@@ -77,7 +85,7 @@ export function runJob(job,{onFinal}={}) {
     check();
     const outcome={...metrics,...observer.summary(),finalPopulation:sim.organisms.length,finalBonds:sim.bonds.size,
       finalCycle:controller.cycle,finalTick:sim.simulationTicks,initialConfig,finalConfig:structuredClone(sim.config),
-      rows,cycles,finalStateDigest:stateHash(sim,controller)};
+      rows,cycles,finalMessages:messageSnapshot(sim),finalStateDigest:stateHash(sim,controller)};
     const cpu=cpuStart?process.threadCpuUsage(cpuStart):null;
     onFinal?.(sim,controller); // Optional in-process verification hook; no worker message can supply code.
     return {outcome,outcomeDigest:digest(outcome),cost:{wallMs:performance.now()-started,

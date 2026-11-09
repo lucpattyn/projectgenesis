@@ -11,9 +11,11 @@ const booleanPaths=['bond.foodPantries.enabled','bond.foodPantries.adaptiveReuse
  'bond.adaptiveMorphology.learningEnabled','bond.adaptiveMorphology.renewalEnabled'];
 const numericPaths={'bond.reproductionRunway.horizonTicks':[1,500],
  'bond.foodPantries.savingsFraction':[0,1],'bond.loopCirculation.efficiency':[0.01,1]};
+const enumPaths={'bond.localMessaging.mode':['reference','local-only','real','shuffled']};
 export function applyOverrides(config,overrides={}) {
   for(const [path,value] of Object.entries(overrides)) {
-    if(booleanPaths.includes(path)){if(typeof value!=='boolean')throw new Error(`Boolean required: ${path}`);}
+    if(enumPaths[path]){if(!enumPaths[path].includes(value))throw new Error(`Invalid mode: ${path}`);}
+    else if(booleanPaths.includes(path)){if(typeof value!=='boolean')throw new Error(`Boolean required: ${path}`);}
     else if(numericPaths[path]) {
       const [min,max]=numericPaths[path];
       if(typeof value!=='number'||!Number.isFinite(value)||value<min||value>max)throw new Error(`Invalid value: ${path}`);
@@ -51,6 +53,7 @@ export function validateManifest(input) {
     // Validate the allowlist without needing to construct a world.
     for(const [path,value] of Object.entries(treatment.overrides)) {
       if(booleanPaths.includes(path)&&typeof value==='boolean')continue;
+      if(enumPaths[path]?.includes(value))continue;
       const bounds=numericPaths[path];
       if(bounds&&typeof value==='number'&&Number.isFinite(value)&&value>=bounds[0]&&value<=bounds[1])continue;
       throw new Error(`Invalid treatment parameter: ${path}`);

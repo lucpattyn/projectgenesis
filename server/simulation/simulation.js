@@ -12,6 +12,7 @@ import { shareFreshHarvest } from "./harvest-member-support.js";
 import { prepareFoodPantries, storeHarvest, loseDeadPantry, pantrySnapshot, settlePantryMaintenance } from './food-pantries.js';
 import {harvestPassingOrganisms} from './organism-harvest.js';
 import {reproductionRunway,recordRunwayBirth} from './reproduction-runway.js';
+import {resetLocalMessaging,messageSnapshot} from './local-messaging.js';
 import {prepareLoopCirculation,applyLoopCirculation,noteUsefulClosure} from './loop-circulation.js';
 import { prepareAdaptiveMorphology, applyMorphologyEnvironment, fieldAt, localResourceValue, foragingNeed } from "./adaptive-morphology.js";
 import { World } from "./world.js";
@@ -1723,6 +1724,7 @@ export class Simulation {
   }
 
   reset() {
+    resetLocalMessaging(this);
     this.reproductionRunwayBirths=[];this.reproductionRunwayDenied=0;
     this.loopCirculationStats=null;this.loopCirculationPlan=[];this.loopCirculationMembers=new Set();
     this.loopCirculationLast=[];this.loopCirculationAppliedTick=null;this.loopClosureContext=null;
@@ -4934,6 +4936,7 @@ export class Simulation {
       signal: { ...this.config.signal },
       bonding: {
         ...this.config.bond,
+        localMessaging:{...this.config.bond.localMessaging,...messageSnapshot(this)},
         reproductionRunway:{...this.config.bond.reproductionRunway,denied:this.reproductionRunwayDenied??0},
         loopCirculation:{...this.config.bond.loopCirculation,...this.loopCirculationStats,compartments:this.loopCirculationLast??[]},
         organismHarvest: {...this.config.bond.organismHarvest, ...this.organismHarvestStats,

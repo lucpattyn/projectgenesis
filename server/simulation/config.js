@@ -417,6 +417,14 @@ export const BASE_CONFIG = {
       maximumMealFraction: 0.25,
       efficiency: 0.98
     },
+    localMessaging: {
+      mode: 'reference',
+      hopCost: 0.01,
+      hopLimit: 6,
+      lifetimeTicks: 32,
+      cooldownTicks: 16,
+      sendsPerTick: 2
+    },
     foodPantries: {
       enabled: false,
       reliableReservesEnabled: false,

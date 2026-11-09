@@ -1,10 +1,9 @@
 // Local, paid food inventories. A loop is a shelter/visual compartment, not a
 // global wallet: every stored unit belongs to a living boundary member.
-const COLORS=['GREEN','BLUE','RED'];
-const stock=member=>(member.foodPantry??={GREEN:0,BLUE:0,RED:0});
-const total=values=>COLORS.reduce((sum,color)=>sum+(values?.[color]??0),0);
+import {COLORS,stock,total,cargoTotal,storedTotal,stats,loss,operatingTarget,foodMarker,
+ localPantryMode,remainingBandwidth,spendBandwidth} from './pantry-inventory.js';
+import {processLocalMessaging} from './local-messaging.js';
 export const pantriesEnabled=sim=>Boolean(sim.config.bond.adaptiveMorphology?.enabled && sim.config.bond.foodPantries?.enabled);
-const stats=sim=>(sim.pantryStats??={deposited:0,overflowSaved:0,surplusSaved:0,memberDelivered:0,bondDelivered:0,lateBondDelivered:0,spoiled:0,transferLoss:0,deathLost:0,routed:0,demandRouted:0,routingTransfers:0,anticipatoryDelivered:0,foodBondRescues:0});
 
 function canonical(ids) {
  const minimum=Math.min(...ids),index=ids.indexOf(minimum);
@@ -63,9 +62,6 @@ export function closedLoops(sim) {
  return result.sort((a,b)=>a.area-b.area || a.key.localeCompare(b.key));
 }
 
-function loss(sim,key,amount) {
- sim.energyEconomics.losses[key]=(sim.energyEconomics.losses[key]??0)+amount;
-}
 
 function pantryNetwork(sim) {
  const members=new Map(sim.organisms.filter(member=>member.alive).map(member=>[member.id,member]));
@@ -86,17 +82,6 @@ function pantryNetwork(sim) {
  return {members,neighbors,edges,distance};
 }
 
-function operatingTarget(sim,member) {
- const immediate=Math.min(sim.config.bond.supportThreshold,2*Math.max(0,member.lastOperatingExpense??0));
- return sim.config.bond.foodPantries.adaptiveReuseEnabled && (member.pantryEnergyTrend??0)<-1e-9
-  ? Math.max(immediate,sim.config.bond.supportThreshold) : immediate;
-}
-
-function foodMarker(sim,from,to,amount,color,kind) {
- if(sim.headlessObservationMode || amount<=.01 || (sim.pantryMarkersThisTick??0)>=8)return;
- sim.pantryMarkersThisTick=(sim.pantryMarkersThisTick??0)+1;
- sim.energyTransfers.push({fromId:from.id,toId:to.id,amount,resource:color,kind,ttl:6});
-}
 
 function pantryDemandDistances(sim,network) {
  const {members,neighbors,edges}=network,requested=new Set();
@@ -122,14 +107,15 @@ function routePantryFood(sim,network) {
  const {members,neighbors,distance}=network,policy=sim.config.bond.foodPantries,s=stats(sim);
  // Snapshot sending budgets: new arrivals cannot travel a second hop now.
  const budgets=new Map([...members].map(([id,member])=>[id,{...stock(member)}]));
- const demand=policy.reliableReservesEnabled?pantryDemandDistances(sim,network):new Map();
+ const local=localPantryMode(sim);
+ const demand=policy.reliableReservesEnabled&&!local?pantryDemandDistances(sim,network):new Map();
  const capacity=sim.config.organism.foodEnergy*policy.capacityMealsPerMember;
  for(const donor of members.values()) {
   const towardNeed=demand.has(donor.id),gradient=towardNeed?demand:distance;
   const hops=gradient.get(donor.id);if(hops===undefined || hops===0)continue;
   const destinations=neighbors.get(donor.id).filter(member=>gradient.get(member.id)<hops)
    .sort((a,b)=>total(stock(a))-total(stock(b)) || a.id-b.id);
-  let bandwidth=policy.transferPerTick;
+  let bandwidth=local?remainingBandwidth(sim,donor):policy.transferPerTick;
   for(const receiver of destinations)for(const color of COLORS) {
    const pouch=stock(donor),destination=stock(receiver),efficiency=sim.config.bond.adaptiveMorphology.flowEfficiency;
    if(efficiency<=0)continue;
@@ -137,10 +123,11 @@ function routePantryFood(sim,network) {
    const edible=pouch.GREEN+pouch.BLUE;
    const available=color==='RED'?pouch.RED:Math.min(pouch[color],Math.max(0,edible-ownNeed));
    const amount=Math.max(0,Math.min(budgets.get(donor.id)[color],available,bandwidth,
-    (capacity-total(destination))/efficiency));
+    (capacity-storedTotal(receiver))/efficiency));
    if(!amount)continue;
    pouch[color]-=amount;budgets.get(donor.id)[color]-=amount;bandwidth-=amount;
    destination[color]+=amount*efficiency;s.routed+=amount*efficiency;s.routingTransfers++;
+   if(local)spendBandwidth(sim,donor,amount);
    if(towardNeed)s.demandRouted+=amount*efficiency;
    s.transferLoss+=amount*(1-efficiency);loss(sim,'pantryTransfer',amount*(1-efficiency));
    foodMarker(sim,donor,receiver,amount*efficiency,color,'pantry-routing');
@@ -174,6 +161,7 @@ export function prepareFoodPantries(sim) {
  if(!pantriesEnabled(sim))return;
  const policy=sim.config.bond.foodPantries,s=stats(sim);
  sim.pantryMarkersThisTick=0;
+ if(localPantryMode(sim)){sim.pantryOutboundThisTick=new Map();sim.messageMarkersThisTick=0;}
  const network=pantryNetwork(sim),{members,neighbors,edges}=network;
  if(policy.adaptiveReuseEnabled)for(const member of members.values()) {
   const change=member.energy-(member.pantryPreviousEnergy??member.energy);
@@ -194,7 +182,9 @@ export function prepareFoodPantries(sim) {
     const pouch=stock(donor),available=policy.adaptiveReuseEnabled
      ? Math.min(pouch[color],Math.max(0,pouch.GREEN+pouch.BLUE-donorNeed))
      : Math.max(0,pouch[color]-donorNeed);
-    const withdrawn=Math.min(available,need/efficiency);if(withdrawn<=0)continue;
+    const withdrawn=Math.min(available,need/efficiency,
+      localPantryMode(sim)&&donor!==member?remainingBandwidth(sim,donor):Infinity);if(withdrawn<=0)continue;
+    if(localPantryMode(sim)&&donor!==member)spendBandwidth(sim,donor,withdrawn);
     pouch[color]-=withdrawn;member.energy+=withdrawn*efficiency;need-=withdrawn*efficiency;
     s.memberDelivered+=withdrawn*efficiency;s.transferLoss+=withdrawn*(1-efficiency);
     if(target>2*(member.lastOperatingExpense??0))s.anticipatoryDelivered+=withdrawn*efficiency;
@@ -233,7 +223,7 @@ export function prepareFoodPantries(sim) {
    }
   }
  }
- if(policy.adaptiveReuseEnabled)routePantryFood(sim,network);
+ if(policy.adaptiveReuseEnabled){processLocalMessaging(sim,network);routePantryFood(sim,network);}
  for(const member of members.values())member.pantryPreviousEnergy=member.energy;
 }
 
@@ -244,7 +234,7 @@ export function storeHarvest(sim,member,result) {
   : !closedLoops(sim).some(loop=>loop.memberIds.includes(member.id)))return;
  const policy=sim.config.bond.foodPantries,pouch=stock(member),s=stats(sim);
  const capacity=sim.config.organism.foodEnergy*policy.capacityMealsPerMember;
- let room=Math.max(0,capacity-total(pouch));
+ let room=Math.max(0,capacity-storedTotal(member));
  const overflow=Math.min(room,result.overflowEnergy??0,result.consumedEnergy);
  if(overflow>0) {
   result.overflowEnergy-=overflow;result.energyFlow.losses.capacityOverflow-=overflow;
@@ -262,9 +252,11 @@ export function storeHarvest(sim,member,result) {
 }
 
 export function loseDeadPantry(sim,member) {
- const amount=total(member.foodPantry);if(!amount)return;
+ const cargo=cargoTotal(member),amount=storedTotal(member);if(!amount)return;
+ if(sim.localMessagingStats)sim.localMessagingStats.cargoDeathLost+=cargo;
  stats(sim).deathLost+=amount;loss(sim,'pantryDeath',amount);
  member.foodPantry={GREEN:0,BLUE:0,RED:0};
+ if(member.messageCargo)member.messageCargo=[];
 }
 
 export function pantrySnapshot(sim) {
@@ -276,13 +268,18 @@ export function pantrySnapshot(sim) {
    if(assigned.has(id))continue;assigned.add(id);
    const pouch=members.get(id)?.foodPantry;
    for(const color of COLORS)contents[color]+=pouch?.[color]??0;
+   for(const entry of members.get(id)?.messageCargo??[])contents[entry.color]+=entry.amount;
   }
   return {...loop,contents};
  });
- const loose=[...members.values()].filter(member=>!assigned.has(member.id)&&total(member.foodPantry)>0.01)
-  .map(member=>({id:member.id,x:member.x,y:member.y,contents:{...member.foodPantry}}));
+ const loose=[...members.values()].filter(member=>!assigned.has(member.id)&&storedTotal(member)>0.01)
+  .map(member=>{const contents={...member.foodPantry};for(const entry of member.messageCargo??[])contents[entry.color]=(contents[entry.color]??0)+entry.amount;
+    return {id:member.id,x:member.x,y:member.y,contents};});
  const contents={GREEN:0,BLUE:0,RED:0};
- for(const member of members.values())for(const color of COLORS)contents[color]+=member.foodPantry?.[color]??0;
+ for(const member of members.values()) {
+  for(const color of COLORS)contents[color]+=member.foodPantry?.[color]??0;
+  for(const entry of member.messageCargo??[])contents[entry.color]+=entry.amount;
+ }
  return {enabled:true,...stats(sim),contents,stored:total(contents),chambers,loose,
   stockedChambers:chambers.filter(chamber=>COLORS.some(color=>chamber.contents[color]>.01)).length,
   grainEnergy:sim.config.organism.foodEnergy/8};
