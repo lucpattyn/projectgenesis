@@ -1,0 +1,2873 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "75548329efcf0d16c3a62206a43c8c95313278c2061d0c5c23e64f7881a89703",
+  "sourceHash": "badfe581a3099955a29fc49cdc0a21ff226a9520a2e21022d4a16b8d95753bf6",
+  "job": {
+    "block": "screening",
+    "seed": 160138,
+    "ticks": 2000,
+    "treatment": "real",
+    "overrides": {
+      "bond.localMessaging.mode": "real"
+    },
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "profile": "adaptive-foraging",
+    "id": "eaeb5d67e07d0c027ddc8a3bf5453e8f320da01142e4b56d319d9060545d2b36"
+  },
+  "id": "eaeb5d67e07d0c027ddc8a3bf5453e8f320da01142e4b56d319d9060545d2b36",
+  "status": "completed",
+  "outcome": {
+    "bondTicks": 153857,
+    "totalDeaths": 98,
+    "deathsByCause": {
+      "energy exhaustion": 46,
+      "maximum age": 52
+    },
+    "starvationDeaths": 46,
+    "ageDeaths": 52,
+    "births": 277,
+    "pantryFed": 308.45982848493287,
+    "pantryBondFuel": 241.07832386592304,
+    "operatingExpense": 82883.8241580181,
+    "energyLoss": 73667.07457238738,
+    "maxPantryResidual": 4.014566457044566e-12,
+    "maxCirculationResidual": 4.547473508864641e-12,
+    "maxCargoResidual": 2.682298827494378e-13,
+    "messagesSent": 134058,
+    "communicationCost": 1340.5799999990709,
+    "cargoCommitted": 365.38518979282566,
+    "messageArrived": 152.7496300544434,
+    "messageUseful": 83.53411881377842,
+    "messageFulfilled": 12,
+    "longestLineageTicks": 725,
+    "lineagesStarted": 98,
+    "lineagesEnded": 84,
+    "founderReplacements": 6,
+    "lineagesOutlivingFounders": 3,
+    "longestEdgeTicks": 738,
+    "longestMotifTicks": 549,
+    "activeLineages": 14,
+    "outlivingExamples": [
+      {
+        "lineage": 6,
+        "first": 729,
+        "foundersDeadBy": 1165,
+        "lifetime": 437
+      },
+      {
+        "lineage": 17,
+        "first": 1521,
+        "foundersDeadBy": 1750,
+        "lifetime": 230
+      },
+      {
+        "lineage": 19,
+        "first": 1550,
+        "foundersDeadBy": 1796,
+        "lifetime": 247
+      }
+    ],
+    "definition": "Adjacent non-dormant components >=3; unambiguous 1:1 continuation, shared edge and member Jaccard >=0.5. Lifetime is right-censored at run end; actual founder deaths exclude cycle removal.",
+    "finalPopulation": 219,
+    "finalBonds": 258,
+    "finalCycle": 1,
+    "finalTick": 1000,
+    "initialConfig": {
+      "server": {
+        "host": "0.0.0.0",
+        "port": 3000
+      },
+      "universe": {
+        "initialSeed": 160103,
+        "worldNumber": 85470
+      },
+      "world": {
+        "width": 64,
+        "height": 64,
+        "wraps": true,
+        "wallChance": 0.04,
+        "initialFoodChance": 0.12,
+        "foodTargetDensity": 0.18
+      },
+      "simulation": {
+        "tickRate": 5,
+        "snapshotFrequency": 5,
+        "speedOptions": [
+          1,
+          2,
+          5,
+          10,
+          50
+        ],
+        "defaultSpeed": 1
+      },
+      "organism": {
+        "initialPopulation": 24,
+        "founderGenome": {
+          "2": 1,
+          "3": 1,
+          "5": 1,
+          "7": 1,
+          "13": 1,
+          "17": 1,
+          "19": 1,
+          "31": 1
+        },
+        "startingEnergy": 60,
+        "maxAge": 750,
+        "moveCost": 1,
+        "idleCost": 0.15,
+        "foodEnergy": 20,
+        "reproductionThreshold": 105,
+        "reproductionCostFactor": 0.5,
+        "energyCapacityMultiplier": 1,
+        "mutationHueJitter": 12,
+        "mutationRate": 0.02,
+        "genomeMaintenancePerStrength": 0.18,
+        "persistenceMaintenance": 0.08,
+        "perceptionMaintenance": 0.12,
+        "couplingMaintenance": 0.1
+      },
+      "food": {
+        "growthRate": 0.45,
+        "maxGrowthAttemptsPerTick": 8
+      },
+      "hazards": {
+        "fireEnabled": false,
+        "fireIgnitionRate": 0.002,
+        "fireSpreadChance": 0.18,
+        "fireDuration": 7,
+        "fireMaxActive": 24
+      },
+      "signal": {
+        "decay": 0.65,
+        "emissionCost": 0.1,
+        "activationThreshold": 0.35,
+        "maxIntensity": 120
+      },
+      "chemistry": {
+        "enabled": true,
+        "foodDecayRate": 0.002,
+        "detritusToNutrients": 0.025,
+        "ashToNutrients": 0.04,
+        "nutrientGrowthBoost": 0.5,
+        "nutrientCostPerFood": 0.12,
+        "recoveryAttemptsPerMissingFood": 0.08,
+        "maxRecoveryAttempts": 120,
+        "deathResidueEnabled": false,
+        "deathResidueFraction": 0.08,
+        "deathResidueMaximum": 8,
+        "deathResidueDecay": 0.04,
+        "deathResidueRecoveryRate": 0.7,
+        "deathResidueRecoveryEfficiency": 0.7,
+        "deathResidueSenseRadius": 2,
+        "overflowPlumeEnabled": false,
+        "overflowPlumeFraction": 0.15,
+        "overflowPlumeMaximum": 40,
+        "overflowPlumeDecay": 0.5,
+        "overflowPlumeSenseRadius": 2,
+        "overflowPlumeEnergyPerFood": 40,
+        "overflowPlumeNavigation": {
+          "enabled": false,
+          "detectionRadius": 8,
+          "directionBias": 0.8
+        }
+      },
+      "refinery": {
+        "enabled": true,
+        "minimumMaterial": 0.6,
+        "candidateTicks": 12,
+        "nutrientYield": 0.65,
+        "catalystCapacity": 3,
+        "nurseryCreditCapacity": 2
+      },
+      "environment": {
+        "engineeredFertilityDecay": 0.006,
+        "engineeredFertilityReinforcement": 0.08,
+        "engineeredFertilityMaximum": 0.8,
+        "nicheGrowthAttemptsPerTick": 0,
+        "nicheGrowthThreshold": 0.25,
+        "nicheGrowthRate": 0
+      },
+      "environmentMemory": {
+        "enabled": true,
+        "decayRate": 0.9995,
+        "diffusionRate": 0.01,
+        "writeEnergyCost": 0.12,
+        "writeGain": 0.18,
+        "coverageThreshold": 0.05,
+        "regionThreshold": 0.12
+      },
+      "guidedStructuralIntelligence": {
+        "enabled": false,
+        "gridSize": 16,
+        "localRadius": 1,
+        "sensoryGain": 1.5,
+        "adaptiveResponse": {
+          "enabled": true,
+          "traceLearningRate": 0.22,
+          "traceDecayRate": 0.94,
+          "maximumTrace": 1,
+          "bindGain": 0.65,
+          "signalGain": 0.35
+        },
+        "supportedDevelopment": {
+          "enabled": false,
+          "unconditionalSupportEnabled": false,
+          "conditionalSupportEnabled": true,
+          "maintenanceBudgetPerTick": 192,
+          "memberSupportPerTick": 8,
+          "bondReservePerTick": 0.12,
+          "emergencyBudgetPerTick": 0.25,
+          "supportCreditPerPulse": 1.5,
+          "supportCreditDecay": 0.985,
+          "maximumSupportCredits": 48,
+          "repairWindowTicks": 12,
+          "suppressMovement": false,
+          "preserveExistingBonds": true,
+          "populationCap": 48,
+          "connectionCap": 96,
+          "connectionCapPerComponent": 48
+        }
+      },
+      "energeticEconomics": {
+        "intervalTicks": 100,
+        "maximumIntervals": 40,
+        "maximumTimeSeriesTicks": 5000
+      },
+      "collectiveWork": {
+        "enabled": true,
+        "gateCount": 7,
+        "gateRadius": 3,
+        "observeTicks": 8,
+        "responseTicks": 8,
+        "requiredConsensusTicks": 2,
+        "consensusTolerance": 0.45,
+        "gateFieldMaximum": 1,
+        "gateFieldDecay": 0.035,
+        "gateFieldFoodRate": 0.36,
+        "gatePortFoodRate": 0.9,
+        "gateStartupFoodUnits": 1,
+        "gateEnergyStock": 18,
+        "gateExhaustionCooldownTicks": 140,
+        "prioritizeResponsibleFacetEnergy": false,
+        "gateFieldSenseRadius": 5,
+        "navigation": {
+          "enabled": true,
+          "detectionRadius": 14,
+          "directionBias": 0.8,
+          "minimumFacetStrength": 0.7
+        },
+        "gateDiscovery": {
+          "enabled": true,
+          "detectionRadius": 10,
+          "maximumHops": 4,
+          "pulseAttenuationPerHop": 0.82,
+          "reportTtlTicks": 36,
+          "minimumReports": 2,
+          "minimumConfidence": 0.35,
+          "confidenceDecay": 0.96
+        },
+        "collectiveStride": {
+          "enabled": true,
+          "movementCostMultiplier": 0.9,
+          "minimumMembers": 3
+        },
+        "satietyMigration": {
+          "enabled": false,
+          "minimumMeanEnergyFraction": 0.72
+        },
+        "componentLifecycle": {
+          "enabled": true,
+          "depletionFieldStrength": 0.25,
+          "maxDwellTicksAfterDepletion": 18,
+          "conserveMinimumMeanEnergyFraction": 0.55
+        },
+        "migrationTransport": {
+          "enabled": true,
+          "movementCostMultiplier": 0.4,
+          "minimumMembers": 3,
+          "minimumFacetStrength": 0.7
+        },
+        "collectiveCensus": {
+          "enabled": true,
+          "cadenceTicks": 20,
+          "maximumRecords": 1200,
+          "minimumFacetStrength": 0.7,
+          "detailLevel": "full",
+          "lightweightBondSampleLimit": 64,
+          "topologyPathSourceLimit": 48
+        },
+        "collectiveLineageTracking": {
+          "enabled": true,
+          "minimumScore": 0.62,
+          "minimumMemberContinuity": 0.5,
+          "spatialContinuityDistance": 12,
+          "maximumLineages": 500,
+          "maximumEvents": 1000,
+          "maximumHistoryPerLineage": 120
+        },
+        "gateOutputMode": "port-coupled"
+      },
+      "courier": {
+        "enabled": false,
+        "highEnergyThreshold": 90,
+        "maxActiveScouts": 3,
+        "observationRadius": 5,
+        "reportLifetime": 24,
+        "reportInterval": 6,
+        "handoffRadius": 2,
+        "handoffEnergyCost": 0.15
+      },
+      "ecology": {
+        "reproductionFoodUnitsPerOrganism": 2.5,
+        "reproductionHabitatFraction": 0.12,
+        "maximumReproductionOpportunity": 0.16,
+        "localFertilityEnabled": true,
+        "fertilityRecoveryPerTick": 0.004,
+        "fertilityLossPerHarvest": 0.22,
+        "minimumFertilityForGrowth": 0.18,
+        "harvestRestraint": {
+          "enabled": false,
+          "ordinaryFoodOnly": true
+        },
+        "partialHarvesting": {
+          "enabled": false
+        }
+      },
+      "facet": {
+        "sharingFraction": 0.3,
+        "minimumBondStrength": 0.45,
+        "harvestBonusFraction": 0.16,
+        "reserveCapacity": 30,
+        "reserveRequiredForBirth": 4,
+        "reserveInvestmentPerBirth": 4,
+        "autonomousBudding": {
+          "enabled": false,
+          "reserveThreshold": 14,
+          "memberEnergyFloor": 110,
+          "requirePositiveCompletedCycle": false,
+          "minimumComponentEnergy": 0,
+          "minimumCycleEnergyDelta": 0,
+          "completedCycleFreshnessTicks": 0,
+          "cooldownTicks": 0
+        }
+      },
+      "bond": {
+        "reserveCapacity": 10,
+        "initialReserve": 3,
+        "mealEnergyFraction": 0.18,
+        "maintenancePerTick": 0.04,
+        "repairPerTick": 0.025,
+        "starvationStrengthDecay": 0.03,
+        "supportThreshold": 24,
+        "supportReserveFloor": 1.5,
+        "maxSupportReleasePerTick": 0.35,
+        "supportLossFraction": 0.15,
+        "relayEnabled": true,
+        "relayCriticalEnergy": 2,
+        "maxRelayPerTick": 0.5,
+        "relayLossFraction": 0.2,
+        "surplusFirstEnergy": {
+          "enabled": false
+        },
+        "resourceFundedSurvival": {
+          "enabled": true,
+          "harvestContributionFraction": 0.2,
+          "memberSupportTransferPerTick": 1.2,
+          "maintenanceTransferPerTick": 0.6
+        },
+        "dormantBonds": {
+          "enabled": true,
+          "maintenanceMultiplier": 0.2,
+          "wakeRadius": 6,
+          "minimumReserve": 0.5,
+          "wakeOnFood": true,
+          "wakeOnGate": true
+        },
+        "componentReserveEconomy": {
+          "enabled": true,
+          "contributionFraction": 0.08,
+          "maximumReserve": 24,
+          "maintenanceTransferPerTick": 0.3,
+          "reserveDecayPerTick": 0.01,
+          "minimumComponentSize": 3,
+          "reproductionReserve": 8,
+          "reproductionReserveFraction": 0.35,
+          "memberSupportTransferPerTick": 0.45,
+          "commitmentEnabled": true,
+          "commitmentGainPerEnergy": 0.5,
+          "commitmentDecayRate": 0.94,
+          "commitmentThreshold": 0.12,
+          "commitmentReserveFloor": 0.5
+        },
+        "usefulWorkReward": {
+          "enabled": true,
+          "commitmentPerEnergy": 0.04,
+          "maximumGainPerBondPerTick": 0.08
+        },
+        "adaptiveShrinking": {
+          "enabled": false,
+          "minimumRemainingMembers": 3,
+          "minimumSamples": 8,
+          "forecastTicks": 30,
+          "cooldownTicks": 80,
+          "recoveryEfficiency": 0.65
+        },
+        "energyConservation": {
+          "enabled": false,
+          "entryEnergyMultiplier": 2,
+          "exitEnergyMultiplier": 3,
+          "decliningTicks": 8,
+          "periodTicks": 10,
+          "probeTicks": 2,
+          "operatingCostMultiplier": 0.35
+        },
+        "neighbourSurplusSupport": {
+          "enabled": false,
+          "donorSharingEnabled": false,
+          "reserveRelayEnabled": true,
+          "maximumHops": 4,
+          "targetEnergy": 6,
+          "maximumWithdrawalPerMemberPerTick": 1.5,
+          "efficiency": 0.85
+        },
+        "harvestMemberSupport": {
+          "enabled": false,
+          "maximumMealFraction": 0.25,
+          "efficiency": 0.98
+        },
+        "localMessaging": {
+          "mode": "real",
+          "hopCost": 0.01,
+          "hopLimit": 6,
+          "lifetimeTicks": 32,
+          "cooldownTicks": 16,
+          "sendsPerTick": 2
+        },
+        "foodPantries": {
+          "enabled": true,
+          "reliableReservesEnabled": true,
+          "savingsFraction": 0.15,
+          "adaptiveReuseEnabled": true,
+          "transferPerTick": 0.5,
+          "maximumLoopSize": 8,
+          "capacityMealsPerMember": 0.5,
+          "harvestFraction": 0,
+          "spoilage": {
+            "GREEN": 0.002,
+            "BLUE": 0.0005,
+            "RED": 0.001
+          }
+        },
+        "adaptiveMorphology": {
+          "enabled": true,
+          "alignedBudgetsEnabled": true,
+          "learningEnabled": false,
+          "reshapingEnabled": true,
+          "collectiveMovementInterval": 5,
+          "environmentNavigationBias": 3,
+          "fieldSensingEnabled": true,
+          "dangerNavigationBias": 48,
+          "fieldDemoEnabled": false,
+          "resourcePatchesEnabled": true,
+          "patchCapacity": 240,
+          "smoothFieldSensing": true,
+          "stockSensingWeight": 0,
+          "scarcitySensingEnabled": false,
+          "fieldHarvestRoutingEnabled": false,
+          "reshapeMinimumGain": 0.003,
+          "renewalEnabled": true,
+          "paidFormationEnabled": true,
+          "maximumDegree": 4,
+          "stationaryOperatingMultiplier": 0.18,
+          "edgeFlow": 0.1,
+          "flowEfficiency": 0.98,
+          "fieldBudgetPerTick": 4,
+          "cellCapacity": 12,
+          "maximumFieldHarvest": 0.8,
+          "dangerCost": 2,
+          "name": "adaptive-foraging"
+        },
+        "organismHarvest": {
+          "enabled": true,
+          "maximumWithdrawalPerComponentPerTick": 4,
+          "captureCost": 0.1,
+          "efficiency": 0.8
+        },
+        "reproductionRunway": {
+          "enabled": false,
+          "horizonTicks": 60
+        },
+        "loopCirculation": {
+          "enabled": true,
+          "closureEnabled": true,
+          "maximumMembers": 8,
+          "efficiency": 0.98,
+          "closureBias": 0.15
+        },
+        "collectiveMemory": {
+          "enabled": false,
+          "maximumHops": 6,
+          "traceDecayRate": 0.985,
+          "pulseAttenuationPerHop": 0.78,
+          "reinforcementStrength": 0.08,
+          "maximumTrace": 1,
+          "maximumMovementBias": 0.18,
+          "inheritanceFraction": 0.12,
+          "consolidationThreshold": 2,
+          "maximumLocationRecords": 128
+        },
+        "topologyMemory": {
+          "enabled": true,
+          "maximumHops": 12,
+          "pulseAttenuationPerHop": 0.82,
+          "traceDecayRate": 0.985,
+          "reinforcementStrength": 0.06,
+          "maximumTrace": 1,
+          "motifConsolidationThreshold": 0.35,
+          "motifReinforcement": 0.08,
+          "motifForgettingRate": 0.99,
+          "maximumMotifs": 256,
+          "motifMaintenanceBias": 0.18,
+          "edgeCommitmentThreshold": 0.08,
+          "stableTicksRequired": 12,
+          "reproductionReserve": 8,
+          "inheritanceFraction": 0.12,
+          "inheritanceNoise": 0.02,
+          "proactiveReproduction": {
+            "enabled": true,
+            "reserveThreshold": 8,
+            "postBirthReserve": 3,
+            "reserveInvestment": 1,
+            "memberEnergyFloor": 6,
+            "cooldownTicks": 160,
+            "maxBirthsPerTick": 1,
+            "maxTotalBirths": 8
+          },
+          "facetMemory": {
+            "enabled": true,
+            "maximumTrace": 1,
+            "traceDecayRate": 0.985,
+            "reinforcementStrength": 0.1,
+            "consolidationThreshold": 0.35,
+            "stableTicksRequired": 8,
+            "maintenanceBias": 0.12
+          },
+          "tetheredScout": {
+            "enabled": true,
+            "maximumExcursionTicks": 24,
+            "leashRadius": 2,
+            "energyFloor": 6,
+            "minimumCoreSize": 3,
+            "minimumCoreBonds": 4,
+            "minimumCoreCycleRank": 1,
+            "minimumCoreStrength": 0.65,
+            "minimumCoreReserve": 6,
+            "elasticEnabled": false,
+            "excursionMovementCost": 0.15,
+            "returnPulseStrength": 0.9,
+            "returnReserveFraction": 0.12,
+            "departureProbability": 0.08,
+            "minimumComponentReserve": 3,
+            "returnCooldownTicks": 24
+          }
+        },
+        "buddingReserveInvestment": 1.2,
+        "buddingCandidateTicks": 3
+      },
+      "overflowCapture": {
+        "mode": "disabled",
+        "captureFraction": 0.75,
+        "transferEfficiency": 0.85
+      },
+      "render": {
+        "background": "#08131a",
+        "grid": "#16303b",
+        "empty": "#0d1c23",
+        "food": "#73f0a8",
+        "wall": "#31414a"
+      }
+    },
+    "finalConfig": {
+      "server": {
+        "host": "0.0.0.0",
+        "port": 3000
+      },
+      "universe": {
+        "initialSeed": 160103,
+        "worldNumber": 85470
+      },
+      "world": {
+        "width": 64,
+        "height": 64,
+        "wraps": true,
+        "wallChance": 0.04,
+        "initialFoodChance": 0.12,
+        "foodTargetDensity": 0.18
+      },
+      "simulation": {
+        "tickRate": 5,
+        "snapshotFrequency": 5,
+        "speedOptions": [
+          1,
+          2,
+          5,
+          10,
+          50
+        ],
+        "defaultSpeed": 1
+      },
+      "organism": {
+        "initialPopulation": 24,
+        "founderGenome": {
+          "2": 1,
+          "3": 1,
+          "5": 1,
+          "7": 1,
+          "13": 1,
+          "17": 1,
+          "19": 1,
+          "31": 1
+        },
+        "startingEnergy": 60,
+        "maxAge": 750,
+        "moveCost": 1,
+        "idleCost": 0.15,
+        "foodEnergy": 20,
+        "reproductionThreshold": 105,
+        "reproductionCostFactor": 0.5,
+        "energyCapacityMultiplier": 1,
+        "mutationHueJitter": 12,
+        "mutationRate": 0.02,
+        "genomeMaintenancePerStrength": 0.18,
+        "persistenceMaintenance": 0.08,
+        "perceptionMaintenance": 0.12,
+        "couplingMaintenance": 0.1
+      },
+      "food": {
+        "growthRate": 0.32,
+        "maxGrowthAttemptsPerTick": 6
+      },
+      "hazards": {
+        "fireEnabled": false,
+        "fireIgnitionRate": 0.002,
+        "fireSpreadChance": 0.18,
+        "fireDuration": 7,
+        "fireMaxActive": 24
+      },
+      "signal": {
+        "decay": 0.65,
+        "emissionCost": 0.1,
+        "activationThreshold": 0.35,
+        "maxIntensity": 120
+      },
+      "chemistry": {
+        "enabled": true,
+        "foodDecayRate": 0.002,
+        "detritusToNutrients": 0.025,
+        "ashToNutrients": 0.04,
+        "nutrientGrowthBoost": 0.5,
+        "nutrientCostPerFood": 0.12,
+        "recoveryAttemptsPerMissingFood": 0.08,
+        "maxRecoveryAttempts": 120,
+        "deathResidueEnabled": false,
+        "deathResidueFraction": 0.08,
+        "deathResidueMaximum": 8,
+        "deathResidueDecay": 0.04,
+        "deathResidueRecoveryRate": 0.7,
+        "deathResidueRecoveryEfficiency": 0.7,
+        "deathResidueSenseRadius": 2,
+        "overflowPlumeEnabled": false,
+        "overflowPlumeFraction": 0.15,
+        "overflowPlumeMaximum": 40,
+        "overflowPlumeDecay": 0.5,
+        "overflowPlumeSenseRadius": 2,
+        "overflowPlumeEnergyPerFood": 40,
+        "overflowPlumeNavigation": {
+          "enabled": false,
+          "detectionRadius": 8,
+          "directionBias": 0.8
+        }
+      },
+      "refinery": {
+        "enabled": true,
+        "minimumMaterial": 0.6,
+        "candidateTicks": 12,
+        "nutrientYield": 0.65,
+        "catalystCapacity": 3,
+        "nurseryCreditCapacity": 2
+      },
+      "environment": {
+        "engineeredFertilityDecay": 0.006,
+        "engineeredFertilityReinforcement": 0.08,
+        "engineeredFertilityMaximum": 0.8,
+        "nicheGrowthAttemptsPerTick": 0,
+        "nicheGrowthThreshold": 0.25,
+        "nicheGrowthRate": 0
+      },
+      "environmentMemory": {
+        "enabled": true,
+        "decayRate": 0.9995,
+        "diffusionRate": 0.01,
+        "writeEnergyCost": 0.12,
+        "writeGain": 0.18,
+        "coverageThreshold": 0.05,
+        "regionThreshold": 0.12
+      },
+      "guidedStructuralIntelligence": {
+        "enabled": false,
+        "gridSize": 16,
+        "localRadius": 1,
+        "sensoryGain": 1.5,
+        "adaptiveResponse": {
+          "enabled": true,
+          "traceLearningRate": 0.22,
+          "traceDecayRate": 0.94,
+          "maximumTrace": 1,
+          "bindGain": 0.65,
+          "signalGain": 0.35
+        },
+        "supportedDevelopment": {
+          "enabled": false,
+          "unconditionalSupportEnabled": false,
+          "conditionalSupportEnabled": true,
+          "maintenanceBudgetPerTick": 192,
+          "memberSupportPerTick": 8,
+          "bondReservePerTick": 0.12,
+          "emergencyBudgetPerTick": 0.25,
+          "supportCreditPerPulse": 1.5,
+          "supportCreditDecay": 0.985,
+          "maximumSupportCredits": 48,
+          "repairWindowTicks": 12,
+          "suppressMovement": false,
+          "preserveExistingBonds": true,
+          "populationCap": 48,
+          "connectionCap": 96,
+          "connectionCapPerComponent": 48
+        }
+      },
+      "energeticEconomics": {
+        "intervalTicks": 100,
+        "maximumIntervals": 40,
+        "maximumTimeSeriesTicks": 5000
+      },
+      "collectiveWork": {
+        "enabled": true,
+        "gateCount": 7,
+        "gateRadius": 3,
+        "observeTicks": 8,
+        "responseTicks": 8,
+        "requiredConsensusTicks": 2,
+        "consensusTolerance": 0.45,
+        "gateFieldMaximum": 1,
+        "gateFieldDecay": 0.035,
+        "gateFieldFoodRate": 0.36,
+        "gatePortFoodRate": 0.9,
+        "gateStartupFoodUnits": 1,
+        "gateEnergyStock": 18,
+        "gateExhaustionCooldownTicks": 140,
+        "prioritizeResponsibleFacetEnergy": false,
+        "gateFieldSenseRadius": 5,
+        "navigation": {
+          "enabled": true,
+          "detectionRadius": 14,
+          "directionBias": 0.8,
+          "minimumFacetStrength": 0.7
+        },
+        "gateDiscovery": {
+          "enabled": true,
+          "detectionRadius": 10,
+          "maximumHops": 4,
+          "pulseAttenuationPerHop": 0.82,
+          "reportTtlTicks": 36,
+          "minimumReports": 2,
+          "minimumConfidence": 0.35,
+          "confidenceDecay": 0.96
+        },
+        "collectiveStride": {
+          "enabled": true,
+          "movementCostMultiplier": 0.8,
+          "minimumMembers": 3
+        },
+        "satietyMigration": {
+          "enabled": false,
+          "minimumMeanEnergyFraction": 0.72
+        },
+        "componentLifecycle": {
+          "enabled": true,
+          "depletionFieldStrength": 0.25,
+          "maxDwellTicksAfterDepletion": 18,
+          "conserveMinimumMeanEnergyFraction": 0.55
+        },
+        "migrationTransport": {
+          "enabled": true,
+          "movementCostMultiplier": 0.4,
+          "minimumMembers": 3,
+          "minimumFacetStrength": 0.7
+        },
+        "collectiveCensus": {
+          "enabled": true,
+          "cadenceTicks": 20,
+          "maximumRecords": 1200,
+          "minimumFacetStrength": 0.7,
+          "detailLevel": "full",
+          "lightweightBondSampleLimit": 64,
+          "topologyPathSourceLimit": 48
+        },
+        "collectiveLineageTracking": {
+          "enabled": true,
+          "minimumScore": 0.62,
+          "minimumMemberContinuity": 0.5,
+          "spatialContinuityDistance": 12,
+          "maximumLineages": 500,
+          "maximumEvents": 1000,
+          "maximumHistoryPerLineage": 120
+        },
+        "gateOutputMode": "port-coupled"
+      },
+      "courier": {
+        "enabled": false,
+        "highEnergyThreshold": 90,
+        "maxActiveScouts": 3,
+        "observationRadius": 5,
+        "reportLifetime": 24,
+        "reportInterval": 6,
+        "handoffRadius": 2,
+        "handoffEnergyCost": 0.15
+      },
+      "ecology": {
+        "reproductionFoodUnitsPerOrganism": 2.5,
+        "reproductionHabitatFraction": 0.12,
+        "maximumReproductionOpportunity": 0.16,
+        "localFertilityEnabled": true,
+        "fertilityRecoveryPerTick": 0.004,
+        "fertilityLossPerHarvest": 0.22,
+        "minimumFertilityForGrowth": 0.18,
+        "harvestRestraint": {
+          "enabled": false,
+          "ordinaryFoodOnly": true
+        },
+        "partialHarvesting": {
+          "enabled": false
+        }
+      },
+      "facet": {
+        "sharingFraction": 0.3,
+        "minimumBondStrength": 0.45,
+        "harvestBonusFraction": 0.16,
+        "reserveCapacity": 30,
+        "reserveRequiredForBirth": 4,
+        "reserveInvestmentPerBirth": 4,
+        "autonomousBudding": {
+          "enabled": false,
+          "reserveThreshold": 14,
+          "memberEnergyFloor": 110,
+          "requirePositiveCompletedCycle": false,
+          "minimumComponentEnergy": 0,
+          "minimumCycleEnergyDelta": 0,
+          "completedCycleFreshnessTicks": 0,
+          "cooldownTicks": 0
+        }
+      },
+      "bond": {
+        "reserveCapacity": 10,
+        "initialReserve": 3,
+        "mealEnergyFraction": 0.18,
+        "maintenancePerTick": 0.04,
+        "repairPerTick": 0.025,
+        "starvationStrengthDecay": 0.03,
+        "supportThreshold": 24,
+        "supportReserveFloor": 1.5,
+        "maxSupportReleasePerTick": 0.35,
+        "supportLossFraction": 0.15,
+        "relayEnabled": true,
+        "relayCriticalEnergy": 2,
+        "maxRelayPerTick": 0.5,
+        "relayLossFraction": 0.2,
+        "surplusFirstEnergy": {
+          "enabled": false
+        },
+        "resourceFundedSurvival": {
+          "enabled": true,
+          "harvestContributionFraction": 0.2,
+          "memberSupportTransferPerTick": 1.2,
+          "maintenanceTransferPerTick": 0.6
+        },
+        "dormantBonds": {
+          "enabled": true,
+          "maintenanceMultiplier": 0.2,
+          "wakeRadius": 6,
+          "minimumReserve": 0.5,
+          "wakeOnFood": true,
+          "wakeOnGate": true
+        },
+        "componentReserveEconomy": {
+          "enabled": true,
+          "contributionFraction": 0.08,
+          "maximumReserve": 24,
+          "maintenanceTransferPerTick": 0.3,
+          "reserveDecayPerTick": 0.01,
+          "minimumComponentSize": 3,
+          "reproductionReserve": 8,
+          "reproductionReserveFraction": 0.35,
+          "memberSupportTransferPerTick": 0.45,
+          "commitmentEnabled": true,
+          "commitmentGainPerEnergy": 0.5,
+          "commitmentDecayRate": 0.94,
+          "commitmentThreshold": 0.12,
+          "commitmentReserveFloor": 0.5
+        },
+        "usefulWorkReward": {
+          "enabled": true,
+          "commitmentPerEnergy": 0.04,
+          "maximumGainPerBondPerTick": 0.08
+        },
+        "adaptiveShrinking": {
+          "enabled": false,
+          "minimumRemainingMembers": 3,
+          "minimumSamples": 8,
+          "forecastTicks": 30,
+          "cooldownTicks": 80,
+          "recoveryEfficiency": 0.65
+        },
+        "energyConservation": {
+          "enabled": false,
+          "entryEnergyMultiplier": 2,
+          "exitEnergyMultiplier": 3,
+          "decliningTicks": 8,
+          "periodTicks": 10,
+          "probeTicks": 2,
+          "operatingCostMultiplier": 0.35
+        },
+        "neighbourSurplusSupport": {
+          "enabled": false,
+          "donorSharingEnabled": false,
+          "reserveRelayEnabled": true,
+          "maximumHops": 4,
+          "targetEnergy": 6,
+          "maximumWithdrawalPerMemberPerTick": 1.5,
+          "efficiency": 0.85
+        },
+        "harvestMemberSupport": {
+          "enabled": false,
+          "maximumMealFraction": 0.25,
+          "efficiency": 0.98
+        },
+        "localMessaging": {
+          "mode": "real",
+          "hopCost": 0.01,
+          "hopLimit": 6,
+          "lifetimeTicks": 32,
+          "cooldownTicks": 16,
+          "sendsPerTick": 2
+        },
+        "foodPantries": {
+          "enabled": true,
+          "reliableReservesEnabled": true,
+          "savingsFraction": 0.15,
+          "adaptiveReuseEnabled": true,
+          "transferPerTick": 0.5,
+          "maximumLoopSize": 8,
+          "capacityMealsPerMember": 0.5,
+          "harvestFraction": 0,
+          "spoilage": {
+            "GREEN": 0.002,
+            "BLUE": 0.0005,
+            "RED": 0.001
+          }
+        },
+        "adaptiveMorphology": {
+          "enabled": true,
+          "alignedBudgetsEnabled": true,
+          "learningEnabled": false,
+          "reshapingEnabled": true,
+          "collectiveMovementInterval": 5,
+          "environmentNavigationBias": 3,
+          "fieldSensingEnabled": true,
+          "dangerNavigationBias": 48,
+          "fieldDemoEnabled": false,
+          "resourcePatchesEnabled": true,
+          "patchCapacity": 240,
+          "smoothFieldSensing": true,
+          "stockSensingWeight": 0,
+          "scarcitySensingEnabled": false,
+          "fieldHarvestRoutingEnabled": false,
+          "reshapeMinimumGain": 0.003,
+          "renewalEnabled": true,
+          "paidFormationEnabled": true,
+          "maximumDegree": 4,
+          "stationaryOperatingMultiplier": 0.18,
+          "edgeFlow": 0.1,
+          "flowEfficiency": 0.98,
+          "fieldBudgetPerTick": 4,
+          "cellCapacity": 12,
+          "maximumFieldHarvest": 0.8,
+          "dangerCost": 2,
+          "name": "adaptive-foraging"
+        },
+        "organismHarvest": {
+          "enabled": true,
+          "maximumWithdrawalPerComponentPerTick": 4,
+          "captureCost": 0.1,
+          "efficiency": 0.8
+        },
+        "reproductionRunway": {
+          "enabled": false,
+          "horizonTicks": 60
+        },
+        "loopCirculation": {
+          "enabled": true,
+          "closureEnabled": true,
+          "maximumMembers": 8,
+          "efficiency": 0.98,
+          "closureBias": 0.15
+        },
+        "collectiveMemory": {
+          "enabled": false,
+          "maximumHops": 6,
+          "traceDecayRate": 0.985,
+          "pulseAttenuationPerHop": 0.78,
+          "reinforcementStrength": 0.08,
+          "maximumTrace": 1,
+          "maximumMovementBias": 0.18,
+          "inheritanceFraction": 0.12,
+          "consolidationThreshold": 2,
+          "maximumLocationRecords": 128
+        },
+        "topologyMemory": {
+          "enabled": true,
+          "maximumHops": 12,
+          "pulseAttenuationPerHop": 0.82,
+          "traceDecayRate": 0.985,
+          "reinforcementStrength": 0.06,
+          "maximumTrace": 1,
+          "motifConsolidationThreshold": 0.35,
+          "motifReinforcement": 0.08,
+          "motifForgettingRate": 0.99,
+          "maximumMotifs": 256,
+          "motifMaintenanceBias": 0.18,
+          "edgeCommitmentThreshold": 0.08,
+          "stableTicksRequired": 12,
+          "reproductionReserve": 8,
+          "inheritanceFraction": 0.12,
+          "inheritanceNoise": 0.02,
+          "proactiveReproduction": {
+            "enabled": true,
+            "reserveThreshold": 8,
+            "postBirthReserve": 3,
+            "reserveInvestment": 1,
+            "memberEnergyFloor": 6,
+            "cooldownTicks": 160,
+            "maxBirthsPerTick": 1,
+            "maxTotalBirths": 8
+          },
+          "facetMemory": {
+            "enabled": true,
+            "maximumTrace": 1,
+            "traceDecayRate": 0.985,
+            "reinforcementStrength": 0.1,
+            "consolidationThreshold": 0.35,
+            "stableTicksRequired": 8,
+            "maintenanceBias": 0.12
+          },
+          "tetheredScout": {
+            "enabled": true,
+            "maximumExcursionTicks": 24,
+            "leashRadius": 2,
+            "energyFloor": 6,
+            "minimumCoreSize": 3,
+            "minimumCoreBonds": 4,
+            "minimumCoreCycleRank": 1,
+            "minimumCoreStrength": 0.65,
+            "minimumCoreReserve": 6,
+            "elasticEnabled": false,
+            "excursionMovementCost": 0.15,
+            "returnPulseStrength": 0.9,
+            "returnReserveFraction": 0.12,
+            "departureProbability": 0.08,
+            "minimumComponentReserve": 3,
+            "returnCooldownTicks": 24
+          }
+        },
+        "buddingReserveInvestment": 1.2,
+        "buddingCandidateTicks": 3
+      },
+      "overflowCapture": {
+        "mode": "disabled",
+        "captureFraction": 0.75,
+        "transferEfficiency": 0.85
+      },
+      "render": {
+        "background": "#08131a",
+        "grid": "#16303b",
+        "empty": "#0d1c23",
+        "food": "#73f0a8",
+        "wall": "#31414a"
+      }
+    },
+    "rows": [
+      {
+        "elapsed": 250,
+        "cycle": 0,
+        "tick": 250,
+        "population": 29,
+        "bonds": 34,
+        "bondTicks": 3944,
+        "starvationDeaths": 0,
+        "births": 5,
+        "messagesSent": 3101,
+        "messageUseful": 0,
+        "communicationCost": 31.010000000002048,
+        "stateDigest": "ca047d57bf4b1d7627785a5ef05aca8acfb4689ef1ec4ebf479908c8a3e7f783"
+      },
+      {
+        "elapsed": 500,
+        "cycle": 0,
+        "tick": 500,
+        "population": 34,
+        "bonds": 50,
+        "bondTicks": 14374,
+        "starvationDeaths": 0,
+        "births": 10,
+        "messagesSent": 13328,
+        "messageUseful": 0,
+        "communicationCost": 133.28000000002376,
+        "stateDigest": "d7bf112ea6c0db2980ed7c1fe7fcdd78f9c0883fde64ea3786f82399b5c1f434"
+      },
+      {
+        "elapsed": 750,
+        "cycle": 0,
+        "tick": 750,
+        "population": 13,
+        "bonds": 8,
+        "bondTicks": 21320,
+        "starvationDeaths": 12,
+        "births": 16,
+        "messagesSent": 20004,
+        "messageUseful": 7.907164300751223,
+        "communicationCost": 200.03999999996304,
+        "stateDigest": "df5270589ff3021e50c8e82f1f244f299ecf1bde76f335e07a3fc75283e0e04f"
+      },
+      {
+        "elapsed": 1000,
+        "cycle": 0,
+        "tick": 1000,
+        "population": 13,
+        "bonds": 7,
+        "bondTicks": 24562,
+        "starvationDeaths": 12,
+        "births": 20,
+        "messagesSent": 22674,
+        "messageUseful": 7.907164300751223,
+        "communicationCost": 226.73999999993876,
+        "stateDigest": "f8a1a96a7612f29e9a7c525cf200fa3ecc26f368194f978b81394605d213d664"
+      },
+      {
+        "elapsed": 1250,
+        "cycle": 1,
+        "tick": 250,
+        "population": 44,
+        "bonds": 63,
+        "bondTicks": 32175,
+        "starvationDeaths": 12,
+        "births": 36,
+        "messagesSent": 28337,
+        "messageUseful": 14.573388557844185,
+        "communicationCost": 283.369999999936,
+        "stateDigest": "39a5f6cb9fac8bc6ff6020e0a0208111771e6b00758ee9cf7d5e42b772447f79"
+      },
+      {
+        "elapsed": 1500,
+        "cycle": 1,
+        "tick": 500,
+        "population": 42,
+        "bonds": 29,
+        "bondTicks": 46062,
+        "starvationDeaths": 23,
+        "births": 47,
+        "messagesSent": 39154,
+        "messageUseful": 38.74573571917119,
+        "communicationCost": 391.53999999993385,
+        "stateDigest": "d5b550261e2ea1fa522d52bd782df782bb8104c4a0605b38af678d0a00b5aa17"
+      },
+      {
+        "elapsed": 1750,
+        "cycle": 1,
+        "tick": 750,
+        "population": 188,
+        "bonds": 248,
+        "bondTicks": 89826,
+        "starvationDeaths": 25,
+        "births": 214,
+        "messagesSent": 76205,
+        "messageUseful": 52.79318450593945,
+        "communicationCost": 762.049999999597,
+        "stateDigest": "1a2470b778fc96e3e0dcb414978e9140f1abfdf6691d7c10db50ed4c80b6ef72"
+      },
+      {
+        "elapsed": 2000,
+        "cycle": 1,
+        "tick": 1000,
+        "population": 219,
+        "bonds": 258,
+        "bondTicks": 153857,
+        "starvationDeaths": 46,
+        "births": 277,
+        "messagesSent": 134058,
+        "messageUseful": 83.53411881377842,
+        "communicationCost": 1340.5799999990709,
+        "stateDigest": "5cddd313a91949afb0f810802acfbde500009c14f65bd0f8e0ef7562a3b19be8"
+      }
+    ],
+    "cycles": [
+      {
+        "elapsed": 1000,
+        "outgoing": {
+          "selectionScore": 1.3984,
+          "tick": 1000,
+          "population": 13,
+          "births": 44,
+          "deaths": 31,
+          "bonds": 7,
+          "facets": 4,
+          "food": 726,
+          "gateSightings": 15181,
+          "gateRelays": 758,
+          "gateConsensuses": 40,
+          "gateCompletions": 6,
+          "bondsFormed": 80,
+          "bondsBroken": 73,
+          "populationRetention": 0.542,
+          "score": 123.667
+        },
+        "messages": {
+          "mode": "real",
+          "advertisements": 961,
+          "positiveAdvertisements": 47,
+          "sent": 22674,
+          "received": 10615,
+          "communicationCost": 226.73999999993876,
+          "duplicates": 11425,
+          "expired": 11916,
+          "queueDrops": 254,
+          "invalidLinks": 60,
+          "unaffordable": 0,
+          "committed": 93.41906561624636,
+          "forwarded": 201.71683561783138,
+          "arrived": 20.942357784747784,
+          "usefulConsumed": 7.907164300751223,
+          "released": 80.55237016514391,
+          "cargoSpoiled": 0.8428610357016342,
+          "cargoDeathLost": 0,
+          "cargoTransferLoss": 4.116670114649593,
+          "fulfilled": 3,
+          "arrivalCount": 70,
+          "latencySum": 1591,
+          "envelopes": [
+            {
+              "tick": 981,
+              "from": 29,
+              "to": 37,
+              "id": "160138:1:43:5"
+            },
+            {
+              "tick": 981,
+              "from": 29,
+              "to": 39,
+              "id": "160138:1:43:5"
+            },
+            {
+              "tick": 981,
+              "from": 32,
+              "to": 40,
+              "id": "160138:1:29:16"
+            },
+            {
+              "tick": 981,
+              "from": 32,
+              "to": 43,
+              "id": "160138:1:29:16"
+            },
+            {
+              "tick": 982,
+              "from": 38,
+              "to": 29,
+              "id": "160138:1:37:16"
+            },
+            {
+              "tick": 982,
+              "from": 38,
+              "to": 36,
+              "id": "160138:1:37:16"
+            },
+            {
+              "tick": 982,
+              "from": 29,
+              "to": 39,
+              "id": "160138:1:36:16"
+            },
+            {
+              "tick": 982,
+              "from": 29,
+              "to": 37,
+              "id": "160138:1:36:16"
+            },
+            {
+              "tick": 982,
+              "from": 37,
+              "to": 39,
+              "id": "160138:1:36:16"
+            },
+            {
+              "tick": 982,
+              "from": 37,
+              "to": 29,
+              "id": "160138:1:36:16"
+            },
+            {
+              "tick": 983,
+              "from": 39,
+              "to": 37,
+              "id": "160138:1:36:16"
+            },
+            {
+              "tick": 983,
+              "from": 29,
+              "to": 39,
+              "id": "160138:1:37:16"
+            },
+            {
+              "tick": 983,
+              "from": 29,
+              "to": 38,
+              "id": "160138:1:37:16"
+            },
+            {
+              "tick": 983,
+              "from": 36,
+              "to": 32,
+              "id": "160138:1:37:16"
+            },
+            {
+              "tick": 983,
+              "from": 36,
+              "to": 40,
+              "id": "160138:1:37:16"
+            },
+            {
+              "tick": 983,
+              "from": 38,
+              "to": 29,
+              "id": "160138:1:38:16"
+            },
+            {
+              "tick": 984,
+              "from": 40,
+              "to": 32,
+              "id": "160138:1:37:16"
+            },
+            {
+              "tick": 984,
+              "from": 32,
+              "to": 40,
+              "id": "160138:1:37:16"
+            },
+            {
+              "tick": 984,
+              "from": 32,
+              "to": 43,
+              "id": "160138:1:37:16"
+            },
+            {
+              "tick": 985,
+              "from": 32,
+              "to": 36,
+              "id": "160138:1:32:31"
+            },
+            {
+              "tick": 985,
+              "from": 32,
+              "to": 43,
+              "id": "160138:1:32:31"
+            },
+            {
+              "tick": 985,
+              "from": 39,
+              "to": 29,
+              "id": "160138:1:39:16"
+            },
+            {
+              "tick": 985,
+              "from": 40,
+              "to": 36,
+              "id": "160138:1:40:16"
+            },
+            {
+              "tick": 985,
+              "from": 40,
+              "to": 32,
+              "id": "160138:1:40:16"
+            },
+            {
+              "tick": 986,
+              "from": 43,
+              "to": 36,
+              "id": "160138:1:43:5"
+            },
+            {
+              "tick": 986,
+              "from": 43,
+              "to": 36,
+              "id": "160138:1:36:16"
+            },
+            {
+              "tick": 986,
+              "from": 29,
+              "to": 37,
+              "id": "160138:1:39:16"
+            },
+            {
+              "tick": 986,
+              "from": 29,
+              "to": 38,
+              "id": "160138:1:39:16"
+            },
+            {
+              "tick": 986,
+              "from": 32,
+              "to": 40,
+              "id": "160138:1:32:31"
+            },
+            {
+              "tick": 986,
+              "from": 32,
+              "to": 43,
+              "id": "160138:1:40:16"
+            },
+            {
+              "tick": 986,
+              "from": 36,
+              "to": 43,
+              "id": "160138:1:28:38"
+            },
+            {
+              "tick": 986,
+              "from": 36,
+              "to": 43,
+              "id": "160138:1:29:15"
+            },
+            {
+              "tick": 987,
+              "from": 43,
+              "to": 36,
+              "id": "160138:1:38:16"
+            },
+            {
+              "tick": 987,
+              "from": 43,
+              "to": 36,
+              "id": "160138:1:32:31"
+            },
+            {
+              "tick": 987,
+              "from": 29,
+              "to": 37,
+              "id": "160138:1:29:17"
+            },
+            {
+              "tick": 987,
+              "from": 29,
+              "to": 38,
+              "id": "160138:1:29:17"
+            },
+            {
+              "tick": 987,
+              "from": 32,
+              "to": 36,
+              "id": "160138:1:40:16"
+            },
+            {
+              "tick": 987,
+              "from": 36,
+              "to": 43,
+              "id": "160138:1:38:16"
+            },
+            {
+              "tick": 987,
+              "from": 36,
+              "to": 43,
+              "id": "160138:1:32:31"
+            },
+            {
+              "tick": 987,
+              "from": 38,
+              "to": 36,
+              "id": "160138:1:39:16"
+            },
+            {
+              "tick": 987,
+              "from": 40,
+              "to": 36,
+              "id": "160138:1:32:31"
+            },
+            {
+              "tick": 988,
+              "from": 29,
+              "to": 39,
+              "id": "160138:1:29:17"
+            },
+            {
+              "tick": 988,
+              "from": 36,
+              "to": 38,
+              "id": "160138:1:32:31"
+            },
+            {
+              "tick": 988,
+              "from": 36,
+              "to": 40,
+              "id": "160138:1:32:31"
+            },
+            {
+              "tick": 988,
+              "from": 38,
+              "to": 36,
+              "id": "160138:1:29:17"
+            },
+            {
+              "tick": 988,
+              "from": 43,
+              "to": 36,
+              "id": "160138:1:40:16"
+            },
+            {
+              "tick": 988,
+              "from": 43,
+              "to": 36,
+              "id": "160138:1:43:4"
+            },
+            {
+              "tick": 989,
+              "from": 36,
+              "to": 40,
+              "id": "160138:1:39:16"
+            },
+            {
+              "tick": 989,
+              "from": 36,
+              "to": 32,
+              "id": "160138:1:39:16"
+            },
+            {
+              "tick": 989,
+              "from": 38,
+              "to": 29,
+              "id": "160138:1:32:31"
+            },
+            {
+              "tick": 989,
+              "from": 43,
+              "to": 36,
+              "id": "160138:1:43:6"
+            },
+            {
+              "tick": 989,
+              "from": 43,
+              "to": 32,
+              "id": "160138:1:43:6"
+            },
+            {
+              "tick": 990,
+              "from": 32,
+              "to": 40,
+              "id": "160138:1:39:16"
+            },
+            {
+              "tick": 990,
+              "from": 32,
+              "to": 43,
+              "id": "160138:1:39:16"
+            },
+            {
+              "tick": 990,
+              "from": 36,
+              "to": 43,
+              "id": "160138:1:40:15"
+            },
+            {
+              "tick": 990,
+              "from": 36,
+              "to": 43,
+              "id": "160138:1:28:39"
+            },
+            {
+              "tick": 990,
+              "from": 40,
+              "to": 32,
+              "id": "160138:1:39:16"
+            },
+            {
+              "tick": 990,
+              "from": 43,
+              "to": 36,
+              "id": "160138:1:37:15"
+            },
+            {
+              "tick": 990,
+              "from": 43,
+              "to": 36,
+              "id": "160138:1:38:15"
+            },
+            {
+              "tick": 990,
+              "from": 29,
+              "to": 37,
+              "id": "160138:1:32:31"
+            },
+            {
+              "tick": 990,
+              "from": 29,
+              "to": 39,
+              "id": "160138:1:32:31"
+            },
+            {
+              "tick": 991,
+              "from": 32,
+              "to": 36,
+              "id": "160138:1:43:6"
+            },
+            {
+              "tick": 991,
+              "from": 32,
+              "to": 40,
+              "id": "160138:1:43:6"
+            },
+            {
+              "tick": 991,
+              "from": 36,
+              "to": 43,
+              "id": "160138:1:39:15"
+            },
+            {
+              "tick": 991,
+              "from": 36,
+              "to": 43,
+              "id": "160138:1:29:16"
+            },
+            {
+              "tick": 991,
+              "from": 37,
+              "to": 29,
+              "id": "160138:1:37:17"
+            },
+            {
+              "tick": 991,
+              "from": 38,
+              "to": 29,
+              "id": "160138:1:38:17"
+            },
+            {
+              "tick": 991,
+              "from": 38,
+              "to": 36,
+              "id": "160138:1:38:17"
+            },
+            {
+              "tick": 991,
+              "from": 43,
+              "to": 36,
+              "id": "160138:1:28:39"
+            },
+            {
+              "tick": 991,
+              "from": 43,
+              "to": 36,
+              "id": "160138:1:37:16"
+            },
+            {
+              "tick": 992,
+              "from": 36,
+              "to": 43,
+              "id": "160138:1:32:30"
+            },
+            {
+              "tick": 992,
+              "from": 36,
+              "to": 43,
+              "id": "160138:1:43:5"
+            },
+            {
+              "tick": 992,
+              "from": 40,
+              "to": 43,
+              "id": "160138:1:29:16"
+            },
+            {
+              "tick": 992,
+              "from": 40,
+              "to": 43,
+              "id": "160138:1:43:5"
+            },
+            {
+              "tick": 992,
+              "from": 43,
+              "to": 40,
+              "id": "160138:1:43:5"
+            },
+            {
+              "tick": 992,
+              "from": 43,
+              "to": 40,
+              "id": "160138:1:36:16"
+            },
+            {
+              "tick": 992,
+              "from": 29,
+              "to": 39,
+              "id": "160138:1:37:17"
+            },
+            {
+              "tick": 992,
+              "from": 29,
+              "to": 38,
+              "id": "160138:1:37:17"
+            },
+            {
+              "tick": 993,
+              "from": 36,
+              "to": 43,
+              "id": "160138:1:36:16"
+            },
+            {
+              "tick": 993,
+              "from": 36,
+              "to": 43,
+              "id": "160138:1:37:16"
+            },
+            {
+              "tick": 993,
+              "from": 38,
+              "to": 36,
+              "id": "160138:1:37:17"
+            },
+            {
+              "tick": 993,
+              "from": 40,
+              "to": 43,
+              "id": "160138:1:36:16"
+            },
+            {
+              "tick": 993,
+              "from": 40,
+              "to": 43,
+              "id": "160138:1:37:16"
+            },
+            {
+              "tick": 993,
+              "from": 43,
+              "to": 40,
+              "id": "160138:1:37:16"
+            },
+            {
+              "tick": 993,
+              "from": 43,
+              "to": 40,
+              "id": "160138:1:38:16"
+            },
+            {
+              "tick": 993,
+              "from": 29,
+              "to": 37,
+              "id": "160138:1:38:17"
+            },
+            {
+              "tick": 993,
+              "from": 29,
+              "to": 39,
+              "id": "160138:1:38:17"
+            },
+            {
+              "tick": 994,
+              "from": 36,
+              "to": 43,
+              "id": "160138:1:39:16"
+            },
+            {
+              "tick": 994,
+              "from": 36,
+              "to": 32,
+              "id": "160138:1:40:16"
+            },
+            {
+              "tick": 994,
+              "from": 40,
+              "to": 43,
+              "id": "160138:1:38:16"
+            },
+            {
+              "tick": 994,
+              "from": 40,
+              "to": 43,
+              "id": "160138:1:32:31"
+            },
+            {
+              "tick": 994,
+              "from": 43,
+              "to": 40,
+              "id": "160138:1:32:31"
+            },
+            {
+              "tick": 994,
+              "from": 43,
+              "to": 36,
+              "id": "160138:1:39:16"
+            },
+            {
+              "tick": 995,
+              "from": 36,
+              "to": 43,
+              "id": "160138:1:40:16"
+            },
+            {
+              "tick": 995,
+              "from": 36,
+              "to": 38,
+              "id": "160138:1:40:16"
+            },
+            {
+              "tick": 995,
+              "from": 40,
+              "to": 43,
+              "id": "160138:1:39:16"
+            },
+            {
+              "tick": 995,
+              "from": 40,
+              "to": 43,
+              "id": "160138:1:40:16"
+            },
+            {
+              "tick": 995,
+              "from": 43,
+              "to": 40,
+              "id": "160138:1:39:16"
+            },
+            {
+              "tick": 995,
+              "from": 43,
+              "to": 40,
+              "id": "160138:1:40:16"
+            },
+            {
+              "tick": 996,
+              "from": 36,
+              "to": 40,
+              "id": "160138:1:29:17"
+            },
+            {
+              "tick": 996,
+              "from": 36,
+              "to": 32,
+              "id": "160138:1:29:17"
+            },
+            {
+              "tick": 996,
+              "from": 38,
+              "to": 29,
+              "id": "160138:1:40:16"
+            },
+            {
+              "tick": 996,
+              "from": 40,
+              "to": 36,
+              "id": "160138:1:43:6"
+            },
+            {
+              "tick": 996,
+              "from": 40,
+              "to": 43,
+              "id": "160138:1:43:6"
+            },
+            {
+              "tick": 996,
+              "from": 43,
+              "to": 40,
+              "id": "160138:1:43:6"
+            },
+            {
+              "tick": 996,
+              "from": 43,
+              "to": 36,
+              "id": "160138:1:32:30"
+            },
+            {
+              "tick": 997,
+              "from": 32,
+              "to": 43,
+              "id": "160138:1:29:17"
+            },
+            {
+              "tick": 997,
+              "from": 32,
+              "to": 40,
+              "id": "160138:1:29:17"
+            },
+            {
+              "tick": 997,
+              "from": 36,
+              "to": 43,
+              "id": "160138:1:29:17"
+            },
+            {
+              "tick": 997,
+              "from": 36,
+              "to": 40,
+              "id": "160138:1:43:6"
+            },
+            {
+              "tick": 997,
+              "from": 40,
+              "to": 43,
+              "id": "160138:1:28:39"
+            },
+            {
+              "tick": 997,
+              "from": 40,
+              "to": 43,
+              "id": "160138:1:29:17"
+            },
+            {
+              "tick": 997,
+              "from": 43,
+              "to": 40,
+              "id": "160138:1:32:30"
+            },
+            {
+              "tick": 997,
+              "from": 43,
+              "to": 36,
+              "id": "160138:1:39:15"
+            },
+            {
+              "tick": 997,
+              "from": 29,
+              "to": 39,
+              "id": "160138:1:40:16"
+            },
+            {
+              "tick": 997,
+              "from": 29,
+              "to": 37,
+              "id": "160138:1:40:16"
+            },
+            {
+              "tick": 998,
+              "from": 43,
+              "to": 40,
+              "id": "160138:1:29:17"
+            },
+            {
+              "tick": 998,
+              "from": 43,
+              "to": 36,
+              "id": "160138:1:29:17"
+            },
+            {
+              "tick": 998,
+              "from": 36,
+              "to": 32,
+              "id": "160138:1:43:6"
+            },
+            {
+              "tick": 998,
+              "from": 36,
+              "to": 38,
+              "id": "160138:1:43:6"
+            },
+            {
+              "tick": 998,
+              "from": 40,
+              "to": 32,
+              "id": "160138:1:29:17"
+            },
+            {
+              "tick": 998,
+              "from": 40,
+              "to": 43,
+              "id": "160138:1:32:30"
+            },
+            {
+              "tick": 999,
+              "from": 43,
+              "to": 40,
+              "id": "160138:1:39:15"
+            },
+            {
+              "tick": 999,
+              "from": 43,
+              "to": 36,
+              "id": "160138:1:40:15"
+            },
+            {
+              "tick": 999,
+              "from": 36,
+              "to": 43,
+              "id": "160138:1:36:17"
+            },
+            {
+              "tick": 999,
+              "from": 36,
+              "to": 38,
+              "id": "160138:1:36:17"
+            },
+            {
+              "tick": 999,
+              "from": 40,
+              "to": 43,
+              "id": "160138:1:39:15"
+            },
+            {
+              "tick": 999,
+              "from": 40,
+              "to": 43,
+              "id": "160138:1:40:15"
+            }
+          ],
+          "heldCargo": 0,
+          "residual": -2.6645352591003757e-15
+        },
+        "carry": {
+          "members": 5,
+          "bonds": 7,
+          "facets": 4,
+          "reserveTransitionLoss": 0
+        },
+        "recipe": {
+          "name": "gate-consensus",
+          "resourceFunded": true,
+          "foodGrowthRate": 0.32,
+          "foodAttempts": 6,
+          "gateDiscovery": true,
+          "navigation": true,
+          "dormantBonds": true,
+          "movementCostMultiplier": 0.8
+        }
+      }
+    ],
+    "finalMessages": {
+      "mode": "real",
+      "advertisements": 5526,
+      "positiveAdvertisements": 199,
+      "sent": 111384,
+      "received": 52490,
+      "communicationCost": 1113.839999999132,
+      "duplicates": 56399,
+      "expired": 56991,
+      "queueDrops": 16,
+      "invalidLinks": 477,
+      "unaffordable": 48,
+      "committed": 271.96612417657946,
+      "forwarded": 723.1054235644949,
+      "arrived": 131.80727226969572,
+      "usefulConsumed": 75.62695451302713,
+      "released": 179.38462391298484,
+      "cargoSpoiled": 1.6014981977092284,
+      "cargoDeathLost": 0,
+      "cargoTransferLoss": 14.757253542132393,
+      "fulfilled": 9,
+      "arrivalCount": 403,
+      "latencySum": 7955,
+      "envelopes": [
+        {
+          "tick": 999,
+          "from": 254,
+          "to": 245,
+          "id": "170212:2:155:23"
+        },
+        {
+          "tick": 999,
+          "from": 254,
+          "to": 73,
+          "id": "170212:2:155:23"
+        },
+        {
+          "tick": 999,
+          "from": 256,
+          "to": 77,
+          "id": "170212:2:86:26"
+        },
+        {
+          "tick": 999,
+          "from": 256,
+          "to": 94,
+          "id": "170212:2:86:26"
+        },
+        {
+          "tick": 999,
+          "from": 257,
+          "to": 241,
+          "id": "170212:2:171:22"
+        },
+        {
+          "tick": 999,
+          "from": 257,
+          "to": 250,
+          "id": "170212:2:171:22"
+        },
+        {
+          "tick": 999,
+          "from": 259,
+          "to": 173,
+          "id": "170212:2:259:9"
+        },
+        {
+          "tick": 999,
+          "from": 259,
+          "to": 214,
+          "id": "170212:2:259:9"
+        },
+        {
+          "tick": 999,
+          "from": 260,
+          "to": 232,
+          "id": "170212:2:198:19"
+        },
+        {
+          "tick": 999,
+          "from": 260,
+          "to": 171,
+          "id": "170212:2:119:25"
+        },
+        {
+          "tick": 999,
+          "from": 261,
+          "to": 197,
+          "id": "170212:2:261:8"
+        },
+        {
+          "tick": 999,
+          "from": 262,
+          "to": 242,
+          "id": "170212:2:203:13"
+        },
+        {
+          "tick": 999,
+          "from": 262,
+          "to": 208,
+          "id": "170212:2:203:13"
+        },
+        {
+          "tick": 999,
+          "from": 263,
+          "to": 187,
+          "id": "170212:2:139:21"
+        },
+        {
+          "tick": 999,
+          "from": 263,
+          "to": 195,
+          "id": "170212:2:139:21"
+        },
+        {
+          "tick": 999,
+          "from": 269,
+          "to": 212,
+          "id": "170212:2:68:25"
+        },
+        {
+          "tick": 999,
+          "from": 269,
+          "to": 238,
+          "id": "170212:2:68:25"
+        },
+        {
+          "tick": 999,
+          "from": 270,
+          "to": 141,
+          "id": "170212:2:113:27"
+        },
+        {
+          "tick": 999,
+          "from": 270,
+          "to": 209,
+          "id": "170212:2:113:27"
+        },
+        {
+          "tick": 999,
+          "from": 273,
+          "to": 225,
+          "id": "170212:2:280:1"
+        },
+        {
+          "tick": 999,
+          "from": 273,
+          "to": 110,
+          "id": "170212:2:275:3"
+        },
+        {
+          "tick": 999,
+          "from": 274,
+          "to": 280,
+          "id": "170212:2:183:20"
+        },
+        {
+          "tick": 999,
+          "from": 274,
+          "to": 66,
+          "id": "170212:2:183:20"
+        },
+        {
+          "tick": 999,
+          "from": 275,
+          "to": 183,
+          "id": "170212:2:275:4"
+        },
+        {
+          "tick": 999,
+          "from": 277,
+          "to": 124,
+          "id": "170212:2:277:3"
+        },
+        {
+          "tick": 999,
+          "from": 277,
+          "to": 148,
+          "id": "170212:2:277:3"
+        },
+        {
+          "tick": 999,
+          "from": 278,
+          "to": 156,
+          "id": "170212:2:172:22"
+        },
+        {
+          "tick": 999,
+          "from": 278,
+          "to": 281,
+          "id": "170212:2:172:22"
+        },
+        {
+          "tick": 999,
+          "from": 279,
+          "to": 97,
+          "id": "170212:2:86:26"
+        },
+        {
+          "tick": 999,
+          "from": 279,
+          "to": 97,
+          "id": "170212:2:56:27"
+        },
+        {
+          "tick": 999,
+          "from": 280,
+          "to": 79,
+          "id": "170212:2:225:15"
+        },
+        {
+          "tick": 999,
+          "from": 284,
+          "to": 240,
+          "id": "170212:2:147:22"
+        },
+        {
+          "tick": 999,
+          "from": 52,
+          "to": 47,
+          "id": "170212:2:61:28"
+        },
+        {
+          "tick": 999,
+          "from": 58,
+          "to": 216,
+          "id": "170212:2:58:26"
+        },
+        {
+          "tick": 999,
+          "from": 58,
+          "to": 246,
+          "id": "170212:2:202:18"
+        },
+        {
+          "tick": 999,
+          "from": 60,
+          "to": 247,
+          "id": "170212:2:182:15"
+        },
+        {
+          "tick": 999,
+          "from": 60,
+          "to": 57,
+          "id": "170212:2:182:15"
+        },
+        {
+          "tick": 999,
+          "from": 65,
+          "to": 189,
+          "id": "170212:2:65:24"
+        },
+        {
+          "tick": 999,
+          "from": 65,
+          "to": 138,
+          "id": "170212:2:189:22"
+        },
+        {
+          "tick": 999,
+          "from": 66,
+          "to": 274,
+          "id": "170212:2:66:27"
+        },
+        {
+          "tick": 999,
+          "from": 66,
+          "to": 225,
+          "id": "170212:2:66:27"
+        },
+        {
+          "tick": 999,
+          "from": 68,
+          "to": 247,
+          "id": "170212:2:107:26"
+        },
+        {
+          "tick": 999,
+          "from": 68,
+          "to": 78,
+          "id": "170212:2:182:14"
+        },
+        {
+          "tick": 999,
+          "from": 73,
+          "to": 254,
+          "id": "170212:2:267:6"
+        },
+        {
+          "tick": 999,
+          "from": 73,
+          "to": 155,
+          "id": "170212:2:267:6"
+        },
+        {
+          "tick": 999,
+          "from": 75,
+          "to": 271,
+          "id": "170212:2:258:8"
+        },
+        {
+          "tick": 999,
+          "from": 75,
+          "to": 271,
+          "id": "170212:2:231:14"
+        },
+        {
+          "tick": 999,
+          "from": 78,
+          "to": 153,
+          "id": "170212:2:115:25"
+        },
+        {
+          "tick": 999,
+          "from": 78,
+          "to": 150,
+          "id": "170212:2:115:25"
+        },
+        {
+          "tick": 999,
+          "from": 79,
+          "to": 280,
+          "id": "170212:2:79:24"
+        },
+        {
+          "tick": 999,
+          "from": 79,
+          "to": 110,
+          "id": "170212:2:79:24"
+        },
+        {
+          "tick": 999,
+          "from": 80,
+          "to": 249,
+          "id": "170212:2:56:27"
+        },
+        {
+          "tick": 999,
+          "from": 80,
+          "to": 100,
+          "id": "170212:2:56:27"
+        },
+        {
+          "tick": 999,
+          "from": 84,
+          "to": 114,
+          "id": "170212:2:84:26"
+        },
+        {
+          "tick": 999,
+          "from": 84,
+          "to": 231,
+          "id": "170212:2:114:26"
+        },
+        {
+          "tick": 999,
+          "from": 85,
+          "to": 52,
+          "id": "170212:2:187:20"
+        },
+        {
+          "tick": 999,
+          "from": 85,
+          "to": 61,
+          "id": "170212:2:187:20"
+        },
+        {
+          "tick": 999,
+          "from": 91,
+          "to": 107,
+          "id": "170212:2:205:18"
+        },
+        {
+          "tick": 999,
+          "from": 91,
+          "to": 204,
+          "id": "170212:2:269:6"
+        },
+        {
+          "tick": 999,
+          "from": 93,
+          "to": 227,
+          "id": "170212:2:220:9"
+        },
+        {
+          "tick": 999,
+          "from": 96,
+          "to": 132,
+          "id": "170212:2:223:11"
+        },
+        {
+          "tick": 999,
+          "from": 96,
+          "to": 164,
+          "id": "170212:2:223:11"
+        },
+        {
+          "tick": 999,
+          "from": 97,
+          "to": 86,
+          "id": "170212:2:256:8"
+        },
+        {
+          "tick": 999,
+          "from": 97,
+          "to": 167,
+          "id": "170212:2:256:8"
+        },
+        {
+          "tick": 999,
+          "from": 101,
+          "to": 138,
+          "id": "170212:2:197:18"
+        },
+        {
+          "tick": 999,
+          "from": 101,
+          "to": 189,
+          "id": "170212:2:197:18"
+        },
+        {
+          "tick": 999,
+          "from": 107,
+          "to": 238,
+          "id": "170212:2:107:27"
+        },
+        {
+          "tick": 999,
+          "from": 107,
+          "to": 204,
+          "id": "170212:2:107:27"
+        },
+        {
+          "tick": 999,
+          "from": 110,
+          "to": 207,
+          "id": "170212:2:280:2"
+        },
+        {
+          "tick": 999,
+          "from": 110,
+          "to": 273,
+          "id": "170212:2:280:2"
+        },
+        {
+          "tick": 999,
+          "from": 113,
+          "to": 209,
+          "id": "170212:2:113:27"
+        },
+        {
+          "tick": 999,
+          "from": 113,
+          "to": 270,
+          "id": "170212:2:141:22"
+        },
+        {
+          "tick": 999,
+          "from": 116,
+          "to": 93,
+          "id": "170212:2:149:11"
+        },
+        {
+          "tick": 999,
+          "from": 116,
+          "to": 126,
+          "id": "170212:2:149:11"
+        },
+        {
+          "tick": 999,
+          "from": 117,
+          "to": 220,
+          "id": "170212:2:126:27"
+        },
+        {
+          "tick": 999,
+          "from": 117,
+          "to": 171,
+          "id": "170212:2:126:27"
+        },
+        {
+          "tick": 999,
+          "from": 124,
+          "to": 148,
+          "id": "170212:2:277:3"
+        },
+        {
+          "tick": 999,
+          "from": 124,
+          "to": 162,
+          "id": "170212:2:277:3"
+        },
+        {
+          "tick": 999,
+          "from": 125,
+          "to": 251,
+          "id": "170212:2:270:4"
+        },
+        {
+          "tick": 999,
+          "from": 125,
+          "to": 251,
+          "id": "170212:2:250:10"
+        },
+        {
+          "tick": 999,
+          "from": 129,
+          "to": 260,
+          "id": "170212:2:168:19"
+        },
+        {
+          "tick": 999,
+          "from": 129,
+          "to": 206,
+          "id": "170212:2:168:19"
+        },
+        {
+          "tick": 999,
+          "from": 132,
+          "to": 96,
+          "id": "170212:2:172:22"
+        },
+        {
+          "tick": 999,
+          "from": 132,
+          "to": 223,
+          "id": "170212:2:96:27"
+        },
+        {
+          "tick": 999,
+          "from": 133,
+          "to": 54,
+          "id": "170212:2:159:24"
+        },
+        {
+          "tick": 999,
+          "from": 133,
+          "to": 81,
+          "id": "170212:2:159:24"
+        },
+        {
+          "tick": 999,
+          "from": 138,
+          "to": 101,
+          "id": "170212:2:183:19"
+        },
+        {
+          "tick": 999,
+          "from": 138,
+          "to": 225,
+          "id": "170212:2:280:1"
+        },
+        {
+          "tick": 999,
+          "from": 141,
+          "to": 113,
+          "id": "170212:2:270:5"
+        },
+        {
+          "tick": 999,
+          "from": 141,
+          "to": 250,
+          "id": "170212:2:270:5"
+        },
+        {
+          "tick": 999,
+          "from": 145,
+          "to": 220,
+          "id": "170212:2:171:22"
+        },
+        {
+          "tick": 999,
+          "from": 145,
+          "to": 260,
+          "id": "170212:2:129:25"
+        },
+        {
+          "tick": 999,
+          "from": 146,
+          "to": 210,
+          "id": "170212:2:197:18"
+        },
+        {
+          "tick": 999,
+          "from": 146,
+          "to": 210,
+          "id": "170212:2:261:7"
+        },
+        {
+          "tick": 999,
+          "from": 147,
+          "to": 208,
+          "id": "170212:2:147:22"
+        },
+        {
+          "tick": 999,
+          "from": 147,
+          "to": 242,
+          "id": "170212:2:147:22"
+        },
+        {
+          "tick": 999,
+          "from": 148,
+          "to": 124,
+          "id": "170212:2:191:22"
+        },
+        {
+          "tick": 999,
+          "from": 148,
+          "to": 191,
+          "id": "170212:2:76:28"
+        },
+        {
+          "tick": 999,
+          "from": 152,
+          "to": 177,
+          "id": "170212:2:96:27"
+        },
+        {
+          "tick": 999,
+          "from": 152,
+          "to": 164,
+          "id": "170212:2:96:27"
+        },
+        {
+          "tick": 999,
+          "from": 153,
+          "to": 182,
+          "id": "170212:2:212:15"
+        },
+        {
+          "tick": 999,
+          "from": 154,
+          "to": 263,
+          "id": "170212:2:194:16"
+        },
+        {
+          "tick": 999,
+          "from": 154,
+          "to": 187,
+          "id": "170212:2:194:16"
+        },
+        {
+          "tick": 999,
+          "from": 155,
+          "to": 73,
+          "id": "170212:2:245:12"
+        },
+        {
+          "tick": 999,
+          "from": 156,
+          "to": 217,
+          "id": "170212:2:281:1"
+        },
+        {
+          "tick": 999,
+          "from": 156,
+          "to": 278,
+          "id": "170212:2:184:19"
+        },
+        {
+          "tick": 999,
+          "from": 157,
+          "to": 166,
+          "id": "170212:2:214:9"
+        },
+        {
+          "tick": 999,
+          "from": 162,
+          "to": 124,
+          "id": "170212:2:277:3"
+        },
+        {
+          "tick": 999,
+          "from": 162,
+          "to": 148,
+          "id": "170212:2:277:3"
+        },
+        {
+          "tick": 999,
+          "from": 163,
+          "to": 255,
+          "id": "170212:2:185:22"
+        },
+        {
+          "tick": 999,
+          "from": 163,
+          "to": 236,
+          "id": "170212:2:185:22"
+        },
+        {
+          "tick": 999,
+          "from": 164,
+          "to": 152,
+          "id": "170212:2:164:23"
+        },
+        {
+          "tick": 999,
+          "from": 164,
+          "to": 177,
+          "id": "170212:2:164:23"
+        },
+        {
+          "tick": 999,
+          "from": 167,
+          "to": 97,
+          "id": "170212:2:80:26"
+        },
+        {
+          "tick": 999,
+          "from": 167,
+          "to": 82,
+          "id": "170212:2:80:26"
+        },
+        {
+          "tick": 999,
+          "from": 168,
+          "to": 201,
+          "id": "170212:2:145:19"
+        },
+        {
+          "tick": 999,
+          "from": 168,
+          "to": 250,
+          "id": "170212:2:145:19"
+        },
+        {
+          "tick": 999,
+          "from": 171,
+          "to": 117,
+          "id": "170212:2:171:23"
+        },
+        {
+          "tick": 999,
+          "from": 171,
+          "to": 260,
+          "id": "170212:2:233:10"
+        },
+        {
+          "tick": 999,
+          "from": 172,
+          "to": 200,
+          "id": "170212:2:132:23"
+        },
+        {
+          "tick": 999,
+          "from": 172,
+          "to": 184,
+          "id": "170212:2:132:23"
+        },
+        {
+          "tick": 999,
+          "from": 177,
+          "to": 152,
+          "id": "170212:2:177:23"
+        },
+        {
+          "tick": 999,
+          "from": 177,
+          "to": 164,
+          "id": "170212:2:177:23"
+        },
+        {
+          "tick": 999,
+          "from": 179,
+          "to": 194,
+          "id": "170212:2:242:11"
+        },
+        {
+          "tick": 999,
+          "from": 179,
+          "to": 139,
+          "id": "170212:2:242:11"
+        },
+        {
+          "tick": 999,
+          "from": 181,
+          "to": 132,
+          "id": "170212:2:181:20"
+        },
+        {
+          "tick": 999,
+          "from": 182,
+          "to": 63,
+          "id": "170212:2:247:9"
+        },
+        {
+          "tick": 999,
+          "from": 182,
+          "to": 153,
+          "id": "170212:2:247:9"
+        }
+      ],
+      "heldCargo": 0.5957940107261337,
+      "residual": -2.682298827494378e-13
+    },
+    "finalStateDigest": "5cddd313a91949afb0f810802acfbde500009c14f65bd0f8e0ef7562a3b19be8"
+  },
+  "outcomeDigest": "1c5c34a64b29cd367d3335dd6f18192a2fd476a2477db8371582e0bae5db9a02",
+  "cost": {
+    "wallMs": 311908.67260000005,
+    "threadCpuMs": 171078,
+    "sampledPeakHeapBytes": 171354776,
+    "note": "Thread CPU when available; sampled worker heap, not process RSS or electrical energy. Costs vary with contention."
+  },
+  "finishedAt": "2026-11-09T12:36:15.011Z",
+  "attempts": [
+    {
+      "status": "completed",
+      "at": "2026-11-09T12:36:15.011Z",
+      "error": null
+    }
+  ],
+  "recordDigest": "d503e30f7e735beaa3cb18444a3f1edf059fa1f92397ae57b792afe36ca806d8"
+}

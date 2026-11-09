@@ -47,6 +47,14 @@ const fingerprint=await checkpointFingerprint();
 const captured=decodeCheckpoint(captureCheckpoint(evolved.sim,evolved.controller,fingerprint),fingerprint);
 const restored=world('off');restoreCheckpoint(restored.sim,restored.controller,captured);
 assert.equal(restored.sim.resourcePolicyRandom(),evolved.sim.resourcePolicyRandom(),'policy RNG resumes independently');
+const trajectory=world('evolved');prepareResourcePolicies(trajectory.sim);
+for(let i=0;i<80;i++)trajectory.sim.step();
+const resumed=world('off');restoreCheckpoint(resumed.sim,resumed.controller,
+ decodeCheckpoint(captureCheckpoint(trajectory.sim,trajectory.controller,fingerprint),fingerprint));
+for(let i=0;i<100;i++){trajectory.sim.step();resumed.sim.step();}
+assert.deepEqual(resumed.sim.getSnapshot(),trajectory.sim.getSnapshot(),'active policy trajectory must resume exactly');
+assert.equal(resumed.sim.random.getState(),trajectory.sim.random.getState());
+assert.equal(resumed.sim.resourcePolicyRandom.getState(),trajectory.sim.resourcePolicyRandom.getState());
 const fixed=world('fixed'),off=world('off');
 prepareResourcePolicies(fixed.sim);assert.ok(fixed.sim.organisms.every(m=>m.resourcePolicy.saving===.15));
 prepareResourcePolicies(off.sim);assert.ok(off.sim.organisms.every(m=>m.resourcePolicy===undefined));

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "75548329efcf0d16c3a62206a43c8c95313278c2061d0c5c23e64f7881a89703",
+  "sourceHash": "badfe581a3099955a29fc49cdc0a21ff226a9520a2e21022d4a16b8d95753bf6",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "local-messaging-first-screen",
+    "question": "Do genuine paid demand messages and reverse-path edible food delivery improve useful delivery and survival relative to local-only and shuffled reports, without the centralized hunger gradient? No reinforcement is added.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      2000
+    ],
+    "seedBlocks": {
+      "screening": [
+        160104,
+        160121,
+        160138
+      ],
+      "validation": [
+        782113,
+        982451
+      ]
+    },
+    "control": "local-only",
+    "primaryMetric": "starvationDeaths",
+    "treatments": [
+      {
+        "id": "reference",
+        "overrides": {
+          "bond.localMessaging.mode": "reference"
+        }
+      },
+      {
+        "id": "local-only",
+        "overrides": {
+          "bond.localMessaging.mode": "local-only"
+        }
+      },
+      {
+        "id": "real",
+        "overrides": {
+          "bond.localMessaging.mode": "real"
+        }
+      },
+      {
+        "id": "shuffled",
+        "overrides": {
+          "bond.localMessaging.mode": "shuffled"
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 2,
+      "maxJobSeconds": 1200,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "screening"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-11-09T12:17:23.610Z",
+      "workers": 2,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 12,
+      "identity": {
+        "sourceHash": "badfe581a3099955a29fc49cdc0a21ff226a9520a2e21022d4a16b8d95753bf6",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "1aafdfb0fa532a2c9b6fd3495e88c26d4204461c",
+        "branch": "codex/genesis-consolidation",
+        "dirtyStatus": ""
+      },
+      "finishedAt": "2026-11-09T12:36:15.304Z",
+      "completed": 12,
+      "failed": 0,
+      "cancelled": false
+    },
+    {
+      "startedAt": "2026-11-09T12:38:37.635Z",
+      "workers": 1,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 0,
+      "identity": {
+        "sourceHash": "badfe581a3099955a29fc49cdc0a21ff226a9520a2e21022d4a16b8d95753bf6",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "1aafdfb0fa532a2c9b6fd3495e88c26d4204461c",
+        "branch": "codex/genesis-consolidation",
+        "dirtyStatus": ""
+      },
+      "finishedAt": "2026-11-09T12:38:37.788Z",
+      "completed": 0,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}

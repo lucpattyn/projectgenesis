@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "4c1368fa1d3aad1ccc9b63f6702ae41b8d3a91661977d6556387c1258ff9a2bd",
+  "sourceHash": "74d5adab18b68eb3590e8cf566d396d07c4416dc0038771f44b0fc2499146620",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "heritable-storage-policy-screen",
+    "question": "Does bounded inherited variation in surplus saving improve structural performance relative to fixed saving, inheritance-only and independently resampled offspring? This is a small first screen, not established adaptation.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      1200
+    ],
+    "seedBlocks": {
+      "screening": [
+        410009,
+        411022,
+        412035
+      ],
+      "validation": [
+        940001,
+        941014
+      ]
+    },
+    "control": "fixed",
+    "primaryMetric": "bondTicks",
+    "treatments": [
+      {
+        "id": "fixed",
+        "overrides": {
+          "bond.resourcePolicy.mode": "fixed"
+        }
+      },
+      {
+        "id": "evolved",
+        "overrides": {
+          "bond.resourcePolicy.mode": "evolved"
+        }
+      },
+      {
+        "id": "resampled",
+        "overrides": {
+          "bond.resourcePolicy.mode": "resampled"
+        }
+      },
+      {
+        "id": "inherit-only",
+        "overrides": {
+          "bond.resourcePolicy.mode": "inherit-only"
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 2,
+      "maxJobSeconds": 1200,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "screening"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-11-09T12:32:44.748Z",
+      "workers": 2,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 12,
+      "identity": {
+        "sourceHash": "74d5adab18b68eb3590e8cf566d396d07c4416dc0038771f44b0fc2499146620",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "23cba42af144f255735c36d9f4f318e4be25200e",
+        "branch": "codex/genesis-consolidation",
+        "dirtyStatus": "M research-results/guided-image-memory-task.json\n?? REINCARNATION_DEPLOYMENT_HANDOFF.md"
+      },
+      "finishedAt": "2026-11-09T12:40:52.559Z",
+      "completed": 12,
+      "failed": 0,
+      "cancelled": false
+    },
+    {
+      "startedAt": "2026-11-09T12:41:33.227Z",
+      "workers": 1,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 0,
+      "identity": {
+        "sourceHash": "74d5adab18b68eb3590e8cf566d396d07c4416dc0038771f44b0fc2499146620",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "23cba42af144f255735c36d9f4f318e4be25200e",
+        "branch": "codex/genesis-consolidation",
+        "dirtyStatus": "M CONSOLIDATION_PLAN_2026-11-09.md\n M LOCAL_MESSAGING_2026-11-09.md\n M research-results/guided-image-memory-task.json\n M test/resource-policy.mjs\n?? REINCARNATION_DEPLOYMENT_HANDOFF.md\n?? research-results/ablation-screen-2026-11-09/\n?? research-results/messaging-screen-2026-11-09/"
+      },
+      "finishedAt": "2026-11-09T12:41:33.323Z",
+      "completed": 0,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}

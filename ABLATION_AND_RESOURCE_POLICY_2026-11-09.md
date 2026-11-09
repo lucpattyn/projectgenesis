@@ -17,7 +17,7 @@ node scripts/analyze-factorial.mjs data/ablation-screen
 
 The analysis validates record hashes and matched arm identity, excludes incomplete seed quartets explicitly, and reports conditional effects plus the interaction `both - no-contact - no-circulation + neither`. Seeds, not ticks, are replicates. Runtime costs are not watts; ratios use actual simulated operating expense and are descriptive, not a complete global energy ledger.
 
-Simplification gate: nominate a lean *preset*, then validate against reference on untouched seeds/environments and a longer soak, including founder replacement and cost. Do not delete code, hide failures, or change defaults from this small pilot. Mixed interactions mean keep mechanisms switchable. Module extraction must preserve parity. Measured results will be recorded separately.
+Simplification gate: nominate a lean *preset*, then validate against reference on untouched seeds/environments and a longer soak, including founder replacement and cost. Do not delete code, hide failures, or change defaults from this small pilot. Mixed interactions mean keep mechanisms switchable. Module extraction must preserve parity. All 12 runs completed: interactions were seed-dependent and no uniformly non-regressing simplification was demonstrated. See `CONSOLIDATION_RESULTS_2026-11-09.md` for raw evidence, measured results and the open acceptance gate.
 
 ## Stage 5 — a bounded inherited saving policy
 
@@ -44,6 +44,6 @@ npm run test:resource-policy
 npm run batch -- --manifest config/batches/resource-policy-screen.json --out data/resource-policy-screen --workers 2
 ```
 
-The first screen predeclares three new screening seeds × four modes × 1,200 ticks. `initialPolicies`, per-sample distributions, final distributions, ordinary/cycle inheritance counts, effective mutations, costs, actual configs and state digests are saved. Separate held-out seeds are declared but not implicitly run. A mean trait shift alone is not adaptation: compare evolved against fixed, resampled and inherit-only, examine reproduction/carry exposure, and require fresh environments and a longer horizon before claiming improvement. Wall/CPU cost includes the evolutionary run; there is no separate offline training yet.
+The first screen predeclares three new screening seeds × four modes × 1,200 ticks. `initialPolicies`, per-sample/final distribution summaries (mean/min/max), ordinary/cycle inheritance counts, effective mutations, costs, actual configs and state digests are saved. All 12 runs completed. Evolved saving produced 20 mutations but had less bond-time than fixed 15% saving in every seed; it remains off by default. See `CONSOLIDATION_RESULTS_2026-11-09.md`. Separate held-out seeds are declared but were not run. A mean trait shift alone is not adaptation: compare evolved against fixed, resampled and inherit-only, examine reproduction/carry exposure, and require fresh environments and a longer horizon before claiming improvement. Wall/CPU cost includes the evolutionary run; there is no separate offline training yet.
 
 Tests cover equal founders, bounded mutation, actual paid storage phenotype, inheritance-disabled controls, independent RNG, checkpoint continuation, carried traits, cycle offspring and fixed/off physical parity. Neither fixture success nor policy variation establishes intelligence or generalization.

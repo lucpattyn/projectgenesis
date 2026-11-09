@@ -43,4 +43,18 @@ Frozen fixture (12 ticks, no external food production, spoilage disabled for iso
 
 The predeclared ecological screen is `config/batches/messaging-screen.json`: four treatments, three prior development seeds, 2,000 ticks each, primary outcome starvation deaths. Held-out seeds are declared but not automatically used. All arms retain the same reproduction setting (runway off). Compare real with local-only **and shuffled**, with the reference as a separate benchmark; account for actual costs and all failed runs.
 
-Ecological results are pending. Do not add reinforcement or enable this as default merely because the chain test works. If the screen is inconclusive/negative, preserve that result and continue ablation/evolution as separately controlled experiments rather than stacking bonuses onto messaging.
+## Measured ecological screen — do not promote
+
+All 12 screening jobs completed (24,000 ticks, no failures) at immutable code `1aafdfb0fa532a2c9b6fd3495e88c26d4204461c`, Node v24.14.1, source hash `badfe581a3099955a29fc49cdc0a21ff226a9520a2e21022d4a16b8d95753bf6`. Raw records, actual configurations, costs and paired summaries are in `research-results/messaging-screen-2026-11-09`.
+
+| Seed | Reference / local-only / real / shuffled hunger deaths | Real / shuffled useful food | Real / shuffled signaling expense |
+|---|---|---:|---:|
+|160104|124 / 134 / 136 / 173|199.595 / 65.921|1764.13 / 1871.11|
+|160121|20 / 26 / 39 / 22|42.040 / 5.321|591.43 / 558.87|
+|160138|17 / 10 / 46 / 28|83.534 / 12.020|1340.58 / 516.88|
+
+Truthful content delivered more tagged useful food than shuffled content on all three seeds. But the declared primary outcome failed to improve: real messaging caused 2/13/36 more hunger deaths than local-only (mean +17; descriptive paired bootstrap interval +2 to +36). Versus shuffled, the death differences were -37/+17/+18: mixed, not a convincing content-dependent survival gain. Death counts are not population-normalized mortality rates; greater growth also changes exposure. Real messaging increased bond-time relative to local-only in two seeds and decreased it in one, with much larger final population in the third. Do not select the attractive third seed while ignoring its costs/deaths.
+
+Real/shuffled traffic and cost diverged in the dynamic ecology; the matched-envelope claim applies only to the frozen fixture. All pantry/cargo checks passed; maximum absolute cargo-ledger residual was below `3e-11`. Useful food is transferred existing inventory, not generated energy. Thread CPU includes changing population/workload and is not an electrical measurement.
+
+Decision: retain reference behavior as default, with no reinforcement bonus. The content-sensitive transport mechanism is real, but this fixed-cadence protocol is too expensive to claim an ecological improvement. A future *separate* protocol study can reduce redundant advertisements with explicit silence/identity leakage controls. No held-out validation, 30-seed screen or 10,000-tick messaging soak was run. Continue ablation/evolution independently rather than stacking survival bonuses onto this negative primary result.

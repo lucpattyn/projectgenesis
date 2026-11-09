@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "58712d2344c62ff700bab06799601f33e44c1f3987486de422cf741ede78f900",
+  "sourceHash": "badfe581a3099955a29fc49cdc0a21ff226a9520a2e21022d4a16b8d95753bf6",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "contact-circulation-factorial-screen",
+    "question": "What are the separate and interacting effects of contact harvesting and fast-loop circulation in the stable pantry ecology? This small factorial screen does not authorize deleting mechanisms or changing defaults.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      2000
+    ],
+    "seedBlocks": {
+      "screening": [
+        160104,
+        160121,
+        160138
+      ],
+      "validation": [
+        782113,
+        982451
+      ]
+    },
+    "control": "reference",
+    "primaryMetric": "bondTicks",
+    "treatments": [
+      {
+        "id": "reference",
+        "overrides": {}
+      },
+      {
+        "id": "no-contact",
+        "overrides": {
+          "bond.organismHarvest.enabled": false
+        }
+      },
+      {
+        "id": "no-circulation",
+        "overrides": {
+          "bond.loopCirculation.enabled": false,
+          "bond.loopCirculation.closureEnabled": false
+        }
+      },
+      {
+        "id": "neither",
+        "overrides": {
+          "bond.organismHarvest.enabled": false,
+          "bond.loopCirculation.enabled": false,
+          "bond.loopCirculation.closureEnabled": false
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 2,
+      "maxJobSeconds": 1200,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "screening"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-11-09T12:20:00.095Z",
+      "workers": 1,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 12,
+      "identity": {
+        "sourceHash": "badfe581a3099955a29fc49cdc0a21ff226a9520a2e21022d4a16b8d95753bf6",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "1aafdfb0fa532a2c9b6fd3495e88c26d4204461c",
+        "branch": "codex/genesis-consolidation",
+        "dirtyStatus": ""
+      },
+      "finishedAt": "2026-11-09T12:40:40.731Z",
+      "completed": 12,
+      "failed": 0,
+      "cancelled": false
+    },
+    {
+      "startedAt": "2026-11-09T12:41:03.104Z",
+      "workers": 1,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 0,
+      "identity": {
+        "sourceHash": "badfe581a3099955a29fc49cdc0a21ff226a9520a2e21022d4a16b8d95753bf6",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "1aafdfb0fa532a2c9b6fd3495e88c26d4204461c",
+        "branch": "codex/genesis-consolidation",
+        "dirtyStatus": ""
+      },
+      "finishedAt": "2026-11-09T12:41:03.223Z",
+      "completed": 0,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}
