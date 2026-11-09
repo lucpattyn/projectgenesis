@@ -16,9 +16,9 @@ Preserve the published tag and the unrelated local research output/handoff. Do n
 
 Acceptance: deterministic resume and crash recovery tests; existing release/parity tests; HTTP viewer/compression/startup tests; measured representative raw/compressed payload sizes. Keep the existing demo running while using isolated test processes.
 
-Result: new checkpoint/viewer/process-restart tests passed, including independent environmental RNG, actual grown-structure carry, corrupt-file recovery and saved-preset precedence. Existing release/accounting/rendering/speed-parity suite passed. The 250-tick fixture went from 780,629 raw full-state bytes to 376,892 viewer bytes, or 41,396 viewer+gzip bytes (full+gzip: 65,389). See `CHECKPOINTS_AND_VIEWER_2026-11-09.md`. No CPU/energy-saving or biological improvement claim. Stage 2 is next; stages 2–5 are not implemented yet.
+Result: new checkpoint/viewer/process-restart tests passed, including independent environmental RNG, actual grown-structure carry, corrupt-file recovery and saved-preset precedence. Existing release/accounting/rendering/speed-parity suite passed. The 250-tick fixture went from 780,629 raw full-state bytes to 376,892 viewer bytes, or 41,396 viewer+gzip bytes (full+gzip: 65,389). See `CHECKPOINTS_AND_VIEWER_2026-11-09.md`. No CPU/energy-saving or biological improvement claim. Stages 3–5 remain unimplemented.
 
-## 2. Reusable multi-seed evaluation
+## 2. Reusable multi-seed evaluation — implemented, pilot pending
 
 - Build a bounded worker/process pool around independent seeded simulations. Never parallelize one world's mutable tick across workers in the first implementation.
 - One manifest declares treatments, seed blocks, tick horizons, parameter values and research question. Record code identity, run configuration, costs, failed runs and raw results.
@@ -26,6 +26,8 @@ Result: new checkpoint/viewer/process-restart tests passed, including independen
 - Support multi-cycle/10,000-tick soak runs and structural lineage/founder replacement, not just final bond counts. Limit resource usage and keep batch work separate from public viewing.
 
 Acceptance: worker-count invariance, restart/resume of completed batch jobs without duplicate runs, deterministic results and an honest small pilot before costly validation.
+
+The harness and regression tests are implemented; see `MULTI_SEED_RUNNER_2026-11-09.md`. Tests verify worker-count/prefix identity, observer non-intervention, resume, explicit failure/retry/cancellation, locks/timeouts and founder-death/ambiguous lineage handling. A six-job development-seed pilot is the remaining measurement gate. Templates for 30-seed screens and 10,000-tick soaks exist but are not yet executed.
 
 ## 3. Narrow messaging experiment
 

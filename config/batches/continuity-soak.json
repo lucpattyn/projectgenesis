@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "continuity-soak-template",
+  "question": "Can unambiguously tracked bonded components persist through actual founder deaths across ten worlds? Results require the fixed graph continuity definition, not final bond counts alone.",
+  "profile": "adaptive-foraging",
+  "cycleTicks": 1000,
+  "sampleEvery": 500,
+  "horizons": [10000],
+  "seedBlocks": {"screening": [160104, 160121, 160138], "validation": [782113, 982451]},
+  "control": "control",
+  "primaryMetric": "longestLineageTicks",
+  "treatments": [{"id": "control", "overrides": {}}],
+  "resources": {"maxWorkers": 2, "maxJobSeconds": 7200, "workerHeapMb": 512}
+}

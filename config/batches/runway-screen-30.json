@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "runway-thirty-seed-screen",
+  "question": "Prospective paired screen of resource-aware reproduction versus the stable pantry/circulation control; validation seeds remain separate and are not used for tuning.",
+  "profile": "adaptive-foraging",
+  "cycleTicks": 1000,
+  "sampleEvery": 250,
+  "horizons": [
+    2000
+  ],
+  "seedBlocks": {
+    "screening": [
+      410009,
+      411022,
+      412035,
+      413048,
+      414061,
+      415074,
+      416087,
+      417100,
+      418113,
+      419126,
+      420139,
+      421152,
+      422165,
+      423178,
+      424191,
+      425204,
+      426217,
+      427230,
+      428243,
+      429256,
+      430269,
+      431282,
+      432295,
+      433308,
+      434321,
+      435334,
+      436347,
+      437360,
+      438373,
+      439386
+    ],
+    "validation": [
+      940001,
+      941014,
+      942027,
+      943040,
+      944053,
+      945066,
+      946079,
+      947092,
+      948105,
+      949118
+    ]
+  },
+  "control": "control",
+  "primaryMetric": "bondTicks",
+  "treatments": [
+    {
+      "id": "control",
+      "overrides": {}
+    },
+    {
+      "id": "runway",
+      "overrides": {
+        "bond.reproductionRunway.enabled": true,
+        "bond.reproductionRunway.horizonTicks": 60
+      }
+    }
+  ],
+  "resources": {
+    "maxWorkers": 2,
+    "maxJobSeconds": 900,
+    "workerHeapMb": 384
+  }
+}

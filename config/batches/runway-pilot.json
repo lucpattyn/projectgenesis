@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "runway-infrastructure-pilot",
+  "question": "Does the bounded batch runner reproduce matched control and birth-runway outcomes across a cycle boundary? This is an infrastructure pilot, not independent validation of survival benefits.",
+  "profile": "adaptive-foraging",
+  "cycleTicks": 1000,
+  "sampleEvery": 250,
+  "horizons": [1200],
+  "seedBlocks": {"screening": [160104, 160121, 160138], "validation": [782113, 982451]},
+  "control": "control",
+  "primaryMetric": "bondTicks",
+  "treatments": [
+    {"id": "control", "overrides": {}},
+    {"id": "runway", "overrides": {"bond.reproductionRunway.enabled": true, "bond.reproductionRunway.horizonTicks": 60}}
+  ],
+  "resources": {"maxWorkers": 2, "maxJobSeconds": 900, "workerHeapMb": 384}
+}
