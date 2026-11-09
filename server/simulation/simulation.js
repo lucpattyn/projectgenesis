@@ -13,6 +13,7 @@ import { prepareFoodPantries, storeHarvest, loseDeadPantry, pantrySnapshot, sett
 import {harvestPassingOrganisms} from './organism-harvest.js';
 import {reproductionRunway,recordRunwayBirth} from './reproduction-runway.js';
 import {resetLocalMessaging,messageSnapshot} from './local-messaging.js';
+import {inheritResourcePolicy,resetResourcePolicies,resourcePolicySnapshot} from './resource-policy.js';
 import {prepareLoopCirculation,applyLoopCirculation,noteUsefulClosure} from './loop-circulation.js';
 import { prepareAdaptiveMorphology, applyMorphologyEnvironment, fieldAt, localResourceValue, foragingNeed } from "./adaptive-morphology.js";
 import { World } from "./world.js";
@@ -938,6 +939,7 @@ export class Simulation {
       this.nextOrganismId += 1;
       newborns.push(child);
       recordRunwayBirth(this,organism,child);
+      inheritResourcePolicy(this,organism,child);
       this.lastOrdinaryReproductionParents.add(organism.id);
       occupied.add(`${childPosition.x},${childPosition.y}`);
       this.births += 1;
@@ -1051,6 +1053,7 @@ export class Simulation {
       this.nextOrganismId += 1;
       newborns.push(child);
       recordRunwayBirth(this,parent,child);
+      inheritResourcePolicy(this,parent,child);
       occupied.add(`${child.x},${child.y}`);
       this.births += 1;
       this.structuralBirths += 1;
@@ -1180,6 +1183,7 @@ export class Simulation {
       this.nextOrganismId += 1;
       newborns.push(child);
       recordRunwayBirth(this,parent,child);
+      inheritResourcePolicy(this,parent,child);
       occupied.add(`${child.x},${child.y}`);
       usedParents.add(parent.id);
       this.births += 1;
@@ -1725,6 +1729,7 @@ export class Simulation {
 
   reset() {
     resetLocalMessaging(this);
+    resetResourcePolicies(this);
     this.reproductionRunwayBirths=[];this.reproductionRunwayDenied=0;
     this.loopCirculationStats=null;this.loopCirculationPlan=[];this.loopCirculationMembers=new Set();
     this.loopCirculationLast=[];this.loopCirculationAppliedTick=null;this.loopClosureContext=null;
@@ -4937,6 +4942,7 @@ export class Simulation {
       bonding: {
         ...this.config.bond,
         localMessaging:{...this.config.bond.localMessaging,...messageSnapshot(this)},
+        resourcePolicy:resourcePolicySnapshot(this),
         reproductionRunway:{...this.config.bond.reproductionRunway,denied:this.reproductionRunwayDenied??0},
         loopCirculation:{...this.config.bond.loopCirculation,...this.loopCirculationStats,compartments:this.loopCirculationLast??[]},
         organismHarvest: {...this.config.bond.organismHarvest, ...this.organismHarvestStats,

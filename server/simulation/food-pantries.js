@@ -3,6 +3,7 @@
 import {COLORS,stock,total,cargoTotal,storedTotal,stats,loss,operatingTarget,foodMarker,
  localPantryMode,remainingBandwidth,spendBandwidth} from './pantry-inventory.js';
 import {processLocalMessaging} from './local-messaging.js';
+import {prepareResourcePolicies,savingsFraction} from './resource-policy.js';
 export const pantriesEnabled=sim=>Boolean(sim.config.bond.adaptiveMorphology?.enabled && sim.config.bond.foodPantries?.enabled);
 
 function canonical(ids) {
@@ -159,6 +160,7 @@ export function settlePantryMaintenance(sim,edgeKeys=null) {
 
 export function prepareFoodPantries(sim) {
  if(!pantriesEnabled(sim))return;
+ prepareResourcePolicies(sim);
  const policy=sim.config.bond.foodPantries,s=stats(sim);
  sim.pantryMarkersThisTick=0;
  if(localPantryMode(sim)){sim.pantryOutboundThisTick=new Map();sim.messageMarkersThisTick=0;}
@@ -241,7 +243,7 @@ export function storeHarvest(sim,member,result) {
   member.energyLedger.losses.capacityOverflow-=overflow;room-=overflow;s.overflowSaved+=overflow;
  }
  const fraction=policy.reliableReservesEnabled && policy.adaptiveReuseEnabled
-  ? Math.max(policy.harvestFraction,policy.savingsFraction):policy.harvestFraction;
+  ? Math.max(policy.harvestFraction,savingsFraction(sim,member)):policy.harvestFraction;
  const surplus=Math.min(room,Math.max(0,member.energy-sim.getReproductionEnergyFloor(member)),
   Math.max(0,result.consumedEnergy-overflow)*fraction);
  member.energy-=surplus;

@@ -1,8 +1,8 @@
 # Tomorrow's handoff: useful local messaging between bonded organisms
 
-Prepared 24 October 2026. Status: **plan only — no messaging implementation or measured benefit yet**.
+Prepared 24 October 2026. Historical plan; implemented locally on 9 November. See `LOCAL_MESSAGING_2026-11-09.md` for protocol differences, tests and current evidence. No general ecological benefit is established.
 
-Update 9 November: this is stage 3 of `CONSOLIDATION_PLAN_2026-11-09.md`, on `codex/genesis-consolidation`. Complete infrastructure and evaluation-runner gates first; the earlier suggestion of a separate messaging branch below is superseded by that staged branch plan. Messaging has not yet been implemented.
+Update 9 November: this is stage 3 of `CONSOLIDATION_PLAN_2026-11-09.md`, on `codex/genesis-consolidation`. Infrastructure and runner gates passed. The separate-branch suggestion below is superseded. Fixed-cadence zero-inclusive advertisements replace hunger-only sends to prevent sender identity from defeating the shuffled-content control. No reinforcement is added pending ecological evidence.
 
 ## 1. Resume from this exact release
 

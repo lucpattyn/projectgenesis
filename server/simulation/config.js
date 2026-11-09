@@ -417,6 +417,9 @@ export const BASE_CONFIG = {
       maximumMealFraction: 0.25,
       efficiency: 0.98
     },
+    resourcePolicy: {
+      mode:'off',minimum:0,maximum:0.3,mutationRate:0.1,mutationStep:0.03
+    },
     localMessaging: {
       mode: 'reference',
       hopCost: 0.01,

@@ -1,0 +1,15 @@
+{
+  "schemaVersion":1,
+  "id":"contact-circulation-factorial-screen",
+  "question":"What are the separate and interacting effects of contact harvesting and fast-loop circulation in the stable pantry ecology? This small factorial screen does not authorize deleting mechanisms or changing defaults.",
+  "profile":"adaptive-foraging","cycleTicks":1000,"sampleEvery":250,"horizons":[2000],
+  "seedBlocks":{"screening":[160104,160121,160138],"validation":[782113,982451]},
+  "control":"reference","primaryMetric":"bondTicks",
+  "treatments":[
+    {"id":"reference","overrides":{}},
+    {"id":"no-contact","overrides":{"bond.organismHarvest.enabled":false}},
+    {"id":"no-circulation","overrides":{"bond.loopCirculation.enabled":false,"bond.loopCirculation.closureEnabled":false}},
+    {"id":"neither","overrides":{"bond.organismHarvest.enabled":false,"bond.loopCirculation.enabled":false,"bond.loopCirculation.closureEnabled":false}}
+  ],
+  "resources":{"maxWorkers":2,"maxJobSeconds":1200,"workerHeapMb":512}
+}

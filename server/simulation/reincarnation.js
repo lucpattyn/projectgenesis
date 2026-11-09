@@ -1,6 +1,7 @@
 // Bounded, inspectable world cycling for the exploratory intelligence branch.
 // A cycle changes environmental parameters, never organism code or learned data.
 import { Organism } from "./organism.js";
+import {inheritResourcePolicy} from './resource-policy.js';
 
 export class ReincarnationController {
   constructor({ cycleTicks = 1000, seed = 160103, enabled = true, maximumHistory = 24, evolutionEnabled = true, workRewardsEnabled = true, adaptiveShrinkingEnabled = false, energyConservationEnabled = false, harvestMemberSupportEnabled = false, adaptiveMorphologyEnabled = false } = {}) {
@@ -231,6 +232,7 @@ export class ReincarnationController {
           random: simulation.random, generation: parent.generation + 1, mutation,
           nodeTrace: Math.min(0.2, (parent.nodeTrace ?? 0) * 0.1) });
         this.inheritance.descendants += 1;
+        inheritResourcePolicy(simulation,parent,simulation.organisms[index],'cycle');
         simulation.organisms[index].morphologyPreferences = Object.fromEntries(Object.entries(parent.morphologyPreferences??{}).map(([key,value])=>[key,value*0.1]));
         if (mutation) this.inheritance.mutations += 1;
       }

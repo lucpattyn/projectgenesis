@@ -12,7 +12,7 @@ export function pairedEstimate(values) {
 export function summarize(manifest,jobs,records,requestedBlocks) {
   const metrics=['bondTicks','finalBonds','totalDeaths','starvationDeaths','ageDeaths','births','longestLineageTicks',
     'lineagesOutlivingFounders','longestMotifTicks','operatingExpense','pantryFed','pantryBondFuel',
-    'messagesSent','communicationCost','cargoCommitted','messageArrived','messageUseful','messageFulfilled'];
+    'messagesSent','communicationCost','cargoCommitted','messageArrived','messageUseful','messageFulfilled','policyBirthInheritances','policyCycleInheritances','policyMutations'];
   const byId=new Map(records.map(r=>[r.job.id,r])),groups=[];
   for(const block of requestedBlocks)for(const ticks of manifest.horizons) {
     const planned=jobs.filter(job=>job.block===block&&job.ticks===ticks);

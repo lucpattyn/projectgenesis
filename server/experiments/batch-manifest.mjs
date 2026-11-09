@@ -11,7 +11,8 @@ const booleanPaths=['bond.foodPantries.enabled','bond.foodPantries.adaptiveReuse
  'bond.adaptiveMorphology.learningEnabled','bond.adaptiveMorphology.renewalEnabled'];
 const numericPaths={'bond.reproductionRunway.horizonTicks':[1,500],
  'bond.foodPantries.savingsFraction':[0,1],'bond.loopCirculation.efficiency':[0.01,1]};
-const enumPaths={'bond.localMessaging.mode':['reference','local-only','real','shuffled']};
+const enumPaths={'bond.localMessaging.mode':['reference','local-only','real','shuffled'],
+ 'bond.resourcePolicy.mode':['off','fixed','evolved','resampled','inherit-only']};
 export function applyOverrides(config,overrides={}) {
   for(const [path,value] of Object.entries(overrides)) {
     if(enumPaths[path]){if(!enumPaths[path].includes(value))throw new Error(`Invalid mode: ${path}`);}

@@ -4,6 +4,8 @@ Development work on `codex/genesis-consolidation` follows the [five-stage consol
 
 Stage 2 adds an independent [multi-seed evaluation harness](MULTI_SEED_RUNNER_2026-11-09.md): bounded workers, resumable per-run results, separate screening/validation seeds, paired summaries and conservative founder/structural-continuity measurements. Start with `npm run test:batch`, then the small manifest/CLI commands in that guide. The 30-seed and 10,000-tick templates are not automatically run, and no messaging or new survival behavior is introduced by this infrastructure.
 
+Stages 3–5 add opt-in [paid local messaging](LOCAL_MESSAGING_2026-11-09.md), a [matched factorial ablation and one-trait inherited saving experiment](ABLATION_AND_RESOURCE_POLICY_2026-11-09.md). These retain control modes and explicit costs; working code is not evidence of improved ecology or learned intelligence. The published demo defaults remain unchanged.
+
 Primes, also called Project Genesis, is a long-term Artificial Life research project built around a server-driven simulation engine. Its central hypothesis is that prime factorization can serve as a canonical language for generation: a prime represents one irreducible generator, while a composite represents their composition.
 
 ## Start here — what we are trying to achieve
