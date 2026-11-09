@@ -1,5 +1,7 @@
 # Project Genesis (Primes)
 
+Development work on `codex/genesis-consolidation` follows the [five-stage consolidation plan](CONSOLIDATION_PLAN_2026-11-09.md). Stage 1 adds opt-in deterministic world checkpoints and smaller, gzip-capable viewer updates without changing ecological rules. See [checkpoint operations and measured payloads](CHECKPOINTS_AND_VIEWER_2026-11-09.md). The published `genesis-demo-2026-10-24` tag remains unchanged; this development work is not yet pushed or deployed.
+
 Primes, also called Project Genesis, is a long-term Artificial Life research project built around a server-driven simulation engine. Its central hypothesis is that prime factorization can serve as a canonical language for generation: a prime represents one irreducible generator, while a composite represents their composition.
 
 ## Start here — what we are trying to achieve

@@ -259,6 +259,11 @@ function renderGenomeInspector(snapshot) {
     return;
   }
 
+  if(!organism.brain) {
+    genomeInspector.textContent='Loading selected organism details…';
+    return;
+  }
+
   const capabilities = organism.capabilities
     .map((capability) => `<li><strong>${capability.prime}${capability.power > 1 ? `^${capability.power}` : ""}: ${capability.name}</strong> - ${capability.description}</li>`)
     .join("");
@@ -353,9 +358,9 @@ function renderBrainGraph(brain, container) {
 function renderLiveBrain(snapshot) {
   const organism = snapshot.organisms.find((item) => item.id === selectedOrganismId);
 
-  if (!organism) {
+  if (!organism?.brain) {
     liveBrainTitle.textContent = "Generated Brain";
-    liveBrainContent.textContent = "No living organism is currently available to inspect.";
+    liveBrainContent.textContent = organism?'Loading selected organism details…':"No living organism is currently available to inspect.";
     return;
   }
 
@@ -488,7 +493,8 @@ async function loadSnapshot() {
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), 4000);
   try {
-    const snapshot = await fetchJson("/api/state", { signal: controller.signal });
+    const selected=selectedOrganismId===null?'':`&selected=${encodeURIComponent(selectedOrganismId)}`;
+    const snapshot = await fetchJson(`/api/state?view=viewer${selected}`, { signal: controller.signal });
     if (snapshot.serverSessionId && snapshot.serverSessionId !== lastServerSessionId) {
       lastServerSessionId = snapshot.serverSessionId;
       lastRenderedSnapshotVersion = -1;
@@ -663,6 +669,7 @@ canvas.addEventListener("click", (event) => {
   if (currentSnapshot) {
     renderGenomeInspector(currentSnapshot);
   }
+  loadSnapshot();
 });
 
 loadSnapshot();

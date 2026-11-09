@@ -1,7 +1,11 @@
 import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
+import {gzip} from 'node:zlib';
+import {promisify} from 'node:util';
 import { readFile } from "node:fs/promises";
-import { extname, join, normalize } from "node:path";
+import { extname, join, normalize, resolve } from "node:path";
+import {checkpointFingerprint,captureCheckpoint,restoreCheckpoint,checkpointWriter,loadCheckpoint} from './checkpoints.js';
+import {viewerState} from './viewer-state.js';
 import { DEFAULT_CONFIG } from "./simulation/config.js";
 import { Simulation } from "./simulation/simulation.js";
 import { ExperimentRunner } from "./experiments/experiment-runner.js";
@@ -33,11 +37,35 @@ const reincarnation = new ReincarnationController({ cycleTicks: 1000,
   adaptiveMorphologyEnabled: adaptiveEnabled });
 const originalSimulationStep = simulation.step.bind(simulation);
 simulation.stop();
+const checkpointPath=process.env.GENESIS_CHECKPOINT_PATH?resolve(process.env.GENESIS_CHECKPOINT_PATH):null;
+const checkpointInterval=Number(process.env.GENESIS_CHECKPOINT_INTERVAL_TICKS??250);
+if(!Number.isSafeInteger(checkpointInterval)||checkpointInterval<1)throw new Error('Invalid checkpoint interval');
+if(checkpointPath&&process.env.GENESIS_VISUAL_RELAY==='1')throw new Error('Checkpointing cannot be combined with the visual relay fixture');
+const checkpointCode=checkpointPath?await checkpointFingerprint():null;
+const checkpoints=checkpointPath?checkpointWriter(checkpointPath,checkpointCode):null;
+let ticksSinceCheckpoint=0;
+async function queueCheckpoint() {
+  if(!checkpoints)return Promise.resolve();
+  return checkpoints.save(captureCheckpoint(simulation,reincarnation,checkpointCode));
+}
 simulation.step = () => {
   originalSimulationStep();
   reincarnation.observe(simulation);
+  if(checkpoints&&++ticksSinceCheckpoint>=checkpointInterval) {
+    ticksSinceCheckpoint=0;
+    queueCheckpoint().catch(error=>{
+      checkpoints.status.lastError=error.message;
+      console.error(`Checkpoint save failed: ${error.message}`);
+    });
+  }
 };
-reincarnation.applyRecipe(simulation, reincarnation.chooseRecipe());
+const resumed=checkpointPath?await loadCheckpoint(checkpointPath,checkpointCode):null;
+if(resumed) {
+  restoreCheckpoint(simulation,reincarnation,resumed.state);
+  delete resumed.state; // Retain only provenance, not a second frozen world in memory.
+  console.log(`Resumed world from ${resumed.source}; checkpoint settings take precedence over startup presets.`);
+} else reincarnation.applyRecipe(simulation, reincarnation.chooseRecipe());
+if(checkpoints)await queueCheckpoint();
 simulation.start();
 const publicDir = join(process.cwd(), "public");
 const experimentRunner = new ExperimentRunner(join(process.cwd(), "data", "experiment-history.json"));
@@ -108,6 +136,24 @@ function sendJson(response, statusCode, payload) {
   response.end(JSON.stringify(payload));
 }
 
+const gzipAsync=promisify(gzip);
+function acceptsGzip(header='') {
+  const entries=String(header).split(',').map(entry=>entry.trim().split(';'));
+  const entry=entries.find(([name])=>name.trim().toLowerCase()==='gzip')
+    ??entries.find(([name])=>name.trim()==='*');
+  if(!entry)return false;
+  const q=entry.slice(1).find(value=>value.trim().startsWith('q='));
+  return !q||Number(q.trim().slice(2))>0;
+}
+async function sendState(request,response,payload) {
+  const raw=Buffer.from(JSON.stringify({...payload,serverSessionId}));
+  const compressed=acceptsGzip(request.headers['accept-encoding'])&&raw.length>=1024;
+  const body=compressed?await gzipAsync(raw):raw;
+  response.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',
+    Vary:'Accept-Encoding','Content-Length':body.length,...(compressed?{'Content-Encoding':'gzip'}:{})});
+  response.end(body);
+}
+
 async function readRequestBody(request) {
   const chunks = [];
 
@@ -124,7 +170,11 @@ async function readRequestBody(request) {
 
 async function handleApi(request, response, url) {
   if (request.method === "GET" && url.pathname === "/api/state") {
-    sendJson(response, 200, { ...simulation.getSnapshot(), reincarnation: reincarnation.snapshot(simulation) });
+    let state={...simulation.getSnapshot(),reincarnation:reincarnation.snapshot(simulation),
+      persistence:checkpoints?{...checkpoints.status,resumedFrom:resumed?.source??null}:{enabled:false}};
+    if(checkpoints)state.telemetry={...state.telemetry,storage:'Bounded telemetry included in periodic world checkpoints; not a full replay log.'};
+    if(url.searchParams.get('view')==='viewer')state=viewerState(state,Number(url.searchParams.get('selected')));
+    await sendState(request,response,state);
     return true;
   }
 
@@ -360,6 +410,18 @@ const server = createServer(async (request, response) => {
     });
   }
 });
+
+let shuttingDown=false;
+async function shutdown() {
+  if(shuttingDown)return;shuttingDown=true;simulation.stop();
+  const closed=new Promise(resolve=>server.close(resolve));
+  server.closeAllConnections();
+  try {
+    await queueCheckpoint();if(checkpoints)await checkpoints.flush();
+    await closed;process.exit(0);
+  } catch(error){console.error(`Final checkpoint failed: ${error.message}`);process.exit(1);}
+}
+process.on('SIGINT',shutdown);process.on('SIGTERM',shutdown);
 
 server.listen(DEFAULT_CONFIG.server.port, DEFAULT_CONFIG.server.host, () => {
   console.log(

@@ -10,13 +10,22 @@ export function normalizeSeed(seed) {
 export function createSeededRandom(seed) {
   let state = normalizeSeed(seed);
 
-  return () => {
+  const random = () => {
     state += 0x6d2b79f5;
     let value = state;
     value = Math.imul(value ^ (value >>> 15), value | 1);
     value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
     return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
   };
+  // Preserve the original number-state algorithm exactly; do not truncate the
+  // accumulated state on save/restore or alter the sequence of existing seeds.
+  random.getState = () => state;
+  random.setState = value => {
+    if (!Number.isFinite(value) || !Number.isInteger(value) || value < 0)
+      throw new Error('Invalid seeded random state');
+    state = value;
+  };
+  return random;
 }
 
 export function randomInt(maxExclusive, random) {
