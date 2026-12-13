@@ -1,0 +1,2238 @@
+{
+  "schemaVersion": 1,
+  "question": "Exploratory revision: also admit substantial ordinary paid body transfers, not only emergencies/pantry meals. First seed of urgent-only screen was neutral with just one biased plan; complete its remaining seeds separately. Test local learning and weak inheritance/sharing separately, plus scrambled priors and their combination, with no new resource or changed legal actions. Same declared continuity/bond-time/hunger gate. Three untouched held-out seeds reserved for frozen candidate and relevant controls, not tuning.",
+  "primaryMetric": "longestLineageTicks",
+  "groups": [
+    {
+      "block": "screening",
+      "ticks": 2000,
+      "treatments": [
+        {
+          "id": "off",
+          "planned": 3,
+          "completed": 1,
+          "failed": 0,
+          "missing": 2,
+          "means": {
+            "bondTicks": 199142,
+            "finalBonds": 225,
+            "totalDeaths": 346,
+            "starvationDeaths": 268,
+            "ageDeaths": 78,
+            "births": 490,
+            "longestLineageTicks": 716,
+            "lineagesOutlivingFounders": 3,
+            "longestMotifTicks": 521,
+            "operatingExpense": 142171.65625122876,
+            "pantryFed": 749.4078215381924,
+            "pantryBondFuel": 336.95810878426227,
+            "messagesSent": 0,
+            "communicationCost": 0,
+            "cargoCommitted": 0,
+            "messageArrived": 0,
+            "messageUseful": 0,
+            "messageFulfilled": 0,
+            "policyBirthInheritances": 0,
+            "policyCycleInheritances": 0,
+            "policyMutations": 0,
+            "contactBanked": 0,
+            "reserveContacts": 0,
+            "wasteCaptured": 0,
+            "wasteCaptureCost": 0,
+            "organismTicks": 178578,
+            "hungerPer1000": 1.5007447725923686,
+            "fastPantryFed": 0,
+            "nurseryFood": 0,
+            "nurseryBirths": 0,
+            "nurserySurvived50": 0,
+            "nurseryDiedBefore50": 0,
+            "nurseryCensored": 0,
+            "nurseryAfterParentDeath50": 0,
+            "nurseryAfterAgeDeath50": 0,
+            "nurseryHandoverCensored": 0,
+            "nurseryMissingParent": 0,
+            "experienceFeedback": 0,
+            "experienceAdmitted": 0,
+            "experienceOrdinaryAdmitted": 0,
+            "experienceCost": 0,
+            "experienceInherited": 0,
+            "experienceShared": 0,
+            "experienceChoices": 0,
+            "experienceBiasedChoices": 0,
+            "experienceSquaredError": 0,
+            "experienceMeanSquaredError": 0,
+            "experienceAbandonedDeath": 0
+          }
+        },
+        {
+          "id": "observe",
+          "planned": 3,
+          "completed": 1,
+          "failed": 0,
+          "missing": 2,
+          "means": {
+            "bondTicks": 209901,
+            "finalBonds": 217,
+            "totalDeaths": 383,
+            "starvationDeaths": 322,
+            "ageDeaths": 61,
+            "births": 555,
+            "longestLineageTicks": 684,
+            "lineagesOutlivingFounders": 0,
+            "longestMotifTicks": 524,
+            "operatingExpense": 138960.21843933756,
+            "pantryFed": 395.91804614094025,
+            "pantryBondFuel": 335.5669700543074,
+            "messagesSent": 0,
+            "communicationCost": 0,
+            "cargoCommitted": 0,
+            "messageArrived": 0,
+            "messageUseful": 0,
+            "messageFulfilled": 0,
+            "policyBirthInheritances": 0,
+            "policyCycleInheritances": 0,
+            "policyMutations": 0,
+            "contactBanked": 0,
+            "reserveContacts": 0,
+            "wasteCaptured": 0,
+            "wasteCaptureCost": 0,
+            "organismTicks": 196342,
+            "hungerPer1000": 1.6399955180246713,
+            "fastPantryFed": 0,
+            "nurseryFood": 0,
+            "nurseryBirths": 0,
+            "nurserySurvived50": 0,
+            "nurseryDiedBefore50": 0,
+            "nurseryCensored": 0,
+            "nurseryAfterParentDeath50": 0,
+            "nurseryAfterAgeDeath50": 0,
+            "nurseryHandoverCensored": 0,
+            "nurseryMissingParent": 0,
+            "experienceFeedback": 1121,
+            "experienceAdmitted": 1162,
+            "experienceOrdinaryAdmitted": 1119,
+            "experienceCost": 11.619999999999829,
+            "experienceInherited": 0,
+            "experienceShared": 0,
+            "experienceChoices": 0,
+            "experienceBiasedChoices": 0,
+            "experienceSquaredError": 104.46241806333006,
+            "experienceMeanSquaredError": 92.98147334464832,
+            "experienceAbandonedDeath": 15
+          }
+        },
+        {
+          "id": "learn",
+          "planned": 3,
+          "completed": 0,
+          "failed": 0,
+          "missing": 3,
+          "means": {
+            "bondTicks": null,
+            "finalBonds": null,
+            "totalDeaths": null,
+            "starvationDeaths": null,
+            "ageDeaths": null,
+            "births": null,
+            "longestLineageTicks": null,
+            "lineagesOutlivingFounders": null,
+            "longestMotifTicks": null,
+            "operatingExpense": null,
+            "pantryFed": null,
+            "pantryBondFuel": null,
+            "messagesSent": null,
+            "communicationCost": null,
+            "cargoCommitted": null,
+            "messageArrived": null,
+            "messageUseful": null,
+            "messageFulfilled": null,
+            "policyBirthInheritances": null,
+            "policyCycleInheritances": null,
+            "policyMutations": null,
+            "contactBanked": null,
+            "reserveContacts": null,
+            "wasteCaptured": null,
+            "wasteCaptureCost": null,
+            "organismTicks": null,
+            "hungerPer1000": null,
+            "fastPantryFed": null,
+            "nurseryFood": null,
+            "nurseryBirths": null,
+            "nurserySurvived50": null,
+            "nurseryDiedBefore50": null,
+            "nurseryCensored": null,
+            "nurseryAfterParentDeath50": null,
+            "nurseryAfterAgeDeath50": null,
+            "nurseryHandoverCensored": null,
+            "nurseryMissingParent": null,
+            "experienceFeedback": null,
+            "experienceAdmitted": null,
+            "experienceOrdinaryAdmitted": null,
+            "experienceCost": null,
+            "experienceInherited": null,
+            "experienceShared": null,
+            "experienceChoices": null,
+            "experienceBiasedChoices": null,
+            "experienceSquaredError": null,
+            "experienceMeanSquaredError": null,
+            "experienceAbandonedDeath": null
+          }
+        },
+        {
+          "id": "permuted",
+          "planned": 3,
+          "completed": 0,
+          "failed": 0,
+          "missing": 3,
+          "means": {
+            "bondTicks": null,
+            "finalBonds": null,
+            "totalDeaths": null,
+            "starvationDeaths": null,
+            "ageDeaths": null,
+            "births": null,
+            "longestLineageTicks": null,
+            "lineagesOutlivingFounders": null,
+            "longestMotifTicks": null,
+            "operatingExpense": null,
+            "pantryFed": null,
+            "pantryBondFuel": null,
+            "messagesSent": null,
+            "communicationCost": null,
+            "cargoCommitted": null,
+            "messageArrived": null,
+            "messageUseful": null,
+            "messageFulfilled": null,
+            "policyBirthInheritances": null,
+            "policyCycleInheritances": null,
+            "policyMutations": null,
+            "contactBanked": null,
+            "reserveContacts": null,
+            "wasteCaptured": null,
+            "wasteCaptureCost": null,
+            "organismTicks": null,
+            "hungerPer1000": null,
+            "fastPantryFed": null,
+            "nurseryFood": null,
+            "nurseryBirths": null,
+            "nurserySurvived50": null,
+            "nurseryDiedBefore50": null,
+            "nurseryCensored": null,
+            "nurseryAfterParentDeath50": null,
+            "nurseryAfterAgeDeath50": null,
+            "nurseryHandoverCensored": null,
+            "nurseryMissingParent": null,
+            "experienceFeedback": null,
+            "experienceAdmitted": null,
+            "experienceOrdinaryAdmitted": null,
+            "experienceCost": null,
+            "experienceInherited": null,
+            "experienceShared": null,
+            "experienceChoices": null,
+            "experienceBiasedChoices": null,
+            "experienceSquaredError": null,
+            "experienceMeanSquaredError": null,
+            "experienceAbandonedDeath": null
+          }
+        },
+        {
+          "id": "inherited",
+          "planned": 3,
+          "completed": 0,
+          "failed": 0,
+          "missing": 3,
+          "means": {
+            "bondTicks": null,
+            "finalBonds": null,
+            "totalDeaths": null,
+            "starvationDeaths": null,
+            "ageDeaths": null,
+            "births": null,
+            "longestLineageTicks": null,
+            "lineagesOutlivingFounders": null,
+            "longestMotifTicks": null,
+            "operatingExpense": null,
+            "pantryFed": null,
+            "pantryBondFuel": null,
+            "messagesSent": null,
+            "communicationCost": null,
+            "cargoCommitted": null,
+            "messageArrived": null,
+            "messageUseful": null,
+            "messageFulfilled": null,
+            "policyBirthInheritances": null,
+            "policyCycleInheritances": null,
+            "policyMutations": null,
+            "contactBanked": null,
+            "reserveContacts": null,
+            "wasteCaptured": null,
+            "wasteCaptureCost": null,
+            "organismTicks": null,
+            "hungerPer1000": null,
+            "fastPantryFed": null,
+            "nurseryFood": null,
+            "nurseryBirths": null,
+            "nurserySurvived50": null,
+            "nurseryDiedBefore50": null,
+            "nurseryCensored": null,
+            "nurseryAfterParentDeath50": null,
+            "nurseryAfterAgeDeath50": null,
+            "nurseryHandoverCensored": null,
+            "nurseryMissingParent": null,
+            "experienceFeedback": null,
+            "experienceAdmitted": null,
+            "experienceOrdinaryAdmitted": null,
+            "experienceCost": null,
+            "experienceInherited": null,
+            "experienceShared": null,
+            "experienceChoices": null,
+            "experienceBiasedChoices": null,
+            "experienceSquaredError": null,
+            "experienceMeanSquaredError": null,
+            "experienceAbandonedDeath": null
+          }
+        },
+        {
+          "id": "scrambled",
+          "planned": 3,
+          "completed": 0,
+          "failed": 0,
+          "missing": 3,
+          "means": {
+            "bondTicks": null,
+            "finalBonds": null,
+            "totalDeaths": null,
+            "starvationDeaths": null,
+            "ageDeaths": null,
+            "births": null,
+            "longestLineageTicks": null,
+            "lineagesOutlivingFounders": null,
+            "longestMotifTicks": null,
+            "operatingExpense": null,
+            "pantryFed": null,
+            "pantryBondFuel": null,
+            "messagesSent": null,
+            "communicationCost": null,
+            "cargoCommitted": null,
+            "messageArrived": null,
+            "messageUseful": null,
+            "messageFulfilled": null,
+            "policyBirthInheritances": null,
+            "policyCycleInheritances": null,
+            "policyMutations": null,
+            "contactBanked": null,
+            "reserveContacts": null,
+            "wasteCaptured": null,
+            "wasteCaptureCost": null,
+            "organismTicks": null,
+            "hungerPer1000": null,
+            "fastPantryFed": null,
+            "nurseryFood": null,
+            "nurseryBirths": null,
+            "nurserySurvived50": null,
+            "nurseryDiedBefore50": null,
+            "nurseryCensored": null,
+            "nurseryAfterParentDeath50": null,
+            "nurseryAfterAgeDeath50": null,
+            "nurseryHandoverCensored": null,
+            "nurseryMissingParent": null,
+            "experienceFeedback": null,
+            "experienceAdmitted": null,
+            "experienceOrdinaryAdmitted": null,
+            "experienceCost": null,
+            "experienceInherited": null,
+            "experienceShared": null,
+            "experienceChoices": null,
+            "experienceBiasedChoices": null,
+            "experienceSquaredError": null,
+            "experienceMeanSquaredError": null,
+            "experienceAbandonedDeath": null
+          }
+        },
+        {
+          "id": "shared",
+          "planned": 3,
+          "completed": 0,
+          "failed": 0,
+          "missing": 3,
+          "means": {
+            "bondTicks": null,
+            "finalBonds": null,
+            "totalDeaths": null,
+            "starvationDeaths": null,
+            "ageDeaths": null,
+            "births": null,
+            "longestLineageTicks": null,
+            "lineagesOutlivingFounders": null,
+            "longestMotifTicks": null,
+            "operatingExpense": null,
+            "pantryFed": null,
+            "pantryBondFuel": null,
+            "messagesSent": null,
+            "communicationCost": null,
+            "cargoCommitted": null,
+            "messageArrived": null,
+            "messageUseful": null,
+            "messageFulfilled": null,
+            "policyBirthInheritances": null,
+            "policyCycleInheritances": null,
+            "policyMutations": null,
+            "contactBanked": null,
+            "reserveContacts": null,
+            "wasteCaptured": null,
+            "wasteCaptureCost": null,
+            "organismTicks": null,
+            "hungerPer1000": null,
+            "fastPantryFed": null,
+            "nurseryFood": null,
+            "nurseryBirths": null,
+            "nurserySurvived50": null,
+            "nurseryDiedBefore50": null,
+            "nurseryCensored": null,
+            "nurseryAfterParentDeath50": null,
+            "nurseryAfterAgeDeath50": null,
+            "nurseryHandoverCensored": null,
+            "nurseryMissingParent": null,
+            "experienceFeedback": null,
+            "experienceAdmitted": null,
+            "experienceOrdinaryAdmitted": null,
+            "experienceCost": null,
+            "experienceInherited": null,
+            "experienceShared": null,
+            "experienceChoices": null,
+            "experienceBiasedChoices": null,
+            "experienceSquaredError": null,
+            "experienceMeanSquaredError": null,
+            "experienceAbandonedDeath": null
+          }
+        },
+        {
+          "id": "inherited-shared",
+          "planned": 3,
+          "completed": 0,
+          "failed": 0,
+          "missing": 3,
+          "means": {
+            "bondTicks": null,
+            "finalBonds": null,
+            "totalDeaths": null,
+            "starvationDeaths": null,
+            "ageDeaths": null,
+            "births": null,
+            "longestLineageTicks": null,
+            "lineagesOutlivingFounders": null,
+            "longestMotifTicks": null,
+            "operatingExpense": null,
+            "pantryFed": null,
+            "pantryBondFuel": null,
+            "messagesSent": null,
+            "communicationCost": null,
+            "cargoCommitted": null,
+            "messageArrived": null,
+            "messageUseful": null,
+            "messageFulfilled": null,
+            "policyBirthInheritances": null,
+            "policyCycleInheritances": null,
+            "policyMutations": null,
+            "contactBanked": null,
+            "reserveContacts": null,
+            "wasteCaptured": null,
+            "wasteCaptureCost": null,
+            "organismTicks": null,
+            "hungerPer1000": null,
+            "fastPantryFed": null,
+            "nurseryFood": null,
+            "nurseryBirths": null,
+            "nurserySurvived50": null,
+            "nurseryDiedBefore50": null,
+            "nurseryCensored": null,
+            "nurseryAfterParentDeath50": null,
+            "nurseryAfterAgeDeath50": null,
+            "nurseryHandoverCensored": null,
+            "nurseryMissingParent": null,
+            "experienceFeedback": null,
+            "experienceAdmitted": null,
+            "experienceOrdinaryAdmitted": null,
+            "experienceCost": null,
+            "experienceInherited": null,
+            "experienceShared": null,
+            "experienceChoices": null,
+            "experienceBiasedChoices": null,
+            "experienceSquaredError": null,
+            "experienceMeanSquaredError": null,
+            "experienceAbandonedDeath": null
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "treatment": "off",
+          "control": "observe",
+          "direction": "treatment minus control",
+          "missingSeeds": [
+            713317,
+            713333
+          ],
+          "metrics": {
+            "bondTicks": {
+              "n": 1,
+              "meanDifference": -10759,
+              "bootstrap95": null
+            },
+            "finalBonds": {
+              "n": 1,
+              "meanDifference": 8,
+              "bootstrap95": null
+            },
+            "totalDeaths": {
+              "n": 1,
+              "meanDifference": -37,
+              "bootstrap95": null
+            },
+            "starvationDeaths": {
+              "n": 1,
+              "meanDifference": -54,
+              "bootstrap95": null
+            },
+            "ageDeaths": {
+              "n": 1,
+              "meanDifference": 17,
+              "bootstrap95": null
+            },
+            "births": {
+              "n": 1,
+              "meanDifference": -65,
+              "bootstrap95": null
+            },
+            "longestLineageTicks": {
+              "n": 1,
+              "meanDifference": 32,
+              "bootstrap95": null
+            },
+            "lineagesOutlivingFounders": {
+              "n": 1,
+              "meanDifference": 3,
+              "bootstrap95": null
+            },
+            "longestMotifTicks": {
+              "n": 1,
+              "meanDifference": -3,
+              "bootstrap95": null
+            },
+            "operatingExpense": {
+              "n": 1,
+              "meanDifference": 3211.437811891199,
+              "bootstrap95": null
+            },
+            "pantryFed": {
+              "n": 1,
+              "meanDifference": 353.4897753972521,
+              "bootstrap95": null
+            },
+            "pantryBondFuel": {
+              "n": 1,
+              "meanDifference": 1.3911387299548892,
+              "bootstrap95": null
+            },
+            "messagesSent": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "communicationCost": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "cargoCommitted": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "messageArrived": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "messageUseful": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "messageFulfilled": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "policyBirthInheritances": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "policyCycleInheritances": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "policyMutations": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "contactBanked": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "reserveContacts": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "wasteCaptured": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "wasteCaptureCost": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "organismTicks": {
+              "n": 1,
+              "meanDifference": -17764,
+              "bootstrap95": null
+            },
+            "hungerPer1000": {
+              "n": 1,
+              "meanDifference": -0.13925074543230265,
+              "bootstrap95": null
+            },
+            "fastPantryFed": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "nurseryFood": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "nurseryBirths": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "nurserySurvived50": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "nurseryDiedBefore50": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "nurseryCensored": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "nurseryAfterParentDeath50": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "nurseryAfterAgeDeath50": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "nurseryHandoverCensored": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "nurseryMissingParent": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "experienceFeedback": {
+              "n": 1,
+              "meanDifference": -1121,
+              "bootstrap95": null
+            },
+            "experienceAdmitted": {
+              "n": 1,
+              "meanDifference": -1162,
+              "bootstrap95": null
+            },
+            "experienceOrdinaryAdmitted": {
+              "n": 1,
+              "meanDifference": -1119,
+              "bootstrap95": null
+            },
+            "experienceCost": {
+              "n": 1,
+              "meanDifference": -11.619999999999829,
+              "bootstrap95": null
+            },
+            "experienceInherited": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "experienceShared": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "experienceChoices": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "experienceBiasedChoices": {
+              "n": 1,
+              "meanDifference": 0,
+              "bootstrap95": null
+            },
+            "experienceSquaredError": {
+              "n": 1,
+              "meanDifference": -104.46241806333006,
+              "bootstrap95": null
+            },
+            "experienceMeanSquaredError": {
+              "n": 1,
+              "meanDifference": -92.98147334464832,
+              "bootstrap95": null
+            },
+            "experienceAbandonedDeath": {
+              "n": 1,
+              "meanDifference": -15,
+              "bootstrap95": null
+            }
+          }
+        },
+        {
+          "treatment": "learn",
+          "control": "observe",
+          "direction": "treatment minus control",
+          "missingSeeds": [
+            713301,
+            713317,
+            713333
+          ],
+          "metrics": {
+            "bondTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "finalBonds": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "totalDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "starvationDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "ageDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "births": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "longestLineageTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "lineagesOutlivingFounders": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "longestMotifTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "operatingExpense": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "pantryFed": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "pantryBondFuel": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messagesSent": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "communicationCost": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "cargoCommitted": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messageArrived": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messageUseful": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messageFulfilled": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "policyBirthInheritances": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "policyCycleInheritances": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "policyMutations": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "contactBanked": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "reserveContacts": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "wasteCaptured": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "wasteCaptureCost": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "organismTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "hungerPer1000": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "fastPantryFed": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryFood": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryBirths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurserySurvived50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryDiedBefore50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryCensored": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryAfterParentDeath50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryAfterAgeDeath50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryHandoverCensored": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryMissingParent": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceFeedback": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceAdmitted": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceOrdinaryAdmitted": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceCost": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceInherited": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceShared": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceChoices": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceBiasedChoices": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceSquaredError": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceMeanSquaredError": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceAbandonedDeath": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            }
+          }
+        },
+        {
+          "treatment": "permuted",
+          "control": "observe",
+          "direction": "treatment minus control",
+          "missingSeeds": [
+            713301,
+            713317,
+            713333
+          ],
+          "metrics": {
+            "bondTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "finalBonds": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "totalDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "starvationDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "ageDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "births": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "longestLineageTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "lineagesOutlivingFounders": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "longestMotifTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "operatingExpense": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "pantryFed": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "pantryBondFuel": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messagesSent": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "communicationCost": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "cargoCommitted": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messageArrived": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messageUseful": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messageFulfilled": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "policyBirthInheritances": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "policyCycleInheritances": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "policyMutations": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "contactBanked": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "reserveContacts": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "wasteCaptured": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "wasteCaptureCost": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "organismTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "hungerPer1000": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "fastPantryFed": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryFood": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryBirths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurserySurvived50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryDiedBefore50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryCensored": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryAfterParentDeath50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryAfterAgeDeath50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryHandoverCensored": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryMissingParent": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceFeedback": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceAdmitted": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceOrdinaryAdmitted": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceCost": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceInherited": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceShared": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceChoices": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceBiasedChoices": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceSquaredError": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceMeanSquaredError": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceAbandonedDeath": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            }
+          }
+        },
+        {
+          "treatment": "inherited",
+          "control": "observe",
+          "direction": "treatment minus control",
+          "missingSeeds": [
+            713301,
+            713317,
+            713333
+          ],
+          "metrics": {
+            "bondTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "finalBonds": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "totalDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "starvationDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "ageDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "births": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "longestLineageTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "lineagesOutlivingFounders": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "longestMotifTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "operatingExpense": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "pantryFed": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "pantryBondFuel": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messagesSent": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "communicationCost": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "cargoCommitted": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messageArrived": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messageUseful": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messageFulfilled": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "policyBirthInheritances": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "policyCycleInheritances": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "policyMutations": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "contactBanked": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "reserveContacts": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "wasteCaptured": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "wasteCaptureCost": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "organismTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "hungerPer1000": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "fastPantryFed": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryFood": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryBirths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurserySurvived50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryDiedBefore50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryCensored": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryAfterParentDeath50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryAfterAgeDeath50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryHandoverCensored": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryMissingParent": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceFeedback": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceAdmitted": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceOrdinaryAdmitted": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceCost": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceInherited": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceShared": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceChoices": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceBiasedChoices": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceSquaredError": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceMeanSquaredError": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceAbandonedDeath": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            }
+          }
+        },
+        {
+          "treatment": "scrambled",
+          "control": "observe",
+          "direction": "treatment minus control",
+          "missingSeeds": [
+            713301,
+            713317,
+            713333
+          ],
+          "metrics": {
+            "bondTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "finalBonds": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "totalDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "starvationDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "ageDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "births": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "longestLineageTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "lineagesOutlivingFounders": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "longestMotifTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "operatingExpense": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "pantryFed": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "pantryBondFuel": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messagesSent": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "communicationCost": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "cargoCommitted": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messageArrived": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messageUseful": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messageFulfilled": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "policyBirthInheritances": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "policyCycleInheritances": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "policyMutations": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "contactBanked": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "reserveContacts": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "wasteCaptured": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "wasteCaptureCost": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "organismTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "hungerPer1000": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "fastPantryFed": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryFood": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryBirths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurserySurvived50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryDiedBefore50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryCensored": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryAfterParentDeath50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryAfterAgeDeath50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryHandoverCensored": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryMissingParent": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceFeedback": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceAdmitted": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceOrdinaryAdmitted": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceCost": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceInherited": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceShared": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceChoices": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceBiasedChoices": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceSquaredError": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceMeanSquaredError": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceAbandonedDeath": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            }
+          }
+        },
+        {
+          "treatment": "shared",
+          "control": "observe",
+          "direction": "treatment minus control",
+          "missingSeeds": [
+            713301,
+            713317,
+            713333
+          ],
+          "metrics": {
+            "bondTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "finalBonds": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "totalDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "starvationDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "ageDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "births": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "longestLineageTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "lineagesOutlivingFounders": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "longestMotifTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "operatingExpense": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "pantryFed": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "pantryBondFuel": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messagesSent": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "communicationCost": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "cargoCommitted": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messageArrived": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messageUseful": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messageFulfilled": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "policyBirthInheritances": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "policyCycleInheritances": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "policyMutations": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "contactBanked": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "reserveContacts": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "wasteCaptured": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "wasteCaptureCost": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "organismTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "hungerPer1000": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "fastPantryFed": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryFood": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryBirths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurserySurvived50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryDiedBefore50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryCensored": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryAfterParentDeath50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryAfterAgeDeath50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryHandoverCensored": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryMissingParent": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceFeedback": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceAdmitted": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceOrdinaryAdmitted": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceCost": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceInherited": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceShared": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceChoices": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceBiasedChoices": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceSquaredError": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceMeanSquaredError": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceAbandonedDeath": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            }
+          }
+        },
+        {
+          "treatment": "inherited-shared",
+          "control": "observe",
+          "direction": "treatment minus control",
+          "missingSeeds": [
+            713301,
+            713317,
+            713333
+          ],
+          "metrics": {
+            "bondTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "finalBonds": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "totalDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "starvationDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "ageDeaths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "births": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "longestLineageTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "lineagesOutlivingFounders": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "longestMotifTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "operatingExpense": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "pantryFed": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "pantryBondFuel": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messagesSent": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "communicationCost": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "cargoCommitted": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messageArrived": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messageUseful": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "messageFulfilled": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "policyBirthInheritances": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "policyCycleInheritances": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "policyMutations": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "contactBanked": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "reserveContacts": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "wasteCaptured": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "wasteCaptureCost": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "organismTicks": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "hungerPer1000": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "fastPantryFed": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryFood": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryBirths": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurserySurvived50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryDiedBefore50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryCensored": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryAfterParentDeath50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryAfterAgeDeath50": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryHandoverCensored": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "nurseryMissingParent": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceFeedback": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceAdmitted": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceOrdinaryAdmitted": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceCost": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceInherited": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceShared": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceChoices": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceBiasedChoices": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceSquaredError": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceMeanSquaredError": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            },
+            "experienceAbandonedDeath": {
+              "n": 0,
+              "meanDifference": null,
+              "bootstrap95": null
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "unrequestedBlocks": [
+    "validation"
+  ],
+  "warning": "Seeds are the paired units, not ticks, motifs or workers. Screening and validation are separate. Percentile bootstrap intervals (2000 fixed-RNG resamples) are descriptive, especially at small n; no multiple-comparison correction or general survival/intelligence claim. Missing/failed runs are explicit; no unpaired imputation. Runtime costs are not electrical energy."
+}

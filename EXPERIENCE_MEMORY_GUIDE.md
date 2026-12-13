@@ -8,7 +8,7 @@ After actually helping an adjacent bonded member with a substantial meal or emer
 
 A four-coefficient online predictor relates that outcome to an intercept and three local inputs: relative remaining life, operating-energy buffer and decaying support history on that connection. Weights start at zero. A mean-only predictor is recorded as a simple comparison. Coefficients and confidence fade every tick. No archive of coordinates, successful shapes or unlimited episodes accumulates.
 
-The acquired predictor can bias a bounded fraction of otherwise legal local offspring site/partner choices. The original first legal choice remains the fallback. This first experiment does not prioritize food away from the hungriest members or add another reproduction impulse. A `biased plan` counter means a proposed choice changed; failed/unused plans are not births or rescued bonds.
+The acquired predictor can bias a bounded fraction of otherwise legal local offspring site/partner choices. The original first legal choice remains the fallback. This first experiment does not prioritize food away from the hungriest members or add another reproduction impulse. Ordinary renewal honors the selected anchor only if it already qualifies for the old paid two-anchor action, with the same seed budget and no extra partner. `Biased plans` are proposals; `committedBirths`/the visible `applied births` count an actual changed placement or paid anchor, not necessarily a rescued bond. Offspring survival is measured separately.
 
 ## Children and neighbours
 
@@ -36,7 +36,7 @@ npm run test:release
 npm run start:memory
 ```
 
-Open `http://localhost:3002/`. This is a separate optional canvas; stable and paid-nursery comparison worlds use ports 3000 and 3001. The small status line reports lessons, changed plans, inherited priors and paid sharing **for the current world**; counters return to zero each cycle. Memory alone need not cause an immediately different-looking shape. The preset initially enables local learning only, with inheritance and sharing off pending evidence.
+Open `http://localhost:3002/`. This is a separate optional canvas; stable and paid-nursery comparison worlds use ports 3000 and 3001. The small status line reports lessons, applied birth choices, inherited priors and paid sharing **for the current world**; counters return to zero each cycle. Memory alone need not cause an immediately different-looking shape. The preset initially enables local learning only, with inheritance and sharing off pending evidence.
 
 Startup variables:
 
@@ -54,7 +54,7 @@ The ordinary-support revision also records full configured normal body-transfer 
 Reproduce the initial local screen from its pinned code revision, not a later edited checkout:
 
 ```powershell
-node scripts/run-batch.mjs --manifest config/batches/experience-memory-local-screen.json --out data/experience-local --workers 2
+node scripts/run-batch.mjs --manifest config/batches/experience-memory-actuated-screen.json --out data/experience-actuated --workers 2
 ```
 
 Raw results include source hash, Node version, all seed outcomes, cycle transitions, pantry/cargo conservation checks, fees, feedback/choice counts, predictive errors, structural lifetimes, hunger exposure and CPU. No feature should become the default simply because its best seed looks attractive.

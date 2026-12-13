@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "d79ea869a48703970adf02d4196d1bc3bc715c2ae9d058030520f722f78cc7ed",
+  "sourceHash": "f0c40aba0d8b77dc5ba63d99826caefb3ef56763cb6dc74bbc0697cec45a317d",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "experience-local-screen-2026-12-13",
+    "question": "Does paid delayed local partner memory improve structural continuity over off, equally instrumented observation-only and permuted feedback? Nursery is enabled in every arm; no inheritance/sharing. Primary longest structural lineage; report all bond-time/hunger/cost/opportunity tradeoffs. Screening only, no tuning on reserved validation seeds.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      2000
+    ],
+    "seedBlocks": {
+      "screening": [
+        713301,
+        713317,
+        713333
+      ],
+      "validation": [
+        913451,
+        913477,
+        913499
+      ]
+    },
+    "control": "observe",
+    "primaryMetric": "longestLineageTicks",
+    "treatments": [
+      {
+        "id": "off",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true
+        }
+      },
+      {
+        "id": "observe",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.mode": "observe"
+        }
+      },
+      {
+        "id": "learn",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.mode": "learn"
+        }
+      },
+      {
+        "id": "permuted",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.mode": "permuted"
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 2,
+      "maxJobSeconds": 1500,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "screening"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-12-13T09:53:33.996Z",
+      "workers": 2,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 12,
+      "identity": {
+        "sourceHash": "f0c40aba0d8b77dc5ba63d99826caefb3ef56763cb6dc74bbc0697cec45a317d",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "1581f6e1893453fc36f39304664374c16ab2d255",
+        "branch": "codex/experience-memory-loop",
+        "dirtyStatus": ""
+      },
+      "finishedAt": "2026-12-13T10:26:50.914Z",
+      "completed": 12,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}
