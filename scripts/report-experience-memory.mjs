@@ -5,10 +5,10 @@ const batch=JSON.parse(await readFile(join(directory,'batch.json'),'utf8'));
 const results=[];
 for(const name of (await readdir(join(directory,'runs'))).filter(n=>n.endsWith('.json'))){
  const record=JSON.parse(await readFile(join(directory,'runs',name),'utf8'));
- if(record.status!=='completed'){results.push({seed:record.job.seed,treatment:record.job.treatment,status:record.status});continue;}
+ if(record.status!=='completed'){results.push({block:record.job.block,seed:record.job.seed,treatment:record.job.treatment,status:record.status});continue;}
  const o=record.outcome,n=o.experienceFeedback;
  const mode=batch.manifest.treatments.find(t=>t.id===record.job.treatment)?.overrides['bond.experienceMemory.mode']??'off';
- results.push({seed:record.job.seed,treatment:record.job.treatment,ticks:record.job.ticks,status:record.status,
+ results.push({block:record.job.block,seed:record.job.seed,treatment:record.job.treatment,ticks:record.job.ticks,status:record.status,
   longest:o.longestLineageTicks,bondTicks:o.bondTicks,hunger:o.starvationDeaths,organismTicks:o.organismTicks,hungerPer1000:o.hungerPer1000,
   finalPopulation:o.finalPopulation,finalBonds:o.finalBonds,lessons:n,plans:o.experienceChoices,changedPlans:o.experienceBiasedChoices,
   committedBirths:o.experienceCommittedBirths??null,changedBirthSurvived50:o.experienceBirthSurvived50??null,
@@ -22,11 +22,11 @@ for(const name of (await readdir(join(directory,'runs'))).filter(n=>n.endsWith('
 results.sort((a,b)=>a.seed-b.seed||a.treatment.localeCompare(b.treatment));
 const mean=(rows,key)=>rows.reduce((sum,r)=>sum+r[key],0)/rows.length;
 const comparisons=[];
-for(const ticks of batch.manifest.horizons)for(const treatment of batch.manifest.treatments.filter(t=>t.id!==batch.manifest.control)){
+for(const block of batch.requestedBlocks)for(const ticks of batch.manifest.horizons)for(const treatment of batch.manifest.treatments.filter(t=>t.id!==batch.manifest.control)){
  const pairs=[];
- for(const seed of batch.manifest.seedBlocks.screening){
-  const a=results.find(r=>r.seed===seed&&r.ticks===ticks&&r.treatment===batch.manifest.control&&r.status==='completed');
-  const b=results.find(r=>r.seed===seed&&r.ticks===ticks&&r.treatment===treatment.id&&r.status==='completed');
+ for(const seed of batch.manifest.seedBlocks[block]){
+  const a=results.find(r=>r.block===block&&r.seed===seed&&r.ticks===ticks&&r.treatment===batch.manifest.control&&r.status==='completed');
+  const b=results.find(r=>r.block===block&&r.seed===seed&&r.ticks===ticks&&r.treatment===treatment.id&&r.status==='completed');
   if(a&&b)pairs.push({a,b});
  }
  if(!pairs.length)continue;
@@ -35,8 +35,8 @@ for(const ticks of batch.manifest.horizons)for(const treatment of batch.manifest
  const hungerRate=rows=>rows.reduce((v,r)=>v+r.hunger,0)/Math.max(1,rows.reduce((v,r)=>v+r.organismTicks,0));
  const baseHunger=hungerRate(a),newHunger=hungerRate(b),hungerRatio=baseHunger?newHunger/baseHunger:newHunger?Infinity:1;
  const wins=pairs.filter(p=>p.b.longest>p.a.longest).length,worstPrimaryRatio=Math.min(...pairs.map(p=>p.b.longest/p.a.longest));
- const complete=pairs.length===batch.manifest.seedBlocks.screening.length;
- comparisons.push({treatment:treatment.id,control:batch.manifest.control,ticks,pairedSeeds:pairs.length,complete,
+ const complete=pairs.length===batch.manifest.seedBlocks[block].length;
+ comparisons.push({block,treatment:treatment.id,control:batch.manifest.control,ticks,pairedSeeds:pairs.length,complete,
   primaryRatio,bondRatio,hungerRatio:Number.isFinite(hungerRatio)?hungerRatio:'infinite',wins,worstPrimaryRatio,
   exploratoryGate:complete&&primaryRatio>=1.05&&wins>=2&&worstPrimaryRatio>=.8&&bondRatio>=.95&&hungerRatio<=1.05});
 }
