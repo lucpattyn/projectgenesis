@@ -1,6 +1,8 @@
 # Energy balance — measured costs, waste and bounded adjustments
 
-Local branch `codex/energy-balance`, based on preserved `codex/urgent-food-delivery` at `055a6bc`. Work begins approximately 00:15 Asia/Dhaka, 14 December. No remote push. Stable defaults remain unchanged while candidates are evaluated.
+Local branch `codex/energy-balance`, based on preserved `codex/urgent-food-delivery` at `055a6bc`. Work begins approximately 00:15 Asia/Dhaka, 14 December. **Evaluation complete: no tested parameter change earns survival promotion.** Stable defaults and existing live worlds remain unchanged; no remote push. The opt-in partial-harvest capacity bug is corrected, but neither that rule nor a provisioning margin generalized reliably.
+
+Main finding: moving/operating charges are substantial, but simply cutting them can change growth and worsen later starvation. Roughly 37% of harvested income is discarded, food pressure uses tile counts rather than remaining/color-specific calories, structural-capital bonuses are credited outside the main food-income ledger, and negative balances are clipped before later rescue income. These are reasons for an explicit energy-accounting repair, not evidence that another arbitrary discount will solve survival.
 
 ## What the unchanged ecology actually spends
 
@@ -67,6 +69,7 @@ Runtime calibration switches (startup; saved checkpoint configuration takes prec
 |---|---|---|
 | `GENESIS_PARTIAL_HARVEST` | `0` | `1` permits only a retainable meal, with the corrected own-pantry room calculation |
 | `GENESIS_MOVE_COST_MULTIPLIER` | `1` | Bounded .5–1.5 scale applied once to the generated move cost; .85 was rejected here |
+| `GENESIS_REPRODUCTION_FOOD_UNITS` | `2.5` | `3.0` was the separately tested provisioning calibration; independent confirmation rejected it |
 
 No existing stable preset is silently edited. These controls do not make movement free, increase food energy, remove old age or turn on development support. Use a new checkpoint path for changed simulation code; never bypass source compatibility.
 
@@ -88,4 +91,21 @@ Pooled hunger burden falls **12.2%**, all three paired wins; raw hunger deaths f
 
 New confirmation is run from clean frozen `a7ff0e4` source, not from a moving worktree. The final worktree's extra HTTP budget readout and UI hint do not change any simulation file; actor code remains byte-identical to the frozen model. An optional port-3004 illustration is fixed to first development seed 713301 before opening confirmation results, not selected as a validation winner. Its preset alone enables 3.0; the ordinary stable preset stays unchanged.
 
-Energy fixtures cover blocked-attempt/idle billing, unchanged non-movement charges under the .85 scalar, partial-food mass preservation, real pouch funding, no extra full-body energy and cost/harvest settings persisting through reincarnation. Per-category expense/loss totals reconcile with existing whole-run counters. Default physical/RNG/carry parity and ecological regression checks are being verified before handoff. Final results and runtime decision will be added after the corrected-storage screen.
+### New confirmation — rejected, no further tuning
+
+All six new confirmation runs complete with audited identities and no failures/missing. Baseline→3.0 hunger burden: **1.16016→1.25824**, **.26740→.26740**, **.53273→.53273**. Two measured ties, one worsening; pooled burden **increases 8.5%**. Bond-time rises only .37% and final population falls 11.0%. This fails the same frozen gate. [All independent outcomes](research-results/energy-demand-validation-2026-12-14/STATUS.md). Do not pool developmental wins with these failures to manufacture a promoted winner.
+
+The optional `npm run start:energy` preset is retained only as an explicitly labelled **failed research comparison**; it has not been started as the new live world. Do not deploy it as a proven improvement. The existing stable preset keeps 2.5 units, ordinary movement cost 1 and partial harvesting off. The two earlier local illustrations on ports 3002/3003 remain paused and untouched; no new port-3004 server was launched.
+
+Energy fixtures cover blocked-attempt/idle billing, unchanged non-movement charges under the .85 scalar, partial-food mass preservation, real pouch funding, no extra full-body energy and cost/harvest settings persisting through reincarnation. Per-category expense/loss totals reconcile with existing whole-run counters. Default physical/RNG/carry parity and ecological regression checks pass. Final decisions are the explicit rejections above; no experimental preset is promoted or automatically started.
+
+Final verification: default physical state/RNG/carry matches baseline `16e8952` at 400 ticks across a transition with nursery off/on; release suite and active partial speed/headless parity pass. The retired cache's full 2,000-tick outcome digest matches exactly, but no CPU gain was demonstrated and it was removed. Eight clean startup presets and the isolated provisioning env/reset/readout tests pass. All **37 recorded runs** are complete/audited (3 audit + 9 initial + 6 storage screen + 6 storage confirmation + 1 technical replay + 6 provision screen + 6 provision confirmation); repeated controls/replay are not additional independent seeds. The final simulation files are byte-identical to frozen `12e0bf0`/`a7ff0e4` actor code; later changes are HTTP readouts, preset/testing and documentation.
+
+## Next justified implementation: repair the accounting, not another sweep
+
+1. Declare every input/credit separately: new-world starting energy, food, field/gates and the existing facet-capital grant. Decide whether capital is paid from harvested food or a bounded external source; do not hide it outside the income budget.
+2. Settle operating costs against all same-tick income/rescue, or record unpaid demand explicitly; do not quietly erase a negative balance and then credit later income as if no bill remained. Preserve the existing behavior as an explicit comparison until this change is tested.
+3. Express provisioning in remaining, metabolically usable food quantities—not full-tile counts regardless of red caloric yield or partial remnants. Distinguish standing food from renewable/local accessible supply; a single global margin is only an approximation.
+4. Add exact small conservation/affordability tests before recalibrating costs or attempting memory/rewards again. The present matched ecological results are exploratory n=3, not a closed-energy proof, 24-hour certificate, learned intelligence or hardware power saving.
+
+Those accounting choices change the model more fundamentally than this user's requested small-number calibration. They are proposed for the next pass, not silently implemented or advertised as already solved. All raw failures, optional switches and the preserved baseline remain available locally.

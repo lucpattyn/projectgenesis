@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "62355a66c293db7da77b447bfc349bc50b3f906c4e83d10d4ec081d2ef46c35c",
+  "sourceHash": "224eaa7ed44f81daeece8d3a019c81ff61e810aeb0eb2242c932c6266c2672a4",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "energy-demand-validation-2026-12-14",
+    "question": "Only if provision3 screening qualifies: independent confirmation of the newly declared supply/demand calibration. Untouched seeds, no policy tuning after opening results, no winner swap, same hunger/bond/population/severe-loss guards. This is not rescue of the failed partial-harvesting validation, and its earlier 421xxx seeds are not reused.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      2000
+    ],
+    "seedBlocks": {
+      "validation": [
+        431451,
+        431477,
+        431499
+      ]
+    },
+    "control": "baseline",
+    "primaryMetric": "starvationDeaths",
+    "treatments": [
+      {
+        "id": "baseline",
+        "overrides": {}
+      },
+      {
+        "id": "provision3",
+        "overrides": {
+          "ecology.reproductionFoodUnitsPerOrganism": 3
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 3,
+      "maxJobSeconds": 1200,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "validation"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-12-13T19:20:23.814Z",
+      "workers": 3,
+      "blocks": [
+        "validation"
+      ],
+      "retryFailed": false,
+      "plannedNow": 6,
+      "identity": {
+        "sourceHash": "224eaa7ed44f81daeece8d3a019c81ff61e810aeb0eb2242c932c6266c2672a4",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "a7ff0e4037b5b72bfcbda28cfddb83c7c035395e",
+        "branch": "",
+        "dirtyStatus": ""
+      },
+      "finishedAt": "2026-12-13T19:25:17.071Z",
+      "completed": 6,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}
