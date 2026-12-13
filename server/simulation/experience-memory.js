@@ -8,7 +8,7 @@ const policy=s=>s.config.bond.experienceMemory;
 const model=m=>(m.experienceMemory??={weights:[0,0,0,0],confidence:0,localSamples:0,mean:.5,pending:[],lastShareTick:-Infinity});
 const stats=s=>(s.experienceStats??={admitted:0,feedback:0,observedPositive:0,observedNegative:0,
  squaredError:0,meanSquaredError:0,recordCost:0,inheritCost:0,sharingCost:0,inherited:0,shared:0,
- choices:0,biasedChoices:0,unaffordable:0,abandonedDeath:0,permuted:0,singletonControls:0,ordinaryAdmitted:0});
+ choices:0,biasedChoices:0,committedBirths:0,unaffordable:0,abandonedDeath:0,permuted:0,singletonControls:0,ordinaryAdmitted:0});
 const operating=s=>m=>Math.min(s.config.bond.supportThreshold,2*Math.max(0,m.lastOperatingExpense??0));
 function pay(s,m,fee,kind){
  if(!(fee>=0&&Number.isFinite(fee)))throw new Error('Invalid experience fee');
@@ -120,8 +120,18 @@ export function chooseExperienceSite(s,actor,candidates){
  stats(s).choices++;
  if(best===0)return candidates[0];
  s.experienceChoiceRandom??=createSeededRandom((s.seed^0x724da591)>>>0);
- if(s.experienceChoiceRandom()<policy(s).maximumBias*memory.confidence){stats(s).biasedChoices++;return candidates[best];}
+ if(s.experienceChoiceRandom()<policy(s).maximumBias*memory.confidence){stats(s).biasedChoices++;
+  return {...candidates[best],experienceSelected:true,experienceOriginal:candidates[0]};}
  return candidates[0];
+}
+// Count enacted choices, not merely proposed partners later ignored by a birth
+// path. This marker has no role in ecology, fees, learning or selection.
+export function noteExperienceBirth(s,child,site,partnerChanged=false){
+ if(!site?.experienceSelected||child.experienceBirthTick!==undefined)return;
+ const a=site.position,b=site.experienceOriginal?.position;
+ const moved=a&&b&&(a.x!==b.x||a.y!==b.y);
+ if(!moved&&!partnerChanged)return;
+ child.experienceBirthTick=s.simulationTicks;stats(s).committedBirths++;
 }
 export function inheritExperienceMemory(s,parent,child){
  const p=policy(s);if(!active(s)||p.inheritance==='none'||p.inheritanceFraction===0||!parent.experienceMemory?.confidence)return;

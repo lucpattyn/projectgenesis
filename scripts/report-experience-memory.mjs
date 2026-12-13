@@ -10,6 +10,7 @@ for(const name of (await readdir(join(directory,'runs'))).filter(n=>n.endsWith('
  results.push({seed:record.job.seed,treatment:record.job.treatment,ticks:record.job.ticks,status:record.status,
   longest:o.longestLineageTicks,bondTicks:o.bondTicks,hunger:o.starvationDeaths,organismTicks:o.organismTicks,hungerPer1000:o.hungerPer1000,
   finalPopulation:o.finalPopulation,finalBonds:o.finalBonds,lessons:n,plans:o.experienceChoices,changedPlans:o.experienceBiasedChoices,
+  committedBirths:o.experienceCommittedBirths??null,changedBirthSurvived50:o.experienceBirthSurvived50??null,
   inherited:o.experienceInherited,shared:o.experienceShared,ordinaryAdmitted:o.experienceOrdinaryAdmitted??0,fees:o.experienceCost,
   modelMSE:n?o.experienceSquaredError/n:null,meanMSE:n?o.experienceMeanSquaredError/n:null,
   cpuMs:record.cost.threadCpuMs,wallMs:record.cost.wallMs,

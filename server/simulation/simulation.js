@@ -13,7 +13,7 @@ import { prepareFoodPantries, storeHarvest, loseDeadPantry, pantrySnapshot, sett
 import {harvestPassingOrganisms} from './organism-harvest.js';
 import {capturePassingOverflow,captureDeathLeftovers,wasteBasketSnapshot} from './waste-baskets.js';
 import {feedFastPantries,handleReserveNursery,reserveAccessSnapshot} from './reserve-access.js';
-import {prepareExperienceMemory,resetExperienceMemory,discardExperienceMemory,inheritExperienceMemory,experienceMemorySnapshot,experienceChoiceEnabled,chooseExperienceSite} from './experience-memory.js';
+import {prepareExperienceMemory,resetExperienceMemory,discardExperienceMemory,inheritExperienceMemory,experienceMemorySnapshot,experienceChoiceEnabled,chooseExperienceSite,noteExperienceBirth} from './experience-memory.js';
 import {reproductionRunway,recordRunwayBirth} from './reproduction-runway.js';
 import {resetLocalMessaging,messageSnapshot} from './local-messaging.js';
 import {inheritResourcePolicy,resetResourcePolicies,resourcePolicySnapshot} from './resource-policy.js';
@@ -921,16 +921,20 @@ export class Simulation {
         brainGenerator: this.brainGenerator,
         mutationEngine: this.mutationEngine
       });
+      noteExperienceBirth(this,child,facetBirthSite);
       if(morphology?.enabled) {
         child.morphologyPreferences=Object.fromEntries(Object.entries(organism.morphologyPreferences??{}).map(([key,value])=>[key,value*0.1]));
         if(renewalEligible && localPosition && child.genomeProfile.traits.canCouple) {
-          const partners=[organism,...this.organisms.filter(other=>other.alive&&other.id!==organism.id
-            && this.areAdjacent(child,other)&&this.bonds.has(this.bondKey(organism.id,other.id)))].slice(0,2);
+          const peers=this.organisms.filter(other=>other.alive&&other.id!==organism.id
+            && this.areAdjacent(child,other)&&this.bonds.has(this.bondKey(organism.id,other.id)));
+          const preferred=facetBirthSite?.experienceSelected&&peers.find(m=>m===facetBirthSite.partner);
+          const partners=[organism,...(preferred?[preferred]:peers)].slice(0,2);
           const investment=Math.min(4,Math.max(0,organism.energy-(this.usesAlignedBudgets()?this.getBondFundingFloor(organism):this.config.bond.supportThreshold)));
           if(investment>0) {
             organism.energy-=investment;
             this.recordEnergyAllocation(organism,'structuralSeed',investment);
             for(const partner of partners)this.seedStructuralBond(partner.id,child.id,investment/partners.length);
+            noteExperienceBirth(this,child,facetBirthSite,Boolean(preferred&&preferred!==peers[0]));
             this.morphologyStats.renewalBirths=(this.morphologyStats.renewalBirths??0)+1;
           }
         }
@@ -966,6 +970,7 @@ export class Simulation {
         this.facetReserves.set(sourceFacet.key, this.facetReserves.get(sourceFacet.key) - investment);
         this.seedStructuralBond(organism.id, child.id, investment / 2);
         this.seedStructuralBond(facetBirthSite.partner.id, child.id, investment / 2);
+        noteExperienceBirth(this,child,facetBirthSite,facetBirthSite.partner!==facetBirthSite.experienceOriginal?.partner);
         this.structuralBirths += 1;
         this.facetBirths += 1;
         this.facetReserveSpent += investment;
@@ -1056,6 +1061,7 @@ export class Simulation {
       this.structuralSeedEnergy += policy.reserveInvestment;
       this.seedStructuralBond(parent.id, child.id, policy.reserveInvestment / 2);
       this.seedStructuralBond(birthSite.partner.id, child.id, policy.reserveInvestment / 2);
+      noteExperienceBirth(this,child,birthSite,birthSite.partner!==birthSite.experienceOriginal?.partner);
       this.recordEnergyAllocation(parent, "structuralSeed", policy.reserveInvestment);
       this.energyEconomics.allocations.reproduction += child.energy;
       this.nextOrganismId += 1;
@@ -1187,6 +1193,7 @@ export class Simulation {
       this.facetReserves.set(facet.key, reserve - investment);
       this.seedStructuralBond(parent.id, child.id, investment / 2);
       this.seedStructuralBond(birthSite.partner.id, child.id, investment / 2);
+      noteExperienceBirth(this,child,birthSite,birthSite.partner!==birthSite.experienceOriginal?.partner);
       this.recordEnergyAllocation(parent, "structuralSeed", investment);
       this.energyEconomics.allocations.reproduction += child.energy;
       this.nextOrganismId += 1;

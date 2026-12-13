@@ -31,12 +31,13 @@ export function runJob(job,{onFinal}={}) {
     validateResourcePolicy(sim);prepareResourcePolicies(sim);
     const initialPolicies=resourcePolicySnapshot(sim);
     const initialConfig=structuredClone(sim.config),rows=[],cycles=[];
-    const nurserySeen=new Set(),nurseryPending=[],handoverPending=[];
+    const nurserySeen=new Set(),nurseryPending=[],handoverPending=[],experienceBornSeen=new Set(),experienceBornPending=[];
     const metrics={bondTicks:0,totalDeaths:0,deathsByCause:{},starvationDeaths:0,ageDeaths:0,births:0,pantryFed:0,pantryBondFuel:0,
       operatingExpense:0,energyLoss:0,maxPantryResidual:0,maxCirculationResidual:0,maxCargoResidual:0,
       messagesSent:0,communicationCost:0,cargoCommitted:0,messageArrived:0,messageUseful:0,messageFulfilled:0,
       policyBirthInheritances:0,policyCycleInheritances:0,policyMutations:0,contactBanked:0,reserveContacts:0,wasteCaptured:0,wasteCaptureCost:0,
       experienceFeedback:0,experienceAdmitted:0,experienceOrdinaryAdmitted:0,experienceCost:0,experienceInherited:0,experienceShared:0,experienceChoices:0,experienceBiasedChoices:0,
+      experienceCommittedBirths:0,experienceBirthSurvived50:0,experienceBirthDiedBefore50:0,experienceBirthCensored:0,
       experienceSquaredError:0,experienceMeanSquaredError:0,experienceAbandonedDeath:0,
       organismTicks:0,fastPantryFed:0,nurseryFood:0,nurseryBirths:0,nurserySurvived50:0,nurseryDiedBefore50:0,nurseryCensored:0,
       nurseryAfterParentDeath50:0,nurseryAfterAgeDeath50:0,nurseryHandoverCensored:0,nurseryMissingParent:0};
@@ -74,6 +75,13 @@ export function runJob(job,{onFinal}={}) {
         experience:experienceMemorySnapshot(sim),expenses:sum(sim.energyEconomics.expenses),loss:sum(sim.energyEconomics.losses),alive:observer.alive(sim)};
       sim.step();observer.noteDeaths(before.alive,observer.alive(sim));
       metrics.organismTicks+=before.alive.size;
+      for(const child of sim.organisms)if(child.experienceBirthTick!==undefined&&!experienceBornSeen.has(child)){
+        experienceBornSeen.add(child);experienceBornPending.push(child);
+      }
+      for(let i=experienceBornPending.length-1;i>=0;i--){const child=experienceBornPending[i];
+        const outcome=!child.alive?'experienceBirthDiedBefore50':!sim.organisms.includes(child)?'experienceBirthCensored':child.age>=50?'experienceBirthSurvived50':null;
+        if(outcome){metrics[outcome]++;experienceBornPending.splice(i,1);}
+      }
       for(const child of sim.organisms)if(child.reserveNurseryBornTick!==undefined&&!nurserySeen.has(child)){
         nurserySeen.add(child);nurseryPending.push(child);
         const parent=sim.reserveNurseryCohort?.find(e=>e.child===child)?.parent;
@@ -126,7 +134,7 @@ export function runJob(job,{onFinal}={}) {
       metrics.nurseryBirths+=(sim.reserveAccessStats?.births??0)-(before.access.births??0);
       const experience=experienceMemorySnapshot(sim);
       for(const [metric,key] of Object.entries({experienceFeedback:'feedback',experienceAdmitted:'admitted',experienceOrdinaryAdmitted:'ordinaryAdmitted',experienceInherited:'inherited',
-       experienceShared:'shared',experienceChoices:'choices',experienceBiasedChoices:'biasedChoices',experienceSquaredError:'squaredError',
+       experienceShared:'shared',experienceChoices:'choices',experienceBiasedChoices:'biasedChoices',experienceCommittedBirths:'committedBirths',experienceSquaredError:'squaredError',
        experienceMeanSquaredError:'meanSquaredError',experienceAbandonedDeath:'abandonedDeath'}))metrics[metric]+=(experience[key]??0)-(before.experience[key]??0);
       for(const key of ['recordCost','sharingCost','inheritCost'])metrics.experienceCost+=(experience[key]??0)-(before.experience[key]??0);
       observer.observe(sim,elapsed,closedLoops(sim));
@@ -156,10 +164,12 @@ export function runJob(job,{onFinal}={}) {
     }
     check();
     assert.equal(nurserySeen.size,metrics.nurseryBirths,'Nursery birth observation mismatch');
+    assert.equal(experienceBornSeen.size,metrics.experienceCommittedBirths,'Enacted memory birth observation mismatch');
     const outcome={...metrics,...observer.summary(),finalPopulation:sim.organisms.length,finalBonds:sim.bonds.size,
       finalCycle:controller.cycle,finalTick:sim.simulationTicks,initialConfig,finalConfig:structuredClone(sim.config),
       rows,cycles,initialPolicies,finalExperienceMemory:experienceMemorySnapshot(sim),finalPolicies:resourcePolicySnapshot(sim),finalMessages:messageSnapshot(sim),finalPantry:pantrySnapshot(sim),finalHarvest:{...sim.organismHarvestStats},finalWaste:{...sim.wasteBasketStats},finalReserveAccess:{...sim.reserveAccessStats},
       nurseryPendingAtHorizon:nurseryPending.length,nurseryHandoverPendingAtHorizon:handoverPending.length,
+      experienceBirthPendingAtHorizon:experienceBornPending.length,
       hungerPer1000:metrics.starvationDeaths/Math.max(1,metrics.organismTicks)*1000,finalStateDigest:stateHash(sim,controller)};
     const cpu=cpuStart?process.threadCpuUsage(cpuStart):null;
     onFinal?.(sim,controller); // Optional in-process verification hook; no worker message can supply code.

@@ -3,7 +3,7 @@
 import {DIRECTIONS} from './config.js';
 import {stock,operatingTarget,stats as pantryStats,foodMarker} from './pantry-inventory.js';
 import {inheritResourcePolicy} from './resource-policy.js';
-import {recordSupportExperience,inheritExperienceMemory,experienceChoiceEnabled,chooseExperienceSite} from './experience-memory.js';
+import {recordSupportExperience,inheritExperienceMemory,experienceChoiceEnabled,chooseExperienceSite,noteExperienceBirth} from './experience-memory.js';
 import {recordRunwayBirth} from './reproduction-runway.js';
 import {createSeededRandom} from './utils.js';
 const add=(object,key,value)=>{object[key]=(object[key]??0)+value;};
@@ -125,6 +125,7 @@ export function handleReserveNursery(s){
    commitFood(s,parent,plan,'nursery');const beforeBirth=parent.energy;
    const child=parent.reproduce(s.nextOrganismId++,site.position,s.config.organism,
     {genomeEngine:s.genomeEngine,brainGenerator:s.brainGenerator,mutationEngine:s.mutationEngine});
+   noteExperienceBirth(s,child,site);
    inheritResourcePolicy(s,parent,child);parent.reserveNurseryUsed=true;
    inheritExperienceMemory(s,parent,child);
    child.reserveNurseryBornTick=s.simulationTicks;s.lastOrdinaryReproductionParents?.add(parent.id);
@@ -147,6 +148,7 @@ export function handleReserveNursery(s){
       reserve:s.config.bond.initialReserve,bondTrace:0,componentCommitment:0,topologyTrace:0,dormant:false,inherited:true});
      s.bondsFormed++;
     }
+    noteExperienceBirth(s,child,site,site.experienceSelected&&site.partners.some(m=>!site.experienceOriginal.partners.includes(m)));
    }
    s.birthMarkers.push({x:child.x,y:child.y,ttl:10});
    s.reserveNurseryCohort??=[];s.reserveNurseryCohort.push({child,parent,tick:s.simulationTicks});

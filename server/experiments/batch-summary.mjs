@@ -16,6 +16,7 @@ export function summarize(manifest,jobs,records,requestedBlocks) {
     'organismTicks','hungerPer1000','fastPantryFed','nurseryFood','nurseryBirths','nurserySurvived50','nurseryDiedBefore50','nurseryCensored',
     'nurseryAfterParentDeath50','nurseryAfterAgeDeath50','nurseryHandoverCensored','nurseryMissingParent',
     'experienceFeedback','experienceAdmitted','experienceOrdinaryAdmitted','experienceCost','experienceInherited','experienceShared','experienceChoices','experienceBiasedChoices',
+    'experienceCommittedBirths','experienceBirthSurvived50','experienceBirthDiedBefore50','experienceBirthCensored',
     'experienceSquaredError','experienceMeanSquaredError','experienceAbandonedDeath'];
   const byId=new Map(records.map(r=>[r.job.id,r])),groups=[];
   for(const block of requestedBlocks)for(const ticks of manifest.horizons) {
