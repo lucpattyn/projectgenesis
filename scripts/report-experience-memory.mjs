@@ -17,4 +17,25 @@ for(const name of (await readdir(join(directory,'runs'))).filter(n=>n.endsWith('
   pending:o.finalExperienceMemory?.pending??0,deathAbandoned:o.experienceAbandonedDeath});
 }
 results.sort((a,b)=>a.seed-b.seed||a.treatment.localeCompare(b.treatment));
-console.log(JSON.stringify({sourceHash:batch.sourceHash,manifest:batch.manifest.id,results},null,2));
+const mean=(rows,key)=>rows.reduce((sum,r)=>sum+r[key],0)/rows.length;
+const comparisons=[];
+for(const ticks of batch.manifest.horizons)for(const treatment of batch.manifest.treatments.filter(t=>t.id!==batch.manifest.control)){
+ const pairs=[];
+ for(const seed of batch.manifest.seedBlocks.screening){
+  const a=results.find(r=>r.seed===seed&&r.ticks===ticks&&r.treatment===batch.manifest.control&&r.status==='completed');
+  const b=results.find(r=>r.seed===seed&&r.ticks===ticks&&r.treatment===treatment.id&&r.status==='completed');
+  if(a&&b)pairs.push({a,b});
+ }
+ if(!pairs.length)continue;
+ const a=pairs.map(p=>p.a),b=pairs.map(p=>p.b);
+ const primaryRatio=mean(b,'longest')/mean(a,'longest'),bondRatio=mean(b,'bondTicks')/mean(a,'bondTicks');
+ const hungerRate=rows=>rows.reduce((v,r)=>v+r.hunger,0)/Math.max(1,rows.reduce((v,r)=>v+r.organismTicks,0));
+ const baseHunger=hungerRate(a),newHunger=hungerRate(b),hungerRatio=baseHunger?newHunger/baseHunger:newHunger?Infinity:1;
+ const wins=pairs.filter(p=>p.b.longest>p.a.longest).length,worstPrimaryRatio=Math.min(...pairs.map(p=>p.b.longest/p.a.longest));
+ const complete=pairs.length===batch.manifest.seedBlocks.screening.length;
+ comparisons.push({treatment:treatment.id,control:batch.manifest.control,ticks,pairedSeeds:pairs.length,complete,
+  primaryRatio,bondRatio,hungerRatio:Number.isFinite(hungerRatio)?hungerRatio:'infinite',wins,worstPrimaryRatio,
+  exploratoryGate:complete&&primaryRatio>=1.05&&wins>=2&&worstPrimaryRatio>=.8&&bondRatio>=.95&&hungerRatio<=1.05});
+}
+console.log(JSON.stringify({sourceHash:batch.sourceHash,manifest:batch.manifest.id,results,comparisons,
+ warning:'Exploratory screen gates only; no multiple-comparison correction or general survival/intelligence claim. Missing pairs cannot pass.'},null,2));

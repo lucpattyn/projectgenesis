@@ -111,7 +111,7 @@ for(const enabled of [false,true]){
 const fingerprint=await checkpointFingerprint();
 function scene(){const sim=new Simulation();sim.stop();sim.headlessObservationMode=true;
  Object.assign(sim.config.bond.adaptiveMorphology,MORPHOLOGY_PROFILES['adaptive-foraging']);
- Object.assign(sim.config.bond.experienceMemory,{mode:'learn',inheritance:'parent',sharing:true});
+ Object.assign(sim.config.bond.experienceMemory,{mode:'learn',inheritance:'parent',sharing:true,ordinarySupportEnabled:true});
  Object.assign(sim.config.bond.foodPantries,{enabled:true,adaptiveReuseEnabled:true,reliableReservesEnabled:true});
  Object.assign(sim.config.bond.loopCirculation,{enabled:true,closureEnabled:true});
  const controller=new ReincarnationController({seed:713301,cycleTicks:260,adaptiveMorphologyEnabled:true});
@@ -136,6 +136,7 @@ for(let i=0;i<55;i++){
   decodeCheckpoint(captureCheckpoint(duplicate.sim,duplicate.controller,fingerprint),fingerprint),'memory checkpoint replay');
 }
 assert.ok(original.controller.cycle>=1);
+assert.ok((original.sim.experienceStats?.feedback??0)>0,'real ordinary support supplies ecological feedback');
 console.log(JSON.stringify({fixedTask:'passed',...controlled,feedback:real.s.experienceStats.feedback,
  realDecisions:real.s.experienceStats.biasedChoices,
  ecologicalFeedback:experienceMemorySnapshot(original.sim).feedback??0}));
