@@ -66,18 +66,23 @@ Automatic preregistered selection (`scripts/select-experience-candidate.mjs`) se
 
 Manifest `config/batches/experience-memory-heldout.json`: 983451 / 983477 / 983499, seven arms, 2,000 ticks, 21 planned runs launched at 11:18 UTC. Off/observe/learn/permuted/random are core controls; inherited/scrambled test the separately declared secondary longevity/bond-mass question. This secondary contrast was declared before opening any held-out results. No failing main candidate is replaced by a validation winner. All earlier reserved seed sets remain unopened. The frozen mechanism is not retuned; a surviving child at 50 ticks is not automatically a continuously bonded child.
 
-## Longer stability soak — running, not comparative benefit
+## Longer stability soak — complete, not comparative benefit
 
-One 5,000-tick development illustration on already-used seed 713317, learn + ordinary support + inherited prior, no sharing; one worker and a 40-minute job ceiling. Checks five natural worlds, bounded state and actual ledgers. Later recipe evolution can change environmental budgets. It is not a matched causal comparison, held-out evidence or 24-hour reliability certification.
+One 5,000-tick development illustration on already-used seed 713317, learn + ordinary support + inherited prior, no sharing; one worker and a 40-minute job ceiling. **Completed successfully** through five worlds/four transitions. Final state: 8 organisms, 10 bonds; longest conservative structural lineage 1,488 ticks; eight observed lineages outlived their actual founders. That does not mean one structure survived the entire run, or that memory caused the persistence.
+
+5,179 completed feedbacks and 1,084 inherited priors; eight changed paid births, all eight alive at 50 ticks, none censored/pending. All bounded-model and fee/resource checks passed; maximum pantry residual 8.48e-11, circulation residual 1.12e-11, reference cargo residual zero. Sampled worker heap about 163 MiB; CPU 653 seconds, wall 1,189 seconds under contention. These are whole-run computation measurements, not electrical energy or isolated model overhead. [Raw soak and limitations](research-results/experience-memory-soak-2026-12-13/STATUS.md).
+
+Later recipe evolution can change environmental budgets, and natural cycles still add declared newcomers. This single development-seed soak is not a matched causal comparison, held-out benefit or 24-hour reliability certification.
 
 ## Integrity and safety checks completed
 
 - Memory-off replay matches baseline `16e8952` at 400 ticks across a world transition, with nursery both off/on: full visible physical state, ecological RNG and controller state.
 - Controlled local learning, reversal, weak/scrambled inheritance and paid sharing tests pass.
 - Active ordinary-learning checkpoint replay spans a cycle and observes 133 real feedback events in one world; pending credit and private RNGs restore exactly.
+- Active memory/inheritance/sharing trajectories match at speed 1/visual versus speed 50/headless over a cycle transition: bodies, brains, food/seed ledgers, all private RNGs and controller state.
 - Release suite passes, including conservation/routing, paid circulation/renewal, occupancy, speed parity and five clean demo startups.
 - Consolidation/checkpoint/viewer/persistent-server, batch runner, paid messaging, resource-policy and reserve-access tests pass.
-- Archived 12 + 4 + 4 + 27 completed records pass canonical record, outcome, manifest and source-identity audits. Both retired prototypes retain explicit missing/interrupted work. No old raw outcomes were edited.
+- Archived 12 + 4 + 4 + 27 + 1 completed records pass canonical record, outcome, manifest and source-identity audits. Both retired prototypes retain explicit missing/interrupted work. No old raw outcomes were edited.
 
 The stable port-3000 and paid-nursery port-3001 worlds were temporarily paused, not reset, to release CPU. Their states must be resumed at handoff. Optional memory canvas uses port 3002; final preset and startup status will be recorded after evaluation. User-owned research JSON and unrelated handoff files remain untouched. No remote push is authorized.
 

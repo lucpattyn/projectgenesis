@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "a98be378244c389fe4f07357be1badef9ea5be1cc68381f226901b8249ec5a2c",
+  "sourceHash": "e6f9f9be33119a94b949d99d0d90bf60bc8fb2f714e17fb781fd39f388772865",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "experience-memory-soak-2026-12-13",
+    "question": "Bounded 5,000-tick stability/ledger/cycle soak of the predeclared research illustration on already-used development seed 713317. One arm, NOT a survival benefit comparison or fresh validation. Later normal recipe selection/mutation may change environmental inputs. No behavior tuning from the soak and no claim of 24-hour certification.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      5000
+    ],
+    "seedBlocks": {
+      "screening": [
+        713317
+      ]
+    },
+    "control": "illustration",
+    "primaryMetric": "longestLineageTicks",
+    "treatments": [
+      {
+        "id": "illustration",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.ordinarySupportEnabled": true,
+          "bond.experienceMemory.mode": "learn",
+          "bond.experienceMemory.inheritance": "parent"
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 1,
+      "maxJobSeconds": 2400,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "screening"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-12-13T11:19:52.693Z",
+      "workers": 1,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 1,
+      "identity": {
+        "sourceHash": "e6f9f9be33119a94b949d99d0d90bf60bc8fb2f714e17fb781fd39f388772865",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "c5b299514837cea586ede7272689f573800f6769",
+        "branch": "codex/experience-memory-loop",
+        "dirtyStatus": ""
+      },
+      "finishedAt": "2026-12-13T11:39:43.024Z",
+      "completed": 1,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}
