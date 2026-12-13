@@ -49,7 +49,6 @@ Object.assign(simulation.config.bond.experienceMemory,{
  inheritance:process.env.GENESIS_EXPERIENCE_INHERITANCE??'none',
  sharing:process.env.GENESIS_EXPERIENCE_SHARING==='1'
 });
-validateExperienceMemory(simulation);
 const reincarnation = new ReincarnationController({ cycleTicks: 1000,
   seed: Number(process.env.GENESIS_SEED??(adaptiveEnabled?160104:DEFAULT_CONFIG.universe.initialSeed)), enabled: true,
   adaptiveMorphologyEnabled: adaptiveEnabled });
@@ -83,6 +82,7 @@ if(resumed) {
   delete resumed.state; // Retain only provenance, not a second frozen world in memory.
   console.log(`Resumed world from ${resumed.source}; checkpoint settings take precedence over startup presets.`);
 } else reincarnation.applyRecipe(simulation, reincarnation.chooseRecipe());
+validateExperienceMemory(simulation);
 if(checkpoints)await queueCheckpoint();
 simulation.start();
 const publicDir = join(process.cwd(), "public");

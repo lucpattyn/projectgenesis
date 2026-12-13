@@ -8,6 +8,7 @@
     "start:demo": "node --env-file=config/demo-stable.env server/index.js",
     "start:baskets": "node --env-file=config/demo-waste-baskets.env server/index.js",
     "start:renewal": "node --env-file=config/demo-reserve-renewal.env scripts/start-renewal-demo.mjs",
+    "start:memory": "node --env-file=config/demo-experience-memory.env scripts/start-memory-demo.mjs",
     "start:demo:experimental": "node --env-file=config/demo-experimental.env server/index.js",
     "start:persistent": "node --env-file=config/demo-persistent.env server/index.js",
     "start:messaging": "node --env-file=config/demo-messaging.env server/index.js",

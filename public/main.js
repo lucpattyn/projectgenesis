@@ -437,6 +437,8 @@ function syncControls(snapshot) {
     const access=snapshot.bonding?.reserveAccess;
     if(access?.fastFeedingEnabled)colonyStatus.textContent+=` · fast pantry fed ${(access.fed??0).toFixed(1)}`;
     if(access?.nurseryEnabled)colonyStatus.textContent+=` · nursery used ${(access.nurseryFood??0).toFixed(1)} · funded renewals ${access.births??0}`;
+    const experience=snapshot.bonding?.experienceMemory;
+    if(experience&&experience.mode!=='off')colonyStatus.textContent+=` · experimental memory ${experience.mode}: ${experience.feedback??0} lessons · ${experience.biasedChoices??0} biased plans · inherited ${experience.inherited??0} · shared ${experience.shared??0}`;
     const pantry=snapshot.bonding?.foodPantries;
     if(morphology?.enabled && pantry?.enabled) {
       colonyStatus.textContent+=` · stocked ${pantry.stockedChambers??0}/${pantry.chambers?.length??0} · pantry ${(pantry.stored??0).toFixed(1)} · fed ${(pantry.memberDelivered??0).toFixed(1)} · bond fuel ${(pantry.bondDelivered??0).toFixed(1)}`;

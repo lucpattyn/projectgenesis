@@ -31,12 +31,31 @@ function episode(f,reverse=false){
 }
 const real=fixture(),sham=fixture('permuted');
 for(let i=0;i<28;i++){episode(real);episode(sham);}
+const controlled={truthfulMSE:real.s.experienceStats.squaredError/real.s.experienceStats.feedback,
+ meanOnlyMSE:real.s.experienceStats.meanSquaredError/real.s.experienceStats.feedback,
+ permutedMSE:sham.s.experienceStats.squaredError/sham.s.experienceStats.feedback,
+ matchedFees:real.s.experienceStats.recordCost,episodes:real.s.experienceStats.feedback};
 const value=(f,b)=>.5+f.a.experienceMemory.weights.reduce((v,w,i)=>v+w*experienceFeatures(f.s,f.a,b)[i],0);
 assert.ok(value(real,real.young)>value(real,real.old)+.12,'learn remaining-life context');
 assert.ok(value(sham,sham.young)<value(sham,sham.old)-.12,'permuted labels reverse preference');
 assert.equal(real.s.experienceStats.recordCost,sham.s.experienceStats.recordCost,'matched controlled fees');
 assert.equal(real.s.experienceStats.feedback,sham.s.experienceStats.feedback);
 assert.ok(real.s.experienceStats.squaredError<real.s.experienceStats.meanSquaredError,'beat mean-only prequential predictor');
+// Transfer acquired context weights into cold descendants, not topology IDs.
+const children={};
+for(const inheritance of ['none','parent','scrambled']){
+ const child=fixture().a;child.id=10000+Object.keys(children).length;
+ real.s.config.bond.experienceMemory.inheritance=inheritance;
+ inheritExperienceMemory(real.s,real.a,child);
+ const start=real.s.experienceStats.biasedChoices;
+ for(let i=0;i<10000;i++)chooseExperienceSite(real.s,child,[{partner:real.old},{partner:real.young}]);
+ children[inheritance]=(real.s.experienceStats.biasedChoices??0)-(start??0);
+ assert.equal(child.experienceMemory?.localSamples??0,0);
+}
+assert.equal(children.none,0);assert.ok(children.parent>100,'weak prior transfers useful ranking before own lessons');
+assert.ok(children.parent>children.scrambled,'context alignment matters in controlled transfer');
+controlled.inheritedChoiceChanges=children;
+real.s.config.bond.experienceMemory.inheritance='none';
 const rng=real.s.random.getState(),candidates=[{partner:real.old},{partner:real.young}];
 for(let i=0;i<1000;i++)chooseExperienceSite(real.s,real.a,candidates);
 assert.ok(real.s.experienceStats.biasedChoices>30,'acquired preference changes decisions');
@@ -89,6 +108,16 @@ function scene(){const sim=new Simulation();sim.stop();sim.headlessObservationMo
  const controller=new ReincarnationController({seed:713301,cycleTicks:260,adaptiveMorphologyEnabled:true});
  controller.applyRecipe(sim,controller.chooseRecipe());sim.stop();return {sim,controller};}
 const original=scene();for(let i=0;i<240;i++){original.sim.step();original.controller.observe(original.sim);}
+// Force an accounted local meal in the checkpoint fixture, so the resume test
+// necessarily contains pending credit, not just an idle mode flag.
+const edge=[...original.sim.bonds.values()].find(e=>!e.dormant);
+assert.ok(edge,'grown checkpoint fixture has a physical connection');
+const donor=original.sim.organisms.find(m=>m.id===edge.firstId),receiver=original.sim.organisms.find(m=>m.id===edge.secondId);
+donor.energy=Math.max(donor.energy,original.sim.getBondFundingFloor(donor)+10);
+donor.energy-=1;receiver.energy+=1;recordSupportExperience(original.sim,donor,receiver,1);
+assert.ok(donor.experienceMemory.pending.length>0);
+donor.experienceMemory.weights=[0,.2,.1,.1];donor.experienceMemory.confidence=.5;
+chooseExperienceSite(original.sim,donor,[{partner:receiver},{partner:donor}]);
 const duplicate=scene();restoreCheckpoint(duplicate.sim,duplicate.controller,
  decodeCheckpoint(captureCheckpoint(original.sim,original.controller,fingerprint),fingerprint));
 for(let i=0;i<55;i++){
@@ -97,7 +126,7 @@ for(let i=0;i<55;i++){
   decodeCheckpoint(captureCheckpoint(duplicate.sim,duplicate.controller,fingerprint),fingerprint),'memory checkpoint replay');
 }
 assert.ok(original.controller.cycle>=1);
-console.log(JSON.stringify({fixedTask:'passed',feedback:real.s.experienceStats.feedback,
- mse:sham.s.experienceStats.squaredError/sham.s.experienceStats.feedback,realDecisions:real.s.experienceStats.biasedChoices,
+console.log(JSON.stringify({fixedTask:'passed',...controlled,feedback:real.s.experienceStats.feedback,
+ realDecisions:real.s.experienceStats.biasedChoices,
  ecologicalFeedback:experienceMemorySnapshot(original.sim).feedback??0}));
 process.exit(0);
