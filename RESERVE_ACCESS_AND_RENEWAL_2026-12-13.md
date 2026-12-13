@@ -84,7 +84,7 @@ Peer-linked renewal did not activate on either validation seed and matched those
 npm run start:renewal
 ```
 
-This runs `config/demo-reserve-renewal.env` through `scripts/start-renewal-demo.mjs`, on **http://localhost:3001/** bound to loopback. It leaves the existing **http://localhost:3000/** stable world untouched. The seed remains 160104 for a familiar comparison; no favorable validation seed is substituted into the demo.
+This runs `config/demo-reserve-renewal.env` through `scripts/start-renewal-demo.mjs`, on **http://localhost:3001/** bound to loopback. The launcher does not bind, reset or reconfigure **http://localhost:3000/**. At this session's final health check, the old control process was found stopped and was restarted as a fresh stable world; no recovery of its previous state is claimed. The seed remains 160104 for a familiar comparison; no favorable validation seed is substituted into the demo.
 
 Watch ordinary food-colored `+` stores, local food-use flashes, births, and the small **nursery used / funded renewals** footer. Nursery use is delivered food energy, not newly created energy. Counters reset per world. The new run uses nursery on, urgent fast feeding off, peer-only wiring off, new basket capture off, memory-message experiments off and inherited saving off. All other stable-demo settings are retained.
 
