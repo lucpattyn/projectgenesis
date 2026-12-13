@@ -424,6 +424,7 @@ function syncControls(snapshot) {
   const morphology=snapshot.bonding?.adaptiveMorphology;
   if(pantryLegend)pantryLegend.hidden=!snapshot.bonding?.foodPantries?.enabled;
   if(colonyStatus) {
+    colonyStatus.title='';
     colonyStatus.hidden=!morphology?.enabled;
     if(morphology?.enabled) colonyStatus.textContent=`${morphology.name??'Adaptive world'} · ${morphology.demoPhase??'custom field'} · ${morphology.colonies??0} colonies · largest ${morphology.largestComponent??0} members · ${morphology.moves??0} shape moves · ${morphology.renewalBirths??0} renewal births${morphology.resourcePatches?` · ${morphology.resourcePatches.relocations} patch shifts · ${morphology.genomeTypes??1} genome types`:''}`;
     const organismHarvest=snapshot.bonding?.organismHarvest;
@@ -446,6 +447,7 @@ function syncControls(snapshot) {
       colonyStatus.title='A food-colored + inside a closed shape means it holds saved harvest. Mixed-color arms show multiple foods. No + means empty. Squares below isolated members are retained personal stores. Pantry is current stock; fed and bond fuel are cumulative energy spent this cycle, not counts of members or rescued bonds.';
     }
     if(circulation?.enabled)colonyStatus.title+=' Fast loops are the last sharing compartments; circulated is cumulative transferred energy, not new energy production.';
+    if(experience&&experience.mode!=='off')colonyStatus.title+=' Experimental memory: lessons are delayed local support feedback, not survival successes. Applied births count an enacted placement or paid-anchor preference, not rescued bonds. Inheritance/sharing transfers weak acquired priors, not food or free energy. Counters restart each world.';
   }
   guidedInputEnabledInput.checked = Boolean(guided.enabled);
   guidedSupportEnabledInput.checked = Boolean(guided.supportedDevelopment?.enabled);
