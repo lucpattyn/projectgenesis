@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "171d3b689f753e82003eda1abcfbb4c199dc046e33e9a90b45e655fabfb5e2b4",
+  "sourceHash": "224eaa7ed44f81daeece8d3a019c81ff61e810aeb0eb2242c932c6266c2672a4",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "energy-demand-screen-2026-12-14",
+    "question": "New exploratory supply/demand calibration AFTER partial-harvest validation failed, not a replacement winner for that question. Revisit the exact dose considered before held-out outcomes: existing reproduction food-units assumption 2.5→3.0. This gives a 20% provisioning margin, nominal soft cap 294→245. No partial harvesting, movement discount, new food, age changes or extra support. Same hunger/bond/population/severe-loss guards. If screening qualifies, confirm ONLY on new untouched seeds 431451/431477/431499; never reuse 421xxx. This is the final biological adjustment in this work pass.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      2000
+    ],
+    "seedBlocks": {
+      "screening": [
+        713301,
+        713317,
+        713333
+      ]
+    },
+    "control": "baseline",
+    "primaryMetric": "starvationDeaths",
+    "treatments": [
+      {
+        "id": "baseline",
+        "overrides": {}
+      },
+      {
+        "id": "provision3",
+        "overrides": {
+          "ecology.reproductionFoodUnitsPerOrganism": 3
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 3,
+      "maxJobSeconds": 1200,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "screening"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-12-13T19:09:25.615Z",
+      "workers": 3,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 6,
+      "identity": {
+        "sourceHash": "224eaa7ed44f81daeece8d3a019c81ff61e810aeb0eb2242c932c6266c2672a4",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "a7ff0e4037b5b72bfcbda28cfddb83c7c035395e",
+        "branch": "codex/energy-balance",
+        "dirtyStatus": "M research-results/guided-image-memory-task.json\n?? NEXT_STEP_SELECTIVE_COMMUNICATION_2026-11-09.md\n?? REINCARNATION_DEPLOYMENT_HANDOFF.md"
+      },
+      "finishedAt": "2026-12-13T19:16:56.225Z",
+      "completed": 6,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}

@@ -1,0 +1,4057 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "9dfb58f49b6b5cb1976e5811f536c69a041b9b2334229af96c1a90846dbc8cfc",
+  "sourceHash": "c0b6421368c6ba90128c048a72bc5d5e3bd20f9033114694e52db103afa0be9c",
+  "job": {
+    "block": "validation",
+    "seed": 421499,
+    "ticks": 2000,
+    "treatment": "partial",
+    "overrides": {
+      "ecology.partialHarvesting.enabled": true
+    },
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "profile": "adaptive-foraging",
+    "id": "390db018b8a25103f5c676ad4305d4c99acde76170df2cbfcb99dbd216aa2839"
+  },
+  "id": "390db018b8a25103f5c676ad4305d4c99acde76170df2cbfcb99dbd216aa2839",
+  "status": "completed",
+  "outcome": {
+    "incomeByKind": {
+      "food": 152905.34810352908,
+      "gateWork": 11698.762483660128,
+      "environmentField": 6560.579499823334
+    },
+    "expenseByKind": {
+      "movement": 75321.49400003035,
+      "maintenance": 42569.67999997106,
+      "perception": 24617.52000001477,
+      "bonds": 15702.600000029577,
+      "bondReserveMaintenance": 8103.6412307065775,
+      "gateWork": 0,
+      "memory": 0,
+      "signals": 98.94509803921692,
+      "idle": 1815.150000000253,
+      "environmentDanger": 0,
+      "organismCapture": 91.39999999999931
+    },
+    "lossesByKind": {
+      "capacityOverflow": 5.409006575973763e-13,
+      "deathStoredEnergy": 6459.476588800404,
+      "relayTransfer": 10.175387575717645,
+      "pantrySpoilage": 337.87308189812757,
+      "morphologyFlow": 35.9470877141925,
+      "loopCirculation": 835.0842190876335,
+      "pantryTransfer": 121.79871364704367,
+      "organismHarvest": 684.0087282153303,
+      "pantryDeath": 163.27290492758118
+    },
+    "allocationsByKind": {
+      "reproduction": 45760.094344762925,
+      "structuralSeed": 4436.399999999983,
+      "structuralOverflow": 0,
+      "bondFunding": 476.20655291648166,
+      "foodStorage": 2273.715124708593,
+      "organismHarvest": 2736.034912861321
+    },
+    "bondTicks": 229374,
+    "totalDeaths": 400,
+    "deathsByCause": {
+      "energy exhaustion": 306,
+      "maximum age": 94
+    },
+    "starvationDeaths": 306,
+    "ageDeaths": 94,
+    "births": 562,
+    "pantryFed": 1205.4030964545034,
+    "pantryBondFuel": 352.0816693945486,
+    "operatingExpense": 168320.43032879126,
+    "energyLoss": 8647.636711866033,
+    "maxPantryResidual": 3.1093350116861984e-11,
+    "maxCirculationResidual": 8.185452315956354e-12,
+    "maxCargoResidual": 0,
+    "messagesSent": 0,
+    "communicationCost": 0,
+    "cargoCommitted": 0,
+    "messageArrived": 0,
+    "messageUseful": 0,
+    "messageFulfilled": 0,
+    "policyBirthInheritances": 0,
+    "policyCycleInheritances": 0,
+    "policyMutations": 0,
+    "contactBanked": 0,
+    "reserveContacts": 0,
+    "wasteCaptured": 0,
+    "wasteCaptureCost": 0,
+    "experienceFeedback": 0,
+    "experienceAdmitted": 0,
+    "experienceOrdinaryAdmitted": 0,
+    "experienceCost": 0,
+    "experienceInherited": 0,
+    "experienceShared": 0,
+    "experienceChoices": 0,
+    "experienceBiasedChoices": 0,
+    "experienceCommittedBirths": 0,
+    "experienceBirthSurvived50": 0,
+    "experienceBirthDiedBefore50": 0,
+    "experienceBirthCensored": 0,
+    "experienceSquaredError": 0,
+    "experienceMeanSquaredError": 0,
+    "experienceAbandonedDeath": 0,
+    "deliveryCriticalTicks": 0,
+    "deliveryCriticalWithReachableStock": 0,
+    "deliveryCriticalWithAdjacentStock": 0,
+    "organismTicks": 205772,
+    "fastPantryFed": 0,
+    "nurseryFood": 0,
+    "nurseryBirths": 0,
+    "nurserySurvived50": 0,
+    "nurseryDiedBefore50": 0,
+    "nurseryCensored": 0,
+    "nurseryAfterParentDeath50": 0,
+    "nurseryAfterAgeDeath50": 0,
+    "nurseryHandoverCensored": 0,
+    "nurseryMissingParent": 0,
+    "longestLineageTicks": 785,
+    "lineagesStarted": 131,
+    "lineagesEnded": 117,
+    "founderReplacements": 17,
+    "lineagesOutlivingFounders": 4,
+    "longestEdgeTicks": 740,
+    "longestMotifTicks": 359,
+    "activeLineages": 14,
+    "outlivingExamples": [
+      {
+        "lineage": 5,
+        "first": 237,
+        "foundersDeadBy": 928,
+        "lifetime": 692
+      },
+      {
+        "lineage": 28,
+        "first": 1196,
+        "foundersDeadBy": 1449,
+        "lifetime": 254
+      },
+      {
+        "lineage": 20,
+        "first": 1158,
+        "foundersDeadBy": 1552,
+        "lifetime": 395
+      },
+      {
+        "lineage": 62,
+        "first": 1536,
+        "foundersDeadBy": 1823,
+        "lifetime": 288
+      }
+    ],
+    "definition": "Adjacent non-dormant components >=3; unambiguous 1:1 continuation, shared edge and member Jaccard >=0.5. Lifetime is right-censored at run end; actual founder deaths exclude cycle removal.",
+    "finalPopulation": 201,
+    "finalBonds": 228,
+    "finalCycle": 1,
+    "finalTick": 1000,
+    "initialConfig": {
+      "server": {
+        "host": "0.0.0.0",
+        "port": 3000
+      },
+      "universe": {
+        "initialSeed": 160103,
+        "worldNumber": 85470
+      },
+      "world": {
+        "width": 64,
+        "height": 64,
+        "wraps": true,
+        "wallChance": 0.04,
+        "initialFoodChance": 0.12,
+        "foodTargetDensity": 0.18
+      },
+      "simulation": {
+        "tickRate": 5,
+        "snapshotFrequency": 5,
+        "speedOptions": [
+          1,
+          2,
+          5,
+          10,
+          50
+        ],
+        "defaultSpeed": 1
+      },
+      "organism": {
+        "initialPopulation": 24,
+        "founderGenome": {
+          "2": 1,
+          "3": 1,
+          "5": 1,
+          "7": 1,
+          "13": 1,
+          "17": 1,
+          "19": 1,
+          "31": 1
+        },
+        "startingEnergy": 60,
+        "maxAge": 750,
+        "moveCost": 1,
+        "idleCost": 0.15,
+        "foodEnergy": 20,
+        "reproductionThreshold": 105,
+        "reproductionCostFactor": 0.5,
+        "energyCapacityMultiplier": 1,
+        "mutationHueJitter": 12,
+        "mutationRate": 0.02,
+        "genomeMaintenancePerStrength": 0.18,
+        "persistenceMaintenance": 0.08,
+        "perceptionMaintenance": 0.12,
+        "couplingMaintenance": 0.1
+      },
+      "food": {
+        "growthRate": 0.45,
+        "maxGrowthAttemptsPerTick": 8
+      },
+      "hazards": {
+        "fireEnabled": false,
+        "fireIgnitionRate": 0.002,
+        "fireSpreadChance": 0.18,
+        "fireDuration": 7,
+        "fireMaxActive": 24
+      },
+      "signal": {
+        "decay": 0.65,
+        "emissionCost": 0.1,
+        "activationThreshold": 0.35,
+        "maxIntensity": 120
+      },
+      "chemistry": {
+        "enabled": true,
+        "foodDecayRate": 0.002,
+        "detritusToNutrients": 0.025,
+        "ashToNutrients": 0.04,
+        "nutrientGrowthBoost": 0.5,
+        "nutrientCostPerFood": 0.12,
+        "recoveryAttemptsPerMissingFood": 0.08,
+        "maxRecoveryAttempts": 120,
+        "deathResidueEnabled": false,
+        "deathResidueFraction": 0.08,
+        "deathResidueMaximum": 8,
+        "deathResidueDecay": 0.04,
+        "deathResidueRecoveryRate": 0.7,
+        "deathResidueRecoveryEfficiency": 0.7,
+        "deathResidueSenseRadius": 2,
+        "overflowPlumeEnabled": false,
+        "overflowPlumeFraction": 0.15,
+        "overflowPlumeMaximum": 40,
+        "overflowPlumeDecay": 0.5,
+        "overflowPlumeSenseRadius": 2,
+        "overflowPlumeEnergyPerFood": 40,
+        "overflowPlumeNavigation": {
+          "enabled": false,
+          "detectionRadius": 8,
+          "directionBias": 0.8
+        }
+      },
+      "refinery": {
+        "enabled": true,
+        "minimumMaterial": 0.6,
+        "candidateTicks": 12,
+        "nutrientYield": 0.65,
+        "catalystCapacity": 3,
+        "nurseryCreditCapacity": 2
+      },
+      "environment": {
+        "engineeredFertilityDecay": 0.006,
+        "engineeredFertilityReinforcement": 0.08,
+        "engineeredFertilityMaximum": 0.8,
+        "nicheGrowthAttemptsPerTick": 0,
+        "nicheGrowthThreshold": 0.25,
+        "nicheGrowthRate": 0
+      },
+      "environmentMemory": {
+        "enabled": true,
+        "decayRate": 0.9995,
+        "diffusionRate": 0.01,
+        "writeEnergyCost": 0.12,
+        "writeGain": 0.18,
+        "coverageThreshold": 0.05,
+        "regionThreshold": 0.12
+      },
+      "guidedStructuralIntelligence": {
+        "enabled": false,
+        "gridSize": 16,
+        "localRadius": 1,
+        "sensoryGain": 1.5,
+        "adaptiveResponse": {
+          "enabled": true,
+          "traceLearningRate": 0.22,
+          "traceDecayRate": 0.94,
+          "maximumTrace": 1,
+          "bindGain": 0.65,
+          "signalGain": 0.35
+        },
+        "supportedDevelopment": {
+          "enabled": false,
+          "unconditionalSupportEnabled": false,
+          "conditionalSupportEnabled": true,
+          "maintenanceBudgetPerTick": 192,
+          "memberSupportPerTick": 8,
+          "bondReservePerTick": 0.12,
+          "emergencyBudgetPerTick": 0.25,
+          "supportCreditPerPulse": 1.5,
+          "supportCreditDecay": 0.985,
+          "maximumSupportCredits": 48,
+          "repairWindowTicks": 12,
+          "suppressMovement": false,
+          "preserveExistingBonds": true,
+          "populationCap": 48,
+          "connectionCap": 96,
+          "connectionCapPerComponent": 48
+        }
+      },
+      "energeticEconomics": {
+        "intervalTicks": 100,
+        "maximumIntervals": 40,
+        "maximumTimeSeriesTicks": 5000
+      },
+      "collectiveWork": {
+        "enabled": true,
+        "gateCount": 7,
+        "gateRadius": 3,
+        "observeTicks": 8,
+        "responseTicks": 8,
+        "requiredConsensusTicks": 2,
+        "consensusTolerance": 0.45,
+        "gateFieldMaximum": 1,
+        "gateFieldDecay": 0.035,
+        "gateFieldFoodRate": 0.36,
+        "gatePortFoodRate": 0.9,
+        "gateStartupFoodUnits": 1,
+        "gateEnergyStock": 18,
+        "gateExhaustionCooldownTicks": 140,
+        "prioritizeResponsibleFacetEnergy": false,
+        "gateFieldSenseRadius": 5,
+        "navigation": {
+          "enabled": true,
+          "detectionRadius": 14,
+          "directionBias": 0.8,
+          "minimumFacetStrength": 0.7
+        },
+        "gateDiscovery": {
+          "enabled": true,
+          "detectionRadius": 10,
+          "maximumHops": 4,
+          "pulseAttenuationPerHop": 0.82,
+          "reportTtlTicks": 36,
+          "minimumReports": 2,
+          "minimumConfidence": 0.35,
+          "confidenceDecay": 0.96
+        },
+        "collectiveStride": {
+          "enabled": true,
+          "movementCostMultiplier": 0.9,
+          "minimumMembers": 3
+        },
+        "satietyMigration": {
+          "enabled": false,
+          "minimumMeanEnergyFraction": 0.72
+        },
+        "componentLifecycle": {
+          "enabled": true,
+          "depletionFieldStrength": 0.25,
+          "maxDwellTicksAfterDepletion": 18,
+          "conserveMinimumMeanEnergyFraction": 0.55
+        },
+        "migrationTransport": {
+          "enabled": true,
+          "movementCostMultiplier": 0.4,
+          "minimumMembers": 3,
+          "minimumFacetStrength": 0.7
+        },
+        "collectiveCensus": {
+          "enabled": true,
+          "cadenceTicks": 20,
+          "maximumRecords": 1200,
+          "minimumFacetStrength": 0.7,
+          "detailLevel": "full",
+          "lightweightBondSampleLimit": 64,
+          "topologyPathSourceLimit": 48
+        },
+        "collectiveLineageTracking": {
+          "enabled": true,
+          "minimumScore": 0.62,
+          "minimumMemberContinuity": 0.5,
+          "spatialContinuityDistance": 12,
+          "maximumLineages": 500,
+          "maximumEvents": 1000,
+          "maximumHistoryPerLineage": 120
+        },
+        "gateOutputMode": "port-coupled"
+      },
+      "courier": {
+        "enabled": false,
+        "highEnergyThreshold": 90,
+        "maxActiveScouts": 3,
+        "observationRadius": 5,
+        "reportLifetime": 24,
+        "reportInterval": 6,
+        "handoffRadius": 2,
+        "handoffEnergyCost": 0.15
+      },
+      "ecology": {
+        "reproductionFoodUnitsPerOrganism": 2.5,
+        "reproductionHabitatFraction": 0.12,
+        "maximumReproductionOpportunity": 0.16,
+        "localFertilityEnabled": true,
+        "fertilityRecoveryPerTick": 0.004,
+        "fertilityLossPerHarvest": 0.22,
+        "minimumFertilityForGrowth": 0.18,
+        "harvestRestraint": {
+          "enabled": false,
+          "ordinaryFoodOnly": true
+        },
+        "partialHarvesting": {
+          "enabled": true
+        }
+      },
+      "facet": {
+        "sharingFraction": 0.3,
+        "minimumBondStrength": 0.45,
+        "harvestBonusFraction": 0.16,
+        "reserveCapacity": 30,
+        "reserveRequiredForBirth": 4,
+        "reserveInvestmentPerBirth": 4,
+        "autonomousBudding": {
+          "enabled": false,
+          "reserveThreshold": 14,
+          "memberEnergyFloor": 110,
+          "requirePositiveCompletedCycle": false,
+          "minimumComponentEnergy": 0,
+          "minimumCycleEnergyDelta": 0,
+          "completedCycleFreshnessTicks": 0,
+          "cooldownTicks": 0
+        }
+      },
+      "bond": {
+        "reserveCapacity": 10,
+        "initialReserve": 3,
+        "mealEnergyFraction": 0.18,
+        "maintenancePerTick": 0.04,
+        "repairPerTick": 0.025,
+        "starvationStrengthDecay": 0.03,
+        "supportThreshold": 24,
+        "supportReserveFloor": 1.5,
+        "maxSupportReleasePerTick": 0.35,
+        "supportLossFraction": 0.15,
+        "relayEnabled": true,
+        "relayCriticalEnergy": 2,
+        "maxRelayPerTick": 0.5,
+        "relayLossFraction": 0.2,
+        "surplusFirstEnergy": {
+          "enabled": false
+        },
+        "resourceFundedSurvival": {
+          "enabled": true,
+          "harvestContributionFraction": 0.2,
+          "memberSupportTransferPerTick": 1.2,
+          "maintenanceTransferPerTick": 0.6
+        },
+        "dormantBonds": {
+          "enabled": true,
+          "maintenanceMultiplier": 0.2,
+          "wakeRadius": 6,
+          "minimumReserve": 0.5,
+          "wakeOnFood": true,
+          "wakeOnGate": true
+        },
+        "componentReserveEconomy": {
+          "enabled": true,
+          "contributionFraction": 0.08,
+          "maximumReserve": 24,
+          "maintenanceTransferPerTick": 0.3,
+          "reserveDecayPerTick": 0.01,
+          "minimumComponentSize": 3,
+          "reproductionReserve": 8,
+          "reproductionReserveFraction": 0.35,
+          "memberSupportTransferPerTick": 0.45,
+          "commitmentEnabled": true,
+          "commitmentGainPerEnergy": 0.5,
+          "commitmentDecayRate": 0.94,
+          "commitmentThreshold": 0.12,
+          "commitmentReserveFloor": 0.5
+        },
+        "usefulWorkReward": {
+          "enabled": true,
+          "commitmentPerEnergy": 0.04,
+          "maximumGainPerBondPerTick": 0.08
+        },
+        "adaptiveShrinking": {
+          "enabled": false,
+          "minimumRemainingMembers": 3,
+          "minimumSamples": 8,
+          "forecastTicks": 30,
+          "cooldownTicks": 80,
+          "recoveryEfficiency": 0.65
+        },
+        "energyConservation": {
+          "enabled": false,
+          "entryEnergyMultiplier": 2,
+          "exitEnergyMultiplier": 3,
+          "decliningTicks": 8,
+          "periodTicks": 10,
+          "probeTicks": 2,
+          "operatingCostMultiplier": 0.35
+        },
+        "neighbourSurplusSupport": {
+          "enabled": false,
+          "donorSharingEnabled": false,
+          "reserveRelayEnabled": true,
+          "maximumHops": 4,
+          "targetEnergy": 6,
+          "maximumWithdrawalPerMemberPerTick": 1.5,
+          "efficiency": 0.85
+        },
+        "harvestMemberSupport": {
+          "enabled": false,
+          "maximumMealFraction": 0.25,
+          "efficiency": 0.98
+        },
+        "resourcePolicy": {
+          "mode": "off",
+          "minimum": 0,
+          "maximum": 0.3,
+          "mutationRate": 0.1,
+          "mutationStep": 0.03
+        },
+        "reserveAccess": {
+          "fastFeedingEnabled": false,
+          "nurseryEnabled": false,
+          "peerConnectionsEnabled": false
+        },
+        "experienceMemory": {
+          "mode": "off",
+          "inheritance": "none",
+          "sharing": false,
+          "ordinarySupportEnabled": false,
+          "decay": 0.995,
+          "learningRate": 0.15,
+          "maximumBias": 0.25,
+          "inheritanceFraction": 0.15,
+          "sharingFraction": 0.05,
+          "eventCost": 0.01
+        },
+        "localMessaging": {
+          "mode": "reference",
+          "positiveOnly": false,
+          "hopCost": 0.01,
+          "hopLimit": 6,
+          "lifetimeTicks": 32,
+          "cooldownTicks": 16,
+          "sendsPerTick": 2
+        },
+        "foodPantries": {
+          "enabled": true,
+          "reliableReservesEnabled": true,
+          "savingsFraction": 0.15,
+          "adaptiveReuseEnabled": true,
+          "deliveryPolicy": "legacy",
+          "deliveryAuditEnabled": false,
+          "transferPerTick": 0.5,
+          "maximumLoopSize": 8,
+          "capacityMealsPerMember": 0.5,
+          "harvestFraction": 0,
+          "spoilage": {
+            "GREEN": 0.002,
+            "BLUE": 0.0005,
+            "RED": 0.001
+          }
+        },
+        "adaptiveMorphology": {
+          "enabled": true,
+          "alignedBudgetsEnabled": true,
+          "learningEnabled": false,
+          "reshapingEnabled": true,
+          "collectiveMovementInterval": 5,
+          "environmentNavigationBias": 3,
+          "fieldSensingEnabled": true,
+          "dangerNavigationBias": 48,
+          "fieldDemoEnabled": false,
+          "resourcePatchesEnabled": true,
+          "patchCapacity": 240,
+          "smoothFieldSensing": true,
+          "stockSensingWeight": 0,
+          "scarcitySensingEnabled": false,
+          "fieldHarvestRoutingEnabled": false,
+          "reshapeMinimumGain": 0.003,
+          "renewalEnabled": true,
+          "paidFormationEnabled": true,
+          "maximumDegree": 4,
+          "stationaryOperatingMultiplier": 0.18,
+          "edgeFlow": 0.1,
+          "flowEfficiency": 0.98,
+          "fieldBudgetPerTick": 4,
+          "cellCapacity": 12,
+          "maximumFieldHarvest": 0.8,
+          "dangerCost": 2,
+          "name": "adaptive-foraging"
+        },
+        "organismHarvest": {
+          "enabled": true,
+          "reserveCaptureEnabled": false,
+          "wasteCaptureEnabled": false,
+          "maximumWithdrawalPerComponentPerTick": 4,
+          "captureCost": 0.1,
+          "efficiency": 0.8
+        },
+        "reproductionRunway": {
+          "enabled": false,
+          "horizonTicks": 60
+        },
+        "loopCirculation": {
+          "enabled": true,
+          "closureEnabled": true,
+          "maximumMembers": 8,
+          "efficiency": 0.98,
+          "closureBias": 0.15
+        },
+        "collectiveMemory": {
+          "enabled": false,
+          "maximumHops": 6,
+          "traceDecayRate": 0.985,
+          "pulseAttenuationPerHop": 0.78,
+          "reinforcementStrength": 0.08,
+          "maximumTrace": 1,
+          "maximumMovementBias": 0.18,
+          "inheritanceFraction": 0.12,
+          "consolidationThreshold": 2,
+          "maximumLocationRecords": 128
+        },
+        "topologyMemory": {
+          "enabled": true,
+          "maximumHops": 12,
+          "pulseAttenuationPerHop": 0.82,
+          "traceDecayRate": 0.985,
+          "reinforcementStrength": 0.06,
+          "maximumTrace": 1,
+          "motifConsolidationThreshold": 0.35,
+          "motifReinforcement": 0.08,
+          "motifForgettingRate": 0.99,
+          "maximumMotifs": 256,
+          "motifMaintenanceBias": 0.18,
+          "edgeCommitmentThreshold": 0.08,
+          "stableTicksRequired": 12,
+          "reproductionReserve": 8,
+          "inheritanceFraction": 0.12,
+          "inheritanceNoise": 0.02,
+          "proactiveReproduction": {
+            "enabled": true,
+            "reserveThreshold": 8,
+            "postBirthReserve": 3,
+            "reserveInvestment": 1,
+            "memberEnergyFloor": 6,
+            "cooldownTicks": 160,
+            "maxBirthsPerTick": 1,
+            "maxTotalBirths": 8
+          },
+          "facetMemory": {
+            "enabled": true,
+            "maximumTrace": 1,
+            "traceDecayRate": 0.985,
+            "reinforcementStrength": 0.1,
+            "consolidationThreshold": 0.35,
+            "stableTicksRequired": 8,
+            "maintenanceBias": 0.12
+          },
+          "tetheredScout": {
+            "enabled": true,
+            "maximumExcursionTicks": 24,
+            "leashRadius": 2,
+            "energyFloor": 6,
+            "minimumCoreSize": 3,
+            "minimumCoreBonds": 4,
+            "minimumCoreCycleRank": 1,
+            "minimumCoreStrength": 0.65,
+            "minimumCoreReserve": 6,
+            "elasticEnabled": false,
+            "excursionMovementCost": 0.15,
+            "returnPulseStrength": 0.9,
+            "returnReserveFraction": 0.12,
+            "departureProbability": 0.08,
+            "minimumComponentReserve": 3,
+            "returnCooldownTicks": 24
+          }
+        },
+        "buddingReserveInvestment": 1.2,
+        "buddingCandidateTicks": 3
+      },
+      "overflowCapture": {
+        "mode": "disabled",
+        "captureFraction": 0.75,
+        "transferEfficiency": 0.85
+      },
+      "render": {
+        "background": "#08131a",
+        "grid": "#16303b",
+        "empty": "#0d1c23",
+        "food": "#73f0a8",
+        "wall": "#31414a"
+      }
+    },
+    "finalConfig": {
+      "server": {
+        "host": "0.0.0.0",
+        "port": 3000
+      },
+      "universe": {
+        "initialSeed": 160103,
+        "worldNumber": 85470
+      },
+      "world": {
+        "width": 64,
+        "height": 64,
+        "wraps": true,
+        "wallChance": 0.04,
+        "initialFoodChance": 0.12,
+        "foodTargetDensity": 0.18
+      },
+      "simulation": {
+        "tickRate": 5,
+        "snapshotFrequency": 5,
+        "speedOptions": [
+          1,
+          2,
+          5,
+          10,
+          50
+        ],
+        "defaultSpeed": 1
+      },
+      "organism": {
+        "initialPopulation": 24,
+        "founderGenome": {
+          "2": 1,
+          "3": 1,
+          "5": 1,
+          "7": 1,
+          "13": 1,
+          "17": 1,
+          "19": 1,
+          "31": 1
+        },
+        "startingEnergy": 60,
+        "maxAge": 750,
+        "moveCost": 1,
+        "idleCost": 0.15,
+        "foodEnergy": 20,
+        "reproductionThreshold": 105,
+        "reproductionCostFactor": 0.5,
+        "energyCapacityMultiplier": 1,
+        "mutationHueJitter": 12,
+        "mutationRate": 0.02,
+        "genomeMaintenancePerStrength": 0.18,
+        "persistenceMaintenance": 0.08,
+        "perceptionMaintenance": 0.12,
+        "couplingMaintenance": 0.1
+      },
+      "food": {
+        "growthRate": 0.32,
+        "maxGrowthAttemptsPerTick": 6
+      },
+      "hazards": {
+        "fireEnabled": false,
+        "fireIgnitionRate": 0.002,
+        "fireSpreadChance": 0.18,
+        "fireDuration": 7,
+        "fireMaxActive": 24
+      },
+      "signal": {
+        "decay": 0.65,
+        "emissionCost": 0.1,
+        "activationThreshold": 0.35,
+        "maxIntensity": 120
+      },
+      "chemistry": {
+        "enabled": true,
+        "foodDecayRate": 0.002,
+        "detritusToNutrients": 0.025,
+        "ashToNutrients": 0.04,
+        "nutrientGrowthBoost": 0.5,
+        "nutrientCostPerFood": 0.12,
+        "recoveryAttemptsPerMissingFood": 0.08,
+        "maxRecoveryAttempts": 120,
+        "deathResidueEnabled": false,
+        "deathResidueFraction": 0.08,
+        "deathResidueMaximum": 8,
+        "deathResidueDecay": 0.04,
+        "deathResidueRecoveryRate": 0.7,
+        "deathResidueRecoveryEfficiency": 0.7,
+        "deathResidueSenseRadius": 2,
+        "overflowPlumeEnabled": false,
+        "overflowPlumeFraction": 0.15,
+        "overflowPlumeMaximum": 40,
+        "overflowPlumeDecay": 0.5,
+        "overflowPlumeSenseRadius": 2,
+        "overflowPlumeEnergyPerFood": 40,
+        "overflowPlumeNavigation": {
+          "enabled": false,
+          "detectionRadius": 8,
+          "directionBias": 0.8
+        }
+      },
+      "refinery": {
+        "enabled": true,
+        "minimumMaterial": 0.6,
+        "candidateTicks": 12,
+        "nutrientYield": 0.65,
+        "catalystCapacity": 3,
+        "nurseryCreditCapacity": 2
+      },
+      "environment": {
+        "engineeredFertilityDecay": 0.006,
+        "engineeredFertilityReinforcement": 0.08,
+        "engineeredFertilityMaximum": 0.8,
+        "nicheGrowthAttemptsPerTick": 0,
+        "nicheGrowthThreshold": 0.25,
+        "nicheGrowthRate": 0
+      },
+      "environmentMemory": {
+        "enabled": true,
+        "decayRate": 0.9995,
+        "diffusionRate": 0.01,
+        "writeEnergyCost": 0.12,
+        "writeGain": 0.18,
+        "coverageThreshold": 0.05,
+        "regionThreshold": 0.12
+      },
+      "guidedStructuralIntelligence": {
+        "enabled": false,
+        "gridSize": 16,
+        "localRadius": 1,
+        "sensoryGain": 1.5,
+        "adaptiveResponse": {
+          "enabled": true,
+          "traceLearningRate": 0.22,
+          "traceDecayRate": 0.94,
+          "maximumTrace": 1,
+          "bindGain": 0.65,
+          "signalGain": 0.35
+        },
+        "supportedDevelopment": {
+          "enabled": false,
+          "unconditionalSupportEnabled": false,
+          "conditionalSupportEnabled": true,
+          "maintenanceBudgetPerTick": 192,
+          "memberSupportPerTick": 8,
+          "bondReservePerTick": 0.12,
+          "emergencyBudgetPerTick": 0.25,
+          "supportCreditPerPulse": 1.5,
+          "supportCreditDecay": 0.985,
+          "maximumSupportCredits": 48,
+          "repairWindowTicks": 12,
+          "suppressMovement": false,
+          "preserveExistingBonds": true,
+          "populationCap": 48,
+          "connectionCap": 96,
+          "connectionCapPerComponent": 48
+        }
+      },
+      "energeticEconomics": {
+        "intervalTicks": 100,
+        "maximumIntervals": 40,
+        "maximumTimeSeriesTicks": 5000
+      },
+      "collectiveWork": {
+        "enabled": true,
+        "gateCount": 7,
+        "gateRadius": 3,
+        "observeTicks": 8,
+        "responseTicks": 8,
+        "requiredConsensusTicks": 2,
+        "consensusTolerance": 0.45,
+        "gateFieldMaximum": 1,
+        "gateFieldDecay": 0.035,
+        "gateFieldFoodRate": 0.36,
+        "gatePortFoodRate": 0.9,
+        "gateStartupFoodUnits": 1,
+        "gateEnergyStock": 18,
+        "gateExhaustionCooldownTicks": 140,
+        "prioritizeResponsibleFacetEnergy": false,
+        "gateFieldSenseRadius": 5,
+        "navigation": {
+          "enabled": true,
+          "detectionRadius": 14,
+          "directionBias": 0.8,
+          "minimumFacetStrength": 0.7
+        },
+        "gateDiscovery": {
+          "enabled": true,
+          "detectionRadius": 10,
+          "maximumHops": 4,
+          "pulseAttenuationPerHop": 0.82,
+          "reportTtlTicks": 36,
+          "minimumReports": 2,
+          "minimumConfidence": 0.35,
+          "confidenceDecay": 0.96
+        },
+        "collectiveStride": {
+          "enabled": true,
+          "movementCostMultiplier": 0.8,
+          "minimumMembers": 3
+        },
+        "satietyMigration": {
+          "enabled": false,
+          "minimumMeanEnergyFraction": 0.72
+        },
+        "componentLifecycle": {
+          "enabled": true,
+          "depletionFieldStrength": 0.25,
+          "maxDwellTicksAfterDepletion": 18,
+          "conserveMinimumMeanEnergyFraction": 0.55
+        },
+        "migrationTransport": {
+          "enabled": true,
+          "movementCostMultiplier": 0.4,
+          "minimumMembers": 3,
+          "minimumFacetStrength": 0.7
+        },
+        "collectiveCensus": {
+          "enabled": true,
+          "cadenceTicks": 20,
+          "maximumRecords": 1200,
+          "minimumFacetStrength": 0.7,
+          "detailLevel": "full",
+          "lightweightBondSampleLimit": 64,
+          "topologyPathSourceLimit": 48
+        },
+        "collectiveLineageTracking": {
+          "enabled": true,
+          "minimumScore": 0.62,
+          "minimumMemberContinuity": 0.5,
+          "spatialContinuityDistance": 12,
+          "maximumLineages": 500,
+          "maximumEvents": 1000,
+          "maximumHistoryPerLineage": 120
+        },
+        "gateOutputMode": "port-coupled"
+      },
+      "courier": {
+        "enabled": false,
+        "highEnergyThreshold": 90,
+        "maxActiveScouts": 3,
+        "observationRadius": 5,
+        "reportLifetime": 24,
+        "reportInterval": 6,
+        "handoffRadius": 2,
+        "handoffEnergyCost": 0.15
+      },
+      "ecology": {
+        "reproductionFoodUnitsPerOrganism": 2.5,
+        "reproductionHabitatFraction": 0.12,
+        "maximumReproductionOpportunity": 0.16,
+        "localFertilityEnabled": true,
+        "fertilityRecoveryPerTick": 0.004,
+        "fertilityLossPerHarvest": 0.22,
+        "minimumFertilityForGrowth": 0.18,
+        "harvestRestraint": {
+          "enabled": false,
+          "ordinaryFoodOnly": true
+        },
+        "partialHarvesting": {
+          "enabled": true
+        }
+      },
+      "facet": {
+        "sharingFraction": 0.3,
+        "minimumBondStrength": 0.45,
+        "harvestBonusFraction": 0.16,
+        "reserveCapacity": 30,
+        "reserveRequiredForBirth": 4,
+        "reserveInvestmentPerBirth": 4,
+        "autonomousBudding": {
+          "enabled": false,
+          "reserveThreshold": 14,
+          "memberEnergyFloor": 110,
+          "requirePositiveCompletedCycle": false,
+          "minimumComponentEnergy": 0,
+          "minimumCycleEnergyDelta": 0,
+          "completedCycleFreshnessTicks": 0,
+          "cooldownTicks": 0
+        }
+      },
+      "bond": {
+        "reserveCapacity": 10,
+        "initialReserve": 3,
+        "mealEnergyFraction": 0.18,
+        "maintenancePerTick": 0.04,
+        "repairPerTick": 0.025,
+        "starvationStrengthDecay": 0.03,
+        "supportThreshold": 24,
+        "supportReserveFloor": 1.5,
+        "maxSupportReleasePerTick": 0.35,
+        "supportLossFraction": 0.15,
+        "relayEnabled": true,
+        "relayCriticalEnergy": 2,
+        "maxRelayPerTick": 0.5,
+        "relayLossFraction": 0.2,
+        "surplusFirstEnergy": {
+          "enabled": false
+        },
+        "resourceFundedSurvival": {
+          "enabled": true,
+          "harvestContributionFraction": 0.2,
+          "memberSupportTransferPerTick": 1.2,
+          "maintenanceTransferPerTick": 0.6
+        },
+        "dormantBonds": {
+          "enabled": true,
+          "maintenanceMultiplier": 0.2,
+          "wakeRadius": 6,
+          "minimumReserve": 0.5,
+          "wakeOnFood": true,
+          "wakeOnGate": true
+        },
+        "componentReserveEconomy": {
+          "enabled": true,
+          "contributionFraction": 0.08,
+          "maximumReserve": 24,
+          "maintenanceTransferPerTick": 0.3,
+          "reserveDecayPerTick": 0.01,
+          "minimumComponentSize": 3,
+          "reproductionReserve": 8,
+          "reproductionReserveFraction": 0.35,
+          "memberSupportTransferPerTick": 0.45,
+          "commitmentEnabled": true,
+          "commitmentGainPerEnergy": 0.5,
+          "commitmentDecayRate": 0.94,
+          "commitmentThreshold": 0.12,
+          "commitmentReserveFloor": 0.5
+        },
+        "usefulWorkReward": {
+          "enabled": true,
+          "commitmentPerEnergy": 0.04,
+          "maximumGainPerBondPerTick": 0.08
+        },
+        "adaptiveShrinking": {
+          "enabled": false,
+          "minimumRemainingMembers": 3,
+          "minimumSamples": 8,
+          "forecastTicks": 30,
+          "cooldownTicks": 80,
+          "recoveryEfficiency": 0.65
+        },
+        "energyConservation": {
+          "enabled": false,
+          "entryEnergyMultiplier": 2,
+          "exitEnergyMultiplier": 3,
+          "decliningTicks": 8,
+          "periodTicks": 10,
+          "probeTicks": 2,
+          "operatingCostMultiplier": 0.35
+        },
+        "neighbourSurplusSupport": {
+          "enabled": false,
+          "donorSharingEnabled": false,
+          "reserveRelayEnabled": true,
+          "maximumHops": 4,
+          "targetEnergy": 6,
+          "maximumWithdrawalPerMemberPerTick": 1.5,
+          "efficiency": 0.85
+        },
+        "harvestMemberSupport": {
+          "enabled": false,
+          "maximumMealFraction": 0.25,
+          "efficiency": 0.98
+        },
+        "resourcePolicy": {
+          "mode": "off",
+          "minimum": 0,
+          "maximum": 0.3,
+          "mutationRate": 0.1,
+          "mutationStep": 0.03
+        },
+        "reserveAccess": {
+          "fastFeedingEnabled": false,
+          "nurseryEnabled": false,
+          "peerConnectionsEnabled": false
+        },
+        "experienceMemory": {
+          "mode": "off",
+          "inheritance": "none",
+          "sharing": false,
+          "ordinarySupportEnabled": false,
+          "decay": 0.995,
+          "learningRate": 0.15,
+          "maximumBias": 0.25,
+          "inheritanceFraction": 0.15,
+          "sharingFraction": 0.05,
+          "eventCost": 0.01
+        },
+        "localMessaging": {
+          "mode": "reference",
+          "positiveOnly": false,
+          "hopCost": 0.01,
+          "hopLimit": 6,
+          "lifetimeTicks": 32,
+          "cooldownTicks": 16,
+          "sendsPerTick": 2
+        },
+        "foodPantries": {
+          "enabled": true,
+          "reliableReservesEnabled": true,
+          "savingsFraction": 0.15,
+          "adaptiveReuseEnabled": true,
+          "deliveryPolicy": "legacy",
+          "deliveryAuditEnabled": false,
+          "transferPerTick": 0.5,
+          "maximumLoopSize": 8,
+          "capacityMealsPerMember": 0.5,
+          "harvestFraction": 0,
+          "spoilage": {
+            "GREEN": 0.002,
+            "BLUE": 0.0005,
+            "RED": 0.001
+          }
+        },
+        "adaptiveMorphology": {
+          "enabled": true,
+          "alignedBudgetsEnabled": true,
+          "learningEnabled": false,
+          "reshapingEnabled": true,
+          "collectiveMovementInterval": 5,
+          "environmentNavigationBias": 3,
+          "fieldSensingEnabled": true,
+          "dangerNavigationBias": 48,
+          "fieldDemoEnabled": false,
+          "resourcePatchesEnabled": true,
+          "patchCapacity": 240,
+          "smoothFieldSensing": true,
+          "stockSensingWeight": 0,
+          "scarcitySensingEnabled": false,
+          "fieldHarvestRoutingEnabled": false,
+          "reshapeMinimumGain": 0.003,
+          "renewalEnabled": true,
+          "paidFormationEnabled": true,
+          "maximumDegree": 4,
+          "stationaryOperatingMultiplier": 0.18,
+          "edgeFlow": 0.1,
+          "flowEfficiency": 0.98,
+          "fieldBudgetPerTick": 4,
+          "cellCapacity": 12,
+          "maximumFieldHarvest": 0.8,
+          "dangerCost": 2,
+          "name": "adaptive-foraging"
+        },
+        "organismHarvest": {
+          "enabled": true,
+          "reserveCaptureEnabled": false,
+          "wasteCaptureEnabled": false,
+          "maximumWithdrawalPerComponentPerTick": 4,
+          "captureCost": 0.1,
+          "efficiency": 0.8
+        },
+        "reproductionRunway": {
+          "enabled": false,
+          "horizonTicks": 60
+        },
+        "loopCirculation": {
+          "enabled": true,
+          "closureEnabled": true,
+          "maximumMembers": 8,
+          "efficiency": 0.98,
+          "closureBias": 0.15
+        },
+        "collectiveMemory": {
+          "enabled": false,
+          "maximumHops": 6,
+          "traceDecayRate": 0.985,
+          "pulseAttenuationPerHop": 0.78,
+          "reinforcementStrength": 0.08,
+          "maximumTrace": 1,
+          "maximumMovementBias": 0.18,
+          "inheritanceFraction": 0.12,
+          "consolidationThreshold": 2,
+          "maximumLocationRecords": 128
+        },
+        "topologyMemory": {
+          "enabled": true,
+          "maximumHops": 12,
+          "pulseAttenuationPerHop": 0.82,
+          "traceDecayRate": 0.985,
+          "reinforcementStrength": 0.06,
+          "maximumTrace": 1,
+          "motifConsolidationThreshold": 0.35,
+          "motifReinforcement": 0.08,
+          "motifForgettingRate": 0.99,
+          "maximumMotifs": 256,
+          "motifMaintenanceBias": 0.18,
+          "edgeCommitmentThreshold": 0.08,
+          "stableTicksRequired": 12,
+          "reproductionReserve": 8,
+          "inheritanceFraction": 0.12,
+          "inheritanceNoise": 0.02,
+          "proactiveReproduction": {
+            "enabled": true,
+            "reserveThreshold": 8,
+            "postBirthReserve": 3,
+            "reserveInvestment": 1,
+            "memberEnergyFloor": 6,
+            "cooldownTicks": 160,
+            "maxBirthsPerTick": 1,
+            "maxTotalBirths": 8
+          },
+          "facetMemory": {
+            "enabled": true,
+            "maximumTrace": 1,
+            "traceDecayRate": 0.985,
+            "reinforcementStrength": 0.1,
+            "consolidationThreshold": 0.35,
+            "stableTicksRequired": 8,
+            "maintenanceBias": 0.12
+          },
+          "tetheredScout": {
+            "enabled": true,
+            "maximumExcursionTicks": 24,
+            "leashRadius": 2,
+            "energyFloor": 6,
+            "minimumCoreSize": 3,
+            "minimumCoreBonds": 4,
+            "minimumCoreCycleRank": 1,
+            "minimumCoreStrength": 0.65,
+            "minimumCoreReserve": 6,
+            "elasticEnabled": false,
+            "excursionMovementCost": 0.15,
+            "returnPulseStrength": 0.9,
+            "returnReserveFraction": 0.12,
+            "departureProbability": 0.08,
+            "minimumComponentReserve": 3,
+            "returnCooldownTicks": 24
+          }
+        },
+        "buddingReserveInvestment": 1.2,
+        "buddingCandidateTicks": 3
+      },
+      "overflowCapture": {
+        "mode": "disabled",
+        "captureFraction": 0.75,
+        "transferEfficiency": 0.85
+      },
+      "render": {
+        "background": "#08131a",
+        "grid": "#16303b",
+        "empty": "#0d1c23",
+        "food": "#73f0a8",
+        "wall": "#31414a"
+      }
+    },
+    "rows": [
+      {
+        "elapsed": 250,
+        "cycle": 0,
+        "tick": 250,
+        "population": 35,
+        "bonds": 30,
+        "bondTicks": 2747,
+        "starvationDeaths": 0,
+        "births": 11,
+        "messagesSent": 0,
+        "messageUseful": 0,
+        "communicationCost": 0,
+        "resourcePolicies": {
+          "mode": "off",
+          "minimum": 0,
+          "maximum": 0.3,
+          "mutationRate": 0.1,
+          "mutationStep": 0.03,
+          "count": 0,
+          "mean": null,
+          "min": null,
+          "max": null
+        },
+        "experienceMemory": {
+          "mode": "off",
+          "inheritance": "none",
+          "sharing": false,
+          "ordinarySupportEnabled": false,
+          "decay": 0.995,
+          "learningRate": 0.15,
+          "maximumBias": 0.25,
+          "inheritanceFraction": 0.15,
+          "sharingFraction": 0.05,
+          "eventCost": 0.01,
+          "nodes": 0,
+          "pending": 0,
+          "confidence": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "stateDigest": "3bb1cdb7abec96e607f85facf2147bac0afb12ca72b70cde19f7e7bb95b10c43"
+      },
+      {
+        "elapsed": 500,
+        "cycle": 0,
+        "tick": 500,
+        "population": 51,
+        "bonds": 72,
+        "bondTicks": 15336,
+        "starvationDeaths": 0,
+        "births": 27,
+        "messagesSent": 0,
+        "messageUseful": 0,
+        "communicationCost": 0,
+        "resourcePolicies": {
+          "mode": "off",
+          "minimum": 0,
+          "maximum": 0.3,
+          "mutationRate": 0.1,
+          "mutationStep": 0.03,
+          "count": 0,
+          "mean": null,
+          "min": null,
+          "max": null
+        },
+        "experienceMemory": {
+          "mode": "off",
+          "inheritance": "none",
+          "sharing": false,
+          "ordinarySupportEnabled": false,
+          "decay": 0.995,
+          "learningRate": 0.15,
+          "maximumBias": 0.25,
+          "inheritanceFraction": 0.15,
+          "sharingFraction": 0.05,
+          "eventCost": 0.01,
+          "nodes": 0,
+          "pending": 0,
+          "confidence": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "stateDigest": "d09f12e3b03826d876f8d7886bed6a3267b872b5a824b49c755a7510c562f062"
+      },
+      {
+        "elapsed": 750,
+        "cycle": 0,
+        "tick": 750,
+        "population": 36,
+        "bonds": 16,
+        "bondTicks": 30515,
+        "starvationDeaths": 1,
+        "births": 36,
+        "messagesSent": 0,
+        "messageUseful": 0,
+        "communicationCost": 0,
+        "resourcePolicies": {
+          "mode": "off",
+          "minimum": 0,
+          "maximum": 0.3,
+          "mutationRate": 0.1,
+          "mutationStep": 0.03,
+          "count": 0,
+          "mean": null,
+          "min": null,
+          "max": null
+        },
+        "experienceMemory": {
+          "mode": "off",
+          "inheritance": "none",
+          "sharing": false,
+          "ordinarySupportEnabled": false,
+          "decay": 0.995,
+          "learningRate": 0.15,
+          "maximumBias": 0.25,
+          "inheritanceFraction": 0.15,
+          "sharingFraction": 0.05,
+          "eventCost": 0.01,
+          "nodes": 0,
+          "pending": 0,
+          "confidence": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "stateDigest": "915816c97d15ac3771ece7a7e7d9782d817df06082123e308af3a2ee0f991f07"
+      },
+      {
+        "elapsed": 1000,
+        "cycle": 0,
+        "tick": 1000,
+        "population": 27,
+        "bonds": 29,
+        "bondTicks": 36982,
+        "starvationDeaths": 4,
+        "births": 41,
+        "messagesSent": 0,
+        "messageUseful": 0,
+        "communicationCost": 0,
+        "resourcePolicies": {
+          "mode": "off",
+          "minimum": 0,
+          "maximum": 0.3,
+          "mutationRate": 0.1,
+          "mutationStep": 0.03,
+          "count": 0,
+          "mean": null,
+          "min": null,
+          "max": null
+        },
+        "experienceMemory": {
+          "mode": "off",
+          "inheritance": "none",
+          "sharing": false,
+          "ordinarySupportEnabled": false,
+          "decay": 0.995,
+          "learningRate": 0.15,
+          "maximumBias": 0.25,
+          "inheritanceFraction": 0.15,
+          "sharingFraction": 0.05,
+          "eventCost": 0.01,
+          "nodes": 0,
+          "pending": 0,
+          "confidence": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "stateDigest": "d2f1d0fca19487a8598169d7b7066039553bda15e550a279dddefea3f94c2732"
+      },
+      {
+        "elapsed": 1250,
+        "cycle": 1,
+        "tick": 250,
+        "population": 153,
+        "bonds": 212,
+        "bondTicks": 55735,
+        "starvationDeaths": 5,
+        "births": 160,
+        "messagesSent": 0,
+        "messageUseful": 0,
+        "communicationCost": 0,
+        "resourcePolicies": {
+          "mode": "off",
+          "minimum": 0,
+          "maximum": 0.3,
+          "mutationRate": 0.1,
+          "mutationStep": 0.03,
+          "count": 0,
+          "mean": null,
+          "min": null,
+          "max": null
+        },
+        "experienceMemory": {
+          "mode": "off",
+          "inheritance": "none",
+          "sharing": false,
+          "ordinarySupportEnabled": false,
+          "decay": 0.995,
+          "learningRate": 0.15,
+          "maximumBias": 0.25,
+          "inheritanceFraction": 0.15,
+          "sharingFraction": 0.05,
+          "eventCost": 0.01,
+          "nodes": 0,
+          "pending": 0,
+          "confidence": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "stateDigest": "be6b7d22c4d9cf96fd59423f737fab1298664255ded39fc313389e6c7287348e"
+      },
+      {
+        "elapsed": 1500,
+        "cycle": 1,
+        "tick": 500,
+        "population": 213,
+        "bonds": 256,
+        "bondTicks": 116940,
+        "starvationDeaths": 73,
+        "births": 294,
+        "messagesSent": 0,
+        "messageUseful": 0,
+        "communicationCost": 0,
+        "resourcePolicies": {
+          "mode": "off",
+          "minimum": 0,
+          "maximum": 0.3,
+          "mutationRate": 0.1,
+          "mutationStep": 0.03,
+          "count": 0,
+          "mean": null,
+          "min": null,
+          "max": null
+        },
+        "experienceMemory": {
+          "mode": "off",
+          "inheritance": "none",
+          "sharing": false,
+          "ordinarySupportEnabled": false,
+          "decay": 0.995,
+          "learningRate": 0.15,
+          "maximumBias": 0.25,
+          "inheritanceFraction": 0.15,
+          "sharingFraction": 0.05,
+          "eventCost": 0.01,
+          "nodes": 0,
+          "pending": 0,
+          "confidence": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "stateDigest": "a13d5104f1dca763ad50e7af5026a316782f72b3b21356a4ec210ca0cf7d1104"
+      },
+      {
+        "elapsed": 1750,
+        "cycle": 1,
+        "tick": 750,
+        "population": 189,
+        "bonds": 210,
+        "bondTicks": 171714,
+        "starvationDeaths": 209,
+        "births": 425,
+        "messagesSent": 0,
+        "messageUseful": 0,
+        "communicationCost": 0,
+        "resourcePolicies": {
+          "mode": "off",
+          "minimum": 0,
+          "maximum": 0.3,
+          "mutationRate": 0.1,
+          "mutationStep": 0.03,
+          "count": 0,
+          "mean": null,
+          "min": null,
+          "max": null
+        },
+        "experienceMemory": {
+          "mode": "off",
+          "inheritance": "none",
+          "sharing": false,
+          "ordinarySupportEnabled": false,
+          "decay": 0.995,
+          "learningRate": 0.15,
+          "maximumBias": 0.25,
+          "inheritanceFraction": 0.15,
+          "sharingFraction": 0.05,
+          "eventCost": 0.01,
+          "nodes": 0,
+          "pending": 0,
+          "confidence": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "stateDigest": "c4320fd5c32a2f9e2f7b726d4d08b25a1ee70e296966735f70e02b1e65d029d5"
+      },
+      {
+        "elapsed": 2000,
+        "cycle": 1,
+        "tick": 1000,
+        "population": 201,
+        "bonds": 228,
+        "bondTicks": 229374,
+        "starvationDeaths": 306,
+        "births": 562,
+        "messagesSent": 0,
+        "messageUseful": 0,
+        "communicationCost": 0,
+        "resourcePolicies": {
+          "mode": "off",
+          "minimum": 0,
+          "maximum": 0.3,
+          "mutationRate": 0.1,
+          "mutationStep": 0.03,
+          "count": 0,
+          "mean": null,
+          "min": null,
+          "max": null
+        },
+        "experienceMemory": {
+          "mode": "off",
+          "inheritance": "none",
+          "sharing": false,
+          "ordinarySupportEnabled": false,
+          "decay": 0.995,
+          "learningRate": 0.15,
+          "maximumBias": 0.25,
+          "inheritanceFraction": 0.15,
+          "sharingFraction": 0.05,
+          "eventCost": 0.01,
+          "nodes": 0,
+          "pending": 0,
+          "confidence": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "stateDigest": "4bb825150a77fd0200fa6c5b23dd4a4a1776e9a7846804613550b0cf3f127bf4"
+      }
+    ],
+    "cycles": [
+      {
+        "elapsed": 1000,
+        "outgoing": {
+          "selectionScore": 3.1115,
+          "tick": 1000,
+          "population": 27,
+          "births": 65,
+          "deaths": 38,
+          "bonds": 29,
+          "facets": 20,
+          "food": 737,
+          "gateSightings": 22918,
+          "gateRelays": 1299,
+          "gateConsensuses": 82,
+          "gateCompletions": 32,
+          "bondsFormed": 118,
+          "bondsBroken": 89,
+          "populationRetention": 1.125,
+          "score": 357.75
+        },
+        "messages": {
+          "mode": "reference",
+          "heldCargo": 0,
+          "residual": 0
+        },
+        "resourcePolicies": {
+          "mode": "off",
+          "minimum": 0,
+          "maximum": 0.3,
+          "mutationRate": 0.1,
+          "mutationStep": 0.03,
+          "count": 0,
+          "mean": null,
+          "min": null,
+          "max": null
+        },
+        "incomingPolicies": {
+          "mode": "off",
+          "minimum": 0,
+          "maximum": 0.3,
+          "mutationRate": 0.1,
+          "mutationStep": 0.03,
+          "count": 0,
+          "mean": null,
+          "min": null,
+          "max": null
+        },
+        "outgoingExperience": {
+          "mode": "off",
+          "inheritance": "none",
+          "sharing": false,
+          "ordinarySupportEnabled": false,
+          "decay": 0.995,
+          "learningRate": 0.15,
+          "maximumBias": 0.25,
+          "inheritanceFraction": 0.15,
+          "sharingFraction": 0.05,
+          "eventCost": 0.01,
+          "nodes": 0,
+          "pending": 0,
+          "confidence": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "incomingExperience": {
+          "mode": "off",
+          "inheritance": "none",
+          "sharing": false,
+          "ordinarySupportEnabled": false,
+          "decay": 0.995,
+          "learningRate": 0.15,
+          "maximumBias": 0.25,
+          "inheritanceFraction": 0.15,
+          "sharingFraction": 0.05,
+          "eventCost": 0.01,
+          "nodes": 0,
+          "pending": 0,
+          "confidence": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "carry": {
+          "members": 18,
+          "bonds": 29,
+          "facets": 20,
+          "reserveTransitionLoss": 0
+        },
+        "recipe": {
+          "name": "gate-consensus",
+          "resourceFunded": true,
+          "foodGrowthRate": 0.32,
+          "foodAttempts": 6,
+          "gateDiscovery": true,
+          "navigation": true,
+          "dormantBonds": true,
+          "movementCostMultiplier": 0.8
+        }
+      }
+    ],
+    "initialPolicies": {
+      "mode": "off",
+      "minimum": 0,
+      "maximum": 0.3,
+      "mutationRate": 0.1,
+      "mutationStep": 0.03,
+      "count": 0,
+      "mean": null,
+      "min": null,
+      "max": null
+    },
+    "finalExperienceMemory": {
+      "mode": "off",
+      "inheritance": "none",
+      "sharing": false,
+      "ordinarySupportEnabled": false,
+      "decay": 0.995,
+      "learningRate": 0.15,
+      "maximumBias": 0.25,
+      "inheritanceFraction": 0.15,
+      "sharingFraction": 0.05,
+      "eventCost": 0.01,
+      "nodes": 0,
+      "pending": 0,
+      "confidence": 0,
+      "weights": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "finalPolicies": {
+      "mode": "off",
+      "minimum": 0,
+      "maximum": 0.3,
+      "mutationRate": 0.1,
+      "mutationStep": 0.03,
+      "count": 0,
+      "mean": null,
+      "min": null,
+      "max": null
+    },
+    "finalMessages": {
+      "mode": "reference",
+      "heldCargo": 0,
+      "residual": 0
+    },
+    "finalPantry": {
+      "enabled": true,
+      "deposited": 1712.621508363425,
+      "overflowSaved": 191.34571486023322,
+      "surplusSaved": 1521.2757935031916,
+      "memberDelivered": 1072.3105458903506,
+      "bondDelivered": 313.02138955999044,
+      "lateBondDelivered": 89.68088228988482,
+      "spoiled": 174.70535357617243,
+      "transferLoss": 110.16212839752536,
+      "deathLost": 61.74487486788749,
+      "routed": 4607.774076603468,
+      "demandRouted": 4099.328489996392,
+      "routingTransfers": 12147,
+      "anticipatoryDelivered": 1072.3105458903506,
+      "foodBondRescues": 6211,
+      "contents": {
+        "GREEN": 49.16551366695837,
+        "BLUE": 36.499007895192086,
+        "RED": 7.621136824656383
+      },
+      "stored": 93.28565838680684,
+      "chambers": [
+        {
+          "key": "195:366:500",
+          "memberIds": [
+            195,
+            366,
+            500
+          ],
+          "points": [
+            {
+              "x": 52,
+              "y": 50
+            },
+            {
+              "x": 53,
+              "y": 51
+            },
+            {
+              "x": 53,
+              "y": 52
+            }
+          ],
+          "area": 0.5,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "215:372:374",
+          "memberIds": [
+            215,
+            372,
+            374
+          ],
+          "points": [
+            {
+              "x": 19,
+              "y": 35
+            },
+            {
+              "x": 18,
+              "y": 34
+            },
+            {
+              "x": 19,
+              "y": 36
+            }
+          ],
+          "area": 0.5,
+          "contents": {
+            "GREEN": 8.971280868980951,
+            "BLUE": 7.67147281313834,
+            "RED": 0
+          }
+        },
+        {
+          "key": "216:508:517",
+          "memberIds": [
+            216,
+            508,
+            517
+          ],
+          "points": [
+            {
+              "x": 33,
+              "y": 39
+            },
+            {
+              "x": 34,
+              "y": 40
+            },
+            {
+              "x": 34,
+              "y": 41
+            }
+          ],
+          "area": 0.5,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "216:508:538",
+          "memberIds": [
+            216,
+            508,
+            538
+          ],
+          "points": [
+            {
+              "x": 33,
+              "y": 39
+            },
+            {
+              "x": 34,
+              "y": 40
+            },
+            {
+              "x": 34,
+              "y": 39
+            }
+          ],
+          "area": 0.5,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "250:395:424",
+          "memberIds": [
+            250,
+            395,
+            424
+          ],
+          "points": [
+            {
+              "x": 13,
+              "y": 31
+            },
+            {
+              "x": 14,
+              "y": 33
+            },
+            {
+              "x": 13,
+              "y": 32
+            }
+          ],
+          "area": 0.5,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "275:495:507",
+          "memberIds": [
+            275,
+            495,
+            507
+          ],
+          "points": [
+            {
+              "x": 12,
+              "y": 50
+            },
+            {
+              "x": 11,
+              "y": 49
+            },
+            {
+              "x": 12,
+              "y": 49
+            }
+          ],
+          "area": 0.5,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "316:520:522",
+          "memberIds": [
+            316,
+            520,
+            522
+          ],
+          "points": [
+            {
+              "x": 52,
+              "y": 6
+            },
+            {
+              "x": 51,
+              "y": 6
+            },
+            {
+              "x": 52,
+              "y": 7
+            }
+          ],
+          "area": 0.5,
+          "contents": {
+            "GREEN": 11.195304679240715,
+            "BLUE": 9.653861315130683,
+            "RED": 2.5206307663050342
+          }
+        },
+        {
+          "key": "366:500:510",
+          "memberIds": [
+            366,
+            500,
+            510
+          ],
+          "points": [
+            {
+              "x": 53,
+              "y": 51
+            },
+            {
+              "x": 53,
+              "y": 52
+            },
+            {
+              "x": 54,
+              "y": 52
+            }
+          ],
+          "area": 0.5,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "396:549:550",
+          "memberIds": [
+            396,
+            549,
+            550
+          ],
+          "points": [
+            {
+              "x": 45,
+              "y": 57
+            },
+            {
+              "x": 46,
+              "y": 56
+            },
+            {
+              "x": 45,
+              "y": 56
+            }
+          ],
+          "area": 0.5,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "406:412:413",
+          "memberIds": [
+            406,
+            412,
+            413
+          ],
+          "points": [
+            {
+              "x": 14,
+              "y": 44
+            },
+            {
+              "x": 16,
+              "y": 43
+            },
+            {
+              "x": 15,
+              "y": 43
+            }
+          ],
+          "area": 0.5,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "417:521:560",
+          "memberIds": [
+            417,
+            521,
+            560
+          ],
+          "points": [
+            {
+              "x": 26,
+              "y": 18
+            },
+            {
+              "x": 27,
+              "y": 19
+            },
+            {
+              "x": 27,
+              "y": 18
+            }
+          ],
+          "area": 0.5,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "440:460:501",
+          "memberIds": [
+            440,
+            460,
+            501
+          ],
+          "points": [
+            {
+              "x": 12,
+              "y": 30
+            },
+            {
+              "x": 13,
+              "y": 30
+            },
+            {
+              "x": 14,
+              "y": 31
+            }
+          ],
+          "area": 0.5,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "479:483:497",
+          "memberIds": [
+            479,
+            483,
+            497
+          ],
+          "points": [
+            {
+              "x": 50,
+              "y": 20
+            },
+            {
+              "x": 50,
+              "y": 19
+            },
+            {
+              "x": 49,
+              "y": 21
+            }
+          ],
+          "area": 0.5,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "490:514:539",
+          "memberIds": [
+            490,
+            514,
+            539
+          ],
+          "points": [
+            {
+              "x": 48,
+              "y": 17
+            },
+            {
+              "x": 49,
+              "y": 17
+            },
+            {
+              "x": 49,
+              "y": 18
+            }
+          ],
+          "area": 0.5,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "504:508:517",
+          "memberIds": [
+            504,
+            508,
+            517
+          ],
+          "points": [
+            {
+              "x": 35,
+              "y": 39
+            },
+            {
+              "x": 34,
+              "y": 40
+            },
+            {
+              "x": 34,
+              "y": 41
+            }
+          ],
+          "area": 0.5,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "511:514:539",
+          "memberIds": [
+            511,
+            514,
+            539
+          ],
+          "points": [
+            {
+              "x": 50,
+              "y": 18
+            },
+            {
+              "x": 49,
+              "y": 17
+            },
+            {
+              "x": 49,
+              "y": 18
+            }
+          ],
+          "area": 0.5,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "165:339:512",
+          "memberIds": [
+            165,
+            339,
+            512
+          ],
+          "points": [
+            {
+              "x": 20,
+              "y": 42
+            },
+            {
+              "x": 22,
+              "y": 41
+            },
+            {
+              "x": 22,
+              "y": 42
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "172:371:482",
+          "memberIds": [
+            172,
+            371,
+            482
+          ],
+          "points": [
+            {
+              "x": 27,
+              "y": 30
+            },
+            {
+              "x": 26,
+              "y": 31
+            },
+            {
+              "x": 26,
+              "y": 29
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "175:322:377:459",
+          "memberIds": [
+            175,
+            322,
+            377,
+            459
+          ],
+          "points": [
+            {
+              "x": 14,
+              "y": 39
+            },
+            {
+              "x": 15,
+              "y": 40
+            },
+            {
+              "x": 16,
+              "y": 41
+            },
+            {
+              "x": 14,
+              "y": 40
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0.27363716238400004,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "175:451:459",
+          "memberIds": [
+            175,
+            451,
+            459
+          ],
+          "points": [
+            {
+              "x": 14,
+              "y": 39
+            },
+            {
+              "x": 12,
+              "y": 38
+            },
+            {
+              "x": 14,
+              "y": 40
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0.4792396,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "175:459:488",
+          "memberIds": [
+            175,
+            459,
+            488
+          ],
+          "points": [
+            {
+              "x": 14,
+              "y": 39
+            },
+            {
+              "x": 14,
+              "y": 40
+            },
+            {
+              "x": 12,
+              "y": 39
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "195:220:284",
+          "memberIds": [
+            195,
+            220,
+            284
+          ],
+          "points": [
+            {
+              "x": 52,
+              "y": 50
+            },
+            {
+              "x": 51,
+              "y": 51
+            },
+            {
+              "x": 52,
+              "y": 52
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "215:374:426",
+          "memberIds": [
+            215,
+            374,
+            426
+          ],
+          "points": [
+            {
+              "x": 19,
+              "y": 35
+            },
+            {
+              "x": 19,
+              "y": 36
+            },
+            {
+              "x": 17,
+              "y": 35
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0.25729292192146974,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "215:374:494",
+          "memberIds": [
+            215,
+            374,
+            494
+          ],
+          "points": [
+            {
+              "x": 19,
+              "y": 35
+            },
+            {
+              "x": 19,
+              "y": 36
+            },
+            {
+              "x": 17,
+              "y": 34
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "215:426:494",
+          "memberIds": [
+            215,
+            426,
+            494
+          ],
+          "points": [
+            {
+              "x": 19,
+              "y": 35
+            },
+            {
+              "x": 17,
+              "y": 35
+            },
+            {
+              "x": 17,
+              "y": 34
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "216:504:508",
+          "memberIds": [
+            216,
+            504,
+            508
+          ],
+          "points": [
+            {
+              "x": 33,
+              "y": 39
+            },
+            {
+              "x": 35,
+              "y": 39
+            },
+            {
+              "x": 34,
+              "y": 40
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "220:253:235:345",
+          "memberIds": [
+            220,
+            253,
+            235,
+            345
+          ],
+          "points": [
+            {
+              "x": 51,
+              "y": 51
+            },
+            {
+              "x": 50,
+              "y": 53
+            },
+            {
+              "x": 49,
+              "y": 54
+            },
+            {
+              "x": 50,
+              "y": 52
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "220:284:345",
+          "memberIds": [
+            220,
+            284,
+            345
+          ],
+          "points": [
+            {
+              "x": 51,
+              "y": 51
+            },
+            {
+              "x": 52,
+              "y": 52
+            },
+            {
+              "x": 50,
+              "y": 52
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "240:420:445",
+          "memberIds": [
+            240,
+            420,
+            445
+          ],
+          "points": [
+            {
+              "x": 47,
+              "y": 38
+            },
+            {
+              "x": 49,
+              "y": 38
+            },
+            {
+              "x": 47,
+              "y": 37
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "240:445:456",
+          "memberIds": [
+            240,
+            445,
+            456
+          ],
+          "points": [
+            {
+              "x": 47,
+              "y": 38
+            },
+            {
+              "x": 47,
+              "y": 37
+            },
+            {
+              "x": 45,
+              "y": 38
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "250:395:501",
+          "memberIds": [
+            250,
+            395,
+            501
+          ],
+          "points": [
+            {
+              "x": 13,
+              "y": 31
+            },
+            {
+              "x": 14,
+              "y": 33
+            },
+            {
+              "x": 14,
+              "y": 31
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "250:395:516",
+          "memberIds": [
+            250,
+            395,
+            516
+          ],
+          "points": [
+            {
+              "x": 13,
+              "y": 31
+            },
+            {
+              "x": 14,
+              "y": 33
+            },
+            {
+              "x": 12,
+              "y": 31
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "251:470:509",
+          "memberIds": [
+            251,
+            470,
+            509
+          ],
+          "points": [
+            {
+              "x": 4,
+              "y": 52
+            },
+            {
+              "x": 6,
+              "y": 50
+            },
+            {
+              "x": 6,
+              "y": 51
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "302:363:523",
+          "memberIds": [
+            302,
+            363,
+            523
+          ],
+          "points": [
+            {
+              "x": 2,
+              "y": 53
+            },
+            {
+              "x": 0,
+              "y": 53
+            },
+            {
+              "x": 0,
+              "y": 52
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "316:435:520",
+          "memberIds": [
+            316,
+            435,
+            520
+          ],
+          "points": [
+            {
+              "x": 52,
+              "y": 6
+            },
+            {
+              "x": 52,
+              "y": 8
+            },
+            {
+              "x": 51,
+              "y": 6
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 5.893647924690189,
+            "RED": 0
+          }
+        },
+        {
+          "key": "316:520:540",
+          "memberIds": [
+            316,
+            520,
+            540
+          ],
+          "points": [
+            {
+              "x": 52,
+              "y": 6
+            },
+            {
+              "x": 51,
+              "y": 6
+            },
+            {
+              "x": 51,
+              "y": 4
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 2.893816562061024,
+            "BLUE": 2.9656890875321618,
+            "RED": 0
+          }
+        },
+        {
+          "key": "354:385:477",
+          "memberIds": [
+            354,
+            385,
+            477
+          ],
+          "points": [
+            {
+              "x": 12,
+              "y": 46
+            },
+            {
+              "x": 13,
+              "y": 45
+            },
+            {
+              "x": 13,
+              "y": 47
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "372:374:494",
+          "memberIds": [
+            372,
+            374,
+            494
+          ],
+          "points": [
+            {
+              "x": 18,
+              "y": 34
+            },
+            {
+              "x": 19,
+              "y": 36
+            },
+            {
+              "x": 17,
+              "y": 34
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "379:431:449",
+          "memberIds": [
+            379,
+            431,
+            449
+          ],
+          "points": [
+            {
+              "x": 28,
+              "y": 0
+            },
+            {
+              "x": 29,
+              "y": 0
+            },
+            {
+              "x": 29,
+              "y": 2
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 12.661728998428806,
+            "BLUE": 10.314336754700712,
+            "RED": 2.0308120214083676
+          }
+        },
+        {
+          "key": "396:535:550",
+          "memberIds": [
+            396,
+            535,
+            550
+          ],
+          "points": [
+            {
+              "x": 45,
+              "y": 57
+            },
+            {
+              "x": 47,
+              "y": 55
+            },
+            {
+              "x": 45,
+              "y": 56
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "396:546:550",
+          "memberIds": [
+            396,
+            546,
+            550
+          ],
+          "points": [
+            {
+              "x": 45,
+              "y": 57
+            },
+            {
+              "x": 43,
+              "y": 58
+            },
+            {
+              "x": 45,
+              "y": 56
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "406:412:429",
+          "memberIds": [
+            406,
+            412,
+            429
+          ],
+          "points": [
+            {
+              "x": 14,
+              "y": 44
+            },
+            {
+              "x": 16,
+              "y": 43
+            },
+            {
+              "x": 16,
+              "y": 44
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "407:433:436",
+          "memberIds": [
+            407,
+            433,
+            436
+          ],
+          "points": [
+            {
+              "x": 30,
+              "y": 21
+            },
+            {
+              "x": 29,
+              "y": 23
+            },
+            {
+              "x": 29,
+              "y": 21
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "434:470:498",
+          "memberIds": [
+            434,
+            470,
+            498
+          ],
+          "points": [
+            {
+              "x": 8,
+              "y": 49
+            },
+            {
+              "x": 6,
+              "y": 50
+            },
+            {
+              "x": 8,
+              "y": 48
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "434:470:509",
+          "memberIds": [
+            434,
+            470,
+            509
+          ],
+          "points": [
+            {
+              "x": 8,
+              "y": 49
+            },
+            {
+              "x": 6,
+              "y": 50
+            },
+            {
+              "x": 6,
+              "y": 51
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "434:484:498",
+          "memberIds": [
+            434,
+            484,
+            498
+          ],
+          "points": [
+            {
+              "x": 8,
+              "y": 49
+            },
+            {
+              "x": 10,
+              "y": 48
+            },
+            {
+              "x": 8,
+              "y": 48
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "438:500:510",
+          "memberIds": [
+            438,
+            500,
+            510
+          ],
+          "points": [
+            {
+              "x": 52,
+              "y": 54
+            },
+            {
+              "x": 53,
+              "y": 52
+            },
+            {
+              "x": 54,
+              "y": 52
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "440:460:492",
+          "memberIds": [
+            440,
+            460,
+            492
+          ],
+          "points": [
+            {
+              "x": 12,
+              "y": 30
+            },
+            {
+              "x": 13,
+              "y": 30
+            },
+            {
+              "x": 12,
+              "y": 28
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "444:486:533",
+          "memberIds": [
+            444,
+            486,
+            533
+          ],
+          "points": [
+            {
+              "x": 46,
+              "y": 19
+            },
+            {
+              "x": 45,
+              "y": 20
+            },
+            {
+              "x": 44,
+              "y": 19
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "447:454:458",
+          "memberIds": [
+            447,
+            454,
+            458
+          ],
+          "points": [
+            {
+              "x": 28,
+              "y": 28
+            },
+            {
+              "x": 28,
+              "y": 26
+            },
+            {
+              "x": 29,
+              "y": 28
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "451:459:488",
+          "memberIds": [
+            451,
+            459,
+            488
+          ],
+          "points": [
+            {
+              "x": 12,
+              "y": 38
+            },
+            {
+              "x": 14,
+              "y": 40
+            },
+            {
+              "x": 12,
+              "y": 39
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "451:488:493",
+          "memberIds": [
+            451,
+            488,
+            493
+          ],
+          "points": [
+            {
+              "x": 12,
+              "y": 38
+            },
+            {
+              "x": 12,
+              "y": 39
+            },
+            {
+              "x": 10,
+              "y": 37
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0.14082725180512223,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "477:495:507",
+          "memberIds": [
+            477,
+            495,
+            507
+          ],
+          "points": [
+            {
+              "x": 13,
+              "y": 47
+            },
+            {
+              "x": 11,
+              "y": 49
+            },
+            {
+              "x": 12,
+              "y": 49
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "479:483:489",
+          "memberIds": [
+            479,
+            483,
+            489
+          ],
+          "points": [
+            {
+              "x": 50,
+              "y": 20
+            },
+            {
+              "x": 50,
+              "y": 19
+            },
+            {
+              "x": 48,
+              "y": 18
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "479:483:502",
+          "memberIds": [
+            479,
+            483,
+            502
+          ],
+          "points": [
+            {
+              "x": 50,
+              "y": 20
+            },
+            {
+              "x": 50,
+              "y": 19
+            },
+            {
+              "x": 48,
+              "y": 20
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "479:497:502",
+          "memberIds": [
+            479,
+            497,
+            502
+          ],
+          "points": [
+            {
+              "x": 50,
+              "y": 20
+            },
+            {
+              "x": 49,
+              "y": 21
+            },
+            {
+              "x": 48,
+              "y": 20
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "496:506:513",
+          "memberIds": [
+            496,
+            506,
+            513
+          ],
+          "points": [
+            {
+              "x": 4,
+              "y": 38
+            },
+            {
+              "x": 6,
+              "y": 38
+            },
+            {
+              "x": 4,
+              "y": 37
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "496:513:530",
+          "memberIds": [
+            496,
+            513,
+            530
+          ],
+          "points": [
+            {
+              "x": 4,
+              "y": 38
+            },
+            {
+              "x": 4,
+              "y": 37
+            },
+            {
+              "x": 2,
+              "y": 37
+            }
+          ],
+          "area": 1,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "172:371:463",
+          "memberIds": [
+            172,
+            371,
+            463
+          ],
+          "points": [
+            {
+              "x": 27,
+              "y": 30
+            },
+            {
+              "x": 26,
+              "y": 31
+            },
+            {
+              "x": 25,
+              "y": 29
+            }
+          ],
+          "area": 1.5,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "220:253:284",
+          "memberIds": [
+            220,
+            253,
+            284
+          ],
+          "points": [
+            {
+              "x": 51,
+              "y": 51
+            },
+            {
+              "x": 50,
+              "y": 53
+            },
+            {
+              "x": 52,
+              "y": 52
+            }
+          ],
+          "area": 1.5,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "235:253:284:345",
+          "memberIds": [
+            235,
+            253,
+            284,
+            345
+          ],
+          "points": [
+            {
+              "x": 49,
+              "y": 54
+            },
+            {
+              "x": 50,
+              "y": 53
+            },
+            {
+              "x": 52,
+              "y": 52
+            },
+            {
+              "x": 50,
+              "y": 52
+            }
+          ],
+          "area": 1.5,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "295:458:454:505",
+          "memberIds": [
+            295,
+            458,
+            454,
+            505
+          ],
+          "points": [
+            {
+              "x": 28,
+              "y": 27
+            },
+            {
+              "x": 29,
+              "y": 28
+            },
+            {
+              "x": 28,
+              "y": 26
+            },
+            {
+              "x": 26,
+              "y": 26
+            }
+          ],
+          "area": 1.5,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "372:374:426",
+          "memberIds": [
+            372,
+            374,
+            426
+          ],
+          "points": [
+            {
+              "x": 18,
+              "y": 34
+            },
+            {
+              "x": 19,
+              "y": 36
+            },
+            {
+              "x": 17,
+              "y": 35
+            }
+          ],
+          "area": 1.5,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "416:422:464",
+          "memberIds": [
+            416,
+            422,
+            464
+          ],
+          "points": [
+            {
+              "x": 28,
+              "y": 38
+            },
+            {
+              "x": 30,
+              "y": 39
+            },
+            {
+              "x": 29,
+              "y": 37
+            }
+          ],
+          "area": 1.5,
+          "contents": {
+            "GREEN": 0.49,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "450:492:526:516",
+          "memberIds": [
+            450,
+            492,
+            526,
+            516
+          ],
+          "points": [
+            {
+              "x": 11,
+              "y": 30
+            },
+            {
+              "x": 12,
+              "y": 28
+            },
+            {
+              "x": 10,
+              "y": 30
+            },
+            {
+              "x": 12,
+              "y": 31
+            }
+          ],
+          "area": 1.5,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "251:302:398",
+          "memberIds": [
+            251,
+            302,
+            398
+          ],
+          "points": [
+            {
+              "x": 4,
+              "y": 52
+            },
+            {
+              "x": 2,
+              "y": 53
+            },
+            {
+              "x": 2,
+              "y": 51
+            }
+          ],
+          "area": 2,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "302:363:398",
+          "memberIds": [
+            302,
+            363,
+            398
+          ],
+          "points": [
+            {
+              "x": 2,
+              "y": 53
+            },
+            {
+              "x": 0,
+              "y": 53
+            },
+            {
+              "x": 2,
+              "y": 51
+            }
+          ],
+          "area": 2,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "302:398:523",
+          "memberIds": [
+            302,
+            398,
+            523
+          ],
+          "points": [
+            {
+              "x": 2,
+              "y": 53
+            },
+            {
+              "x": 2,
+              "y": 51
+            },
+            {
+              "x": 0,
+              "y": 52
+            }
+          ],
+          "area": 2,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "408:527:545",
+          "memberIds": [
+            408,
+            527,
+            545
+          ],
+          "points": [
+            {
+              "x": 30,
+              "y": 33
+            },
+            {
+              "x": 32,
+              "y": 34
+            },
+            {
+              "x": 32,
+              "y": 32
+            }
+          ],
+          "area": 2,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "450:460:492",
+          "memberIds": [
+            450,
+            460,
+            492
+          ],
+          "points": [
+            {
+              "x": 11,
+              "y": 30
+            },
+            {
+              "x": 13,
+              "y": 30
+            },
+            {
+              "x": 12,
+              "y": 28
+            }
+          ],
+          "area": 2,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "483:489:502",
+          "memberIds": [
+            483,
+            489,
+            502
+          ],
+          "points": [
+            {
+              "x": 50,
+              "y": 19
+            },
+            {
+              "x": 48,
+              "y": 18
+            },
+            {
+              "x": 48,
+              "y": 20
+            }
+          ],
+          "area": 2,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "499:506:528",
+          "memberIds": [
+            499,
+            506,
+            528
+          ],
+          "points": [
+            {
+              "x": 8,
+              "y": 38
+            },
+            {
+              "x": 6,
+              "y": 38
+            },
+            {
+              "x": 7,
+              "y": 40
+            }
+          ],
+          "area": 2,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "172:447:458:295:482",
+          "memberIds": [
+            172,
+            447,
+            458,
+            295,
+            482
+          ],
+          "points": [
+            {
+              "x": 27,
+              "y": 30
+            },
+            {
+              "x": 28,
+              "y": 28
+            },
+            {
+              "x": 29,
+              "y": 28
+            },
+            {
+              "x": 28,
+              "y": 27
+            },
+            {
+              "x": 26,
+              "y": 29
+            }
+          ],
+          "area": 3,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "195:284:253:438:500",
+          "memberIds": [
+            195,
+            284,
+            253,
+            438,
+            500
+          ],
+          "points": [
+            {
+              "x": 52,
+              "y": 50
+            },
+            {
+              "x": 52,
+              "y": 52
+            },
+            {
+              "x": 50,
+              "y": 53
+            },
+            {
+              "x": 52,
+              "y": 54
+            },
+            {
+              "x": 53,
+              "y": 52
+            }
+          ],
+          "area": 4,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "key": "354:477:495:484",
+          "memberIds": [
+            354,
+            477,
+            495,
+            484
+          ],
+          "points": [
+            {
+              "x": 12,
+              "y": 46
+            },
+            {
+              "x": 13,
+              "y": 47
+            },
+            {
+              "x": 11,
+              "y": 49
+            },
+            {
+              "x": 10,
+              "y": 48
+            }
+          ],
+          "area": 4,
+          "contents": {
+            "GREEN": 0,
+            "BLUE": 0,
+            "RED": 0
+          }
+        }
+      ],
+      "loose": [
+        {
+          "id": 329,
+          "x": 26,
+          "y": 33,
+          "contents": {
+            "GREEN": 0.468715498384,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "id": 330,
+          "x": 27,
+          "y": 35,
+          "contents": {
+            "GREEN": 0.4792396,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "id": 364,
+          "x": 31,
+          "y": 36,
+          "contents": {
+            "GREEN": 1.4850339760000002,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "id": 466,
+          "x": 48,
+          "y": 4,
+          "contents": {
+            "GREEN": 2.494,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "id": 473,
+          "x": 50,
+          "y": 4,
+          "contents": {
+            "GREEN": 0.49,
+            "BLUE": 0,
+            "RED": 0
+          }
+        },
+        {
+          "id": 525,
+          "x": 27,
+          "y": 62,
+          "contents": {
+            "GREEN": 3.4624673775554995,
+            "BLUE": 0,
+            "RED": 3.0696940369429813
+          }
+        },
+        {
+          "id": 532,
+          "x": 28,
+          "y": 62,
+          "contents": {
+            "GREEN": 2.922929170196777,
+            "BLUE": 0,
+            "RED": 0
+          }
+        }
+      ],
+      "stockedChambers": 10,
+      "grainEnergy": 2.5
+    },
+    "finalHarvest": {
+      "contacts": 884,
+      "withdrawn": 3308.4327522959093,
+      "delivered": 2646.7462018367137,
+      "conversionLoss": 661.6865504591784,
+      "captureCost": 88.39999999999925,
+      "bondFunding": 56.97611397364327,
+      "bodyDelivered": 2589.7700878630676,
+      "storedDelivered": 0,
+      "reserveContacts": 0
+    },
+    "finalWaste": {},
+    "finalReserveAccess": {},
+    "nurseryPendingAtHorizon": 0,
+    "nurseryHandoverPendingAtHorizon": 0,
+    "experienceBirthPendingAtHorizon": 0,
+    "hungerPer1000": 1.487082790661509,
+    "finalStateDigest": "4bb825150a77fd0200fa6c5b23dd4a4a1776e9a7846804613550b0cf3f127bf4"
+  },
+  "outcomeDigest": "788825ab16a6126df1f01218b78c1053060b9441fa794d72f69e7c906f248b4a",
+  "cost": {
+    "wallMs": 359040.8989,
+    "threadCpuMs": 295454,
+    "sampledPeakHeapBytes": 174368512,
+    "note": "Thread CPU when available; sampled worker heap, not process RSS or electrical energy. Costs vary with contention."
+  },
+  "finishedAt": "2026-12-13T19:02:57.665Z",
+  "attempts": [
+    {
+      "status": "completed",
+      "at": "2026-12-13T19:02:57.665Z",
+      "error": null
+    }
+  ],
+  "recordDigest": "7bbd306c4dc1b6db8b3420b6016fd3f24540abfef9a62b3a1c9f9160cda9831e"
+}

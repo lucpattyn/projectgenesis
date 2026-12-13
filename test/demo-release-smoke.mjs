@@ -4,7 +4,7 @@ import {createServer} from 'node:net';
 import {once} from 'node:events';
 import {setTimeout as delay} from 'node:timers/promises';
 
-for(const preset of ['stable','experimental','waste-baskets','reserve-renewal','experience-memory','messaging','delivery']) {
+for(const preset of ['stable','experimental','waste-baskets','reserve-renewal','experience-memory','messaging','delivery','energy']) {
   const probe=createServer();probe.listen(0,'127.0.0.1');await once(probe,'listening');
   const port=probe.address().port;await new Promise(resolve=>probe.close(resolve));
   // Test on an ephemeral loopback port without changing the application's
@@ -44,6 +44,8 @@ for(const preset of ['stable','experimental','waste-baskets','reserve-renewal','
     assert.equal(state.bonding.reserveAccess.peerConnectionsEnabled,false);
     assert.equal(state.bonding.localMessaging.mode,['messaging','delivery'].includes(preset)?'real':'reference');
     assert.equal(state.bonding.localMessaging.positiveOnly,preset==='delivery');
+    assert.equal(state.energyBudget.foodUnitsPerOrganism,preset==='energy'?3:2.5);
+    assert.equal(state.energyBudget.baseMoveCost,1);assert.equal(state.energyBudget.partialHarvest,false);
     const first=state.bonding.loopCirculation.passes??0;let advanced=false;
     for(let attempt=0;attempt<30;attempt++) {
       await delay(200);

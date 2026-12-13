@@ -209,6 +209,10 @@ async function handleApi(request, response, url) {
   if (request.method === "GET" && url.pathname === "/api/state") {
     let state={...simulation.getSnapshot(),reincarnation:reincarnation.snapshot(simulation),
       persistence:checkpoints?{...checkpoints.status,resumedFrom:resumed?.source??null}:{enabled:false}};
+    // Readout only; no new energy rule or actor-visible observation.
+    state.energyBudget={baseMoveCost:simulation.config.organism.moveCost,
+      foodUnitsPerOrganism:simulation.config.ecology.reproductionFoodUnitsPerOrganism,
+      partialHarvest:Boolean(simulation.config.ecology.partialHarvesting.enabled)};
     if(checkpoints)state.telemetry={...state.telemetry,storage:'Bounded telemetry included in periodic world checkpoints; not a full replay log.'};
     if(url.searchParams.get('view')==='viewer')state=viewerState(state,Number(url.searchParams.get('selected')));
     await sendState(request,response,state);

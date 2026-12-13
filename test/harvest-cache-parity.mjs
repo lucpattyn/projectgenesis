@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+// Historical cache experiment fixture. The cache was later removed because
+// its full replay showed no CPU gain; current capture semantics still agree.
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {Simulation} from '../server/simulation/simulation.js';
@@ -29,5 +31,5 @@ for(const dying of [false,true]){
   assert.equal(cached.random.getState(),old.random.getState());
  }
 }
-console.log('Capture cache matches frozen source every tick with active partial harvest, stored food, separate chambers and an in-loop age death; RNG unchanged.');
+console.log('Capture semantics match frozen source every tick with active partial harvest, stored food, separate chambers and an in-loop age death; RNG unchanged.');
 process.exit(0);

@@ -411,6 +411,9 @@ function syncControls(snapshot) {
       const navigation = currentRecipe.navigation ? "navigation on" : "navigation off";
       const discovery = currentRecipe.gateDiscovery ? "gate sensing on" : "gate sensing off";
       worldConfigHint.textContent = `World ${snapshot.settings.worldNumber} · seed ${snapshot.settings.universeSeed} · ${recipe} · ${discovery} · ${navigation} · ${carryText}`;
+      const budget=snapshot.energyBudget;
+      if(budget&&(budget.foodUnitsPerOrganism!==2.5||budget.baseMoveCost!==1||budget.partialHarvest))
+        worldConfigHint.textContent+=` · birth budget ${budget.foodUnitsPerOrganism} food-units/member · move base ${budget.baseMoveCost} · retain meals ${budget.partialHarvest?'on':'off'}`;
       const inherited = reincarnation.inheritance;
       if (snapshot.bonding?.adaptiveMorphology?.enabled) worldConfigHint.textContent += ` · adaptive shape · field: ${snapshot.morphologyEnvironment?.source??'initializing'}`;
       if (inherited?.descendants) worldConfigHint.textContent += ` · descendants ${inherited.descendants} (${inherited.mutations} mutations)`;
@@ -418,6 +421,7 @@ function syncControls(snapshot) {
       worldConfigHint.title = mutation
         ? `Selected from ${currentRecipe.parentRecipe}: ${mutation.parameter} ${mutation.before} → ${mutation.after}. Full history: /api/state.`
         : "Compact live recipe hint; full configuration and cycle history are available from /api/state.";
+      if(budget&&budget.foodUnitsPerOrganism!==2.5)worldConfigHint.title+=' Birth budget is a population-provisioning assumption, not food or energy granted to an organism.';
     }
   }
   const guided = snapshot.guidedStructuralIntelligence ?? {};

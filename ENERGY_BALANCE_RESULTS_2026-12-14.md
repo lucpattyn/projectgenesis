@@ -43,7 +43,21 @@ The narrow correction is: allow a partial meal to fill **body room + actual own 
 
 This is separately frozen source `12e0bf0`, with a new six-run matched baseline/corrected-partial screen and the original guard unchanged. The old body-only records retain their old source; they are not rewritten. Fresh validation seeds 421451/421477/421499 remain reserved until one candidate qualifies. No simultaneous movement discount is included in the corrected-storage candidate.
 
+### Corrected storage: screening passes, fresh confirmation fails
+
+All six development runs completed: normalized hunger improves on all three seeds, pooled burden ratio .62267; aggregate bond-time ratio 1.60673; final population ratio 1.22161. Raw starvation deaths are 432 versus 421 because alive exposure is larger. The third development seed loses substantial bond-time, with most aggregate gains coming from the second. [All development records](research-results/energy-storage-screen-2026-12-14/STATUS.md).
+
+Then six fresh matched runs on the reserved seeds, from the exact same clean uncached source, all completed. Baseline→partial hunger burdens: .31995→.12639, .41261→.25897, .67108→1.48708. Pooled burden **increases 91.25%**, failing the frozen gate despite two paired wins and 7.64% more aggregate bond-time. **No promotion.** [Fresh rejection, including the bad third seed](research-results/energy-storage-validation-2026-12-14/STATUS.md). The corrected capacity rule remains opt-in, not a demonstrated general survival fix.
+
+The alternative capture-route cache reproduced a full slow-seed outcome digest exactly, but observed CPU rose from 647 to 686 seconds under different contention; no demonstrated speedup, so the cache was removed. [Technical replay](research-results/energy-cache-replay-2026-12-14/STATUS.md). It is neither an extra seed nor an electrical-power measurement.
+
 Known approximation: reproduction food pressure and regrowth limits still count food tiles, rather than weighting fractional caloric contents. Thus a partly eaten tile can look like a whole food slot. No unbudgeted refill or new growth subsidy was added to hide that approximation. It remains a possible follow-up if measurements warrant it.
+
+### A calorie-unit inconsistency, not just movement pricing
+
+Founders recover 20 energy from a green/blue whole tile, but only 7 from red. New food is sampled 44% green, 32% blue, 24% red. The spawn-mix mean is therefore **16.88**, not 20. Yet reproduction pressure/capacity counts tiles equally, independent of color or remaining fractional contents. If the existing 2.5 units are interpreted as nominal 20-energy meals, a consistent spawn-mix conversion is `2.5 × 20 / 16.88 = 2.962`, approximately **3.0 actual tiles**. This independent code-level check was identified after the 3.0 dose had already been selected; it was not used to retune the dose against held-out results. It is a rationale for the new calibration, not proof of the original author's intended units.
+
+Standing-food color mix, access and evolved digestion can differ from the spawn/founder assumption; the scalar is not an exact local calorie-flow forecast. Field income and old structural bonuses are separate. The experimental 3.0 margin does not manufacture food or discount maintenance: it changes the existing provisioning assumption/soft population pressure (nominal cap 294→245), preserving birth mutation, energy splits and age.
 
 ## Verification and handoff
 
@@ -57,5 +71,21 @@ Runtime calibration switches (startup; saved checkpoint configuration takes prec
 No existing stable preset is silently edited. These controls do not make movement free, increase food energy, remove old age or turn on development support. Use a new checkpoint path for changed simulation code; never bypass source compatibility.
 
 The conditional reproduction-margin fallback was withdrawn without running it when storage-aware harvesting passed screening. Its unused runtime flag/allowlist were removed; the considered plan remains in git history. It is not another active tuning knob.
+
+After fresh storage rejection, the plan was explicitly amended: a separate, final exploratory provisioning comparison reuses the previously considered **3.0 food-unit dose**, with no combination of changes. Its development screen uses the old development seeds, but any independent confirmation uses new untouched 431451/431477/431499, never the spent 421xxx set. This is not a retrospective winner of the old experiment or a claimed preregistered rescue. The runtime flag is reintroduced for this specific new question. Same original guards; no further biological calibration after this one in this pass.
+
+### Provisioning screen — modest improvement without a disappearing population
+
+Six complete matched runs, source `a7ff0e4`, hash `224eaa7ed44f81daeece8d3a019c81ff61e810aeb0eb2242c932c6266c2672a4`. Only food units per organism change, **2.5→3.0**. Whole meals, movement 1, age 750, food nominal energy 20 and all other costs/supply remain unchanged.
+
+| Seed | Hunger burden, baseline→3.0 | Raw hunger deaths | Bond-time | Final population |
+|---|---|---|---|---|
+| 713301 | 1.5007→1.3432 | 268→250 | 199,142→208,818 | 189→176 |
+| 713317 | .7383→.6663 | 118→103 | 190,497→183,211 | 164→180 |
+| 713333 | .5336→.3628 | 35→27 | 71,091→78,946 | 8→22 |
+
+Pooled hunger burden falls **12.2%**, all three paired wins; raw hunger deaths fall **9.7%** (421→380); bond-time rises **2.2%** and final population **4.7%**. This passes the frozen exploratory gate. It is not yet independent confirmation, a proof of indefinite persistence, or spontaneously evolved intelligence. [All records and protocol distinction](research-results/energy-demand-screen-2026-12-14/STATUS.md).
+
+New confirmation is run from clean frozen `a7ff0e4` source, not from a moving worktree. The final worktree's extra HTTP budget readout and UI hint do not change any simulation file; actor code remains byte-identical to the frozen model. An optional port-3004 illustration is fixed to first development seed 713301 before opening confirmation results, not selected as a validation winner. Its preset alone enables 3.0; the ordinary stable preset stays unchanged.
 
 Energy fixtures cover blocked-attempt/idle billing, unchanged non-movement charges under the .85 scalar, partial-food mass preservation, real pouch funding, no extra full-body energy and cost/harvest settings persisting through reincarnation. Per-category expense/loss totals reconcile with existing whole-run counters. Default physical/RNG/carry parity and ecological regression checks are being verified before handoff. Final results and runtime decision will be added after the corrected-storage screen.

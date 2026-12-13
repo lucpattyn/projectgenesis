@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "9dfb58f49b6b5cb1976e5811f536c69a041b9b2334229af96c1a90846dbc8cfc",
+  "sourceHash": "c0b6421368c6ba90128c048a72bc5d5e3bd20f9033114694e52db103afa0be9c",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "energy-storage-validation-2026-12-14",
+    "question": "Only run if frozen corrected-storage screening passes every predeclared hunger, bond-time, population and seed-level guard. Untouched seeds, same 2000-tick baseline/partial comparison. No parameter changes after opening outcomes, no winner replacement, no movement discount or extra energy. This three-seed check is exploratory replication, not a production/general-intelligence guarantee.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      2000
+    ],
+    "seedBlocks": {
+      "validation": [
+        421451,
+        421477,
+        421499
+      ]
+    },
+    "control": "baseline",
+    "primaryMetric": "starvationDeaths",
+    "treatments": [
+      {
+        "id": "baseline",
+        "overrides": {}
+      },
+      {
+        "id": "partial",
+        "overrides": {
+          "ecology.partialHarvesting.enabled": true
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 3,
+      "maxJobSeconds": 1200,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "validation"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-12-13T18:54:54.891Z",
+      "workers": 3,
+      "blocks": [
+        "validation"
+      ],
+      "retryFailed": false,
+      "plannedNow": 6,
+      "identity": {
+        "sourceHash": "c0b6421368c6ba90128c048a72bc5d5e3bd20f9033114694e52db103afa0be9c",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "12e0bf00b9bdc309da651f51f7c7ae0640551000",
+        "branch": "",
+        "dirtyStatus": ""
+      },
+      "finishedAt": "2026-12-13T19:02:57.816Z",
+      "completed": 6,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}

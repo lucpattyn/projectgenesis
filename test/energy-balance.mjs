@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import {Simulation} from '../server/simulation/simulation.js';
 import {runJob} from '../server/experiments/batch-job.mjs';
 import {storeHarvest} from '../server/simulation/food-pantries.js';
-function act(partial,{move=0,blocked=false,cost=1,energy=187,room=0}={}){
+function act(partial,{move=0,blocked=false,cost=1,energy=187,room=0,resource='GREEN'}={}){
  const s=new Simulation();s.stop();const m=s.organisms[0];
  Object.assign(m,{x:10,y:10,energy});s.config.organism.moveCost=cost;
  s.config.ecology.partialHarvesting.enabled=partial;
- const tile=s.world.getTile(10,10);Object.assign(tile,{type:'FOOD',resource:'GREEN',foodEnergy:1,foodOrigin:null});
+ const tile=s.world.getTile(10,10);Object.assign(tile,{type:'FOOD',resource,foodEnergy:1,foodOrigin:null});
  const result=m.act({world:s.world,occupiedKeys:new Set(blocked?['11,10','9,10','10,9','10,11']:[]),
   config:s.config.organism,ecologyConfig:s.config.ecology,signalConfig:s.config.signal,
   environmentMemoryConfig:{enabled:false},coupled:false,harvestStorageRoom:room,
@@ -46,5 +46,16 @@ assert.equal(replay.finalConfig.organism.moveCost,.85,'cost override survives re
 assert.equal(replay.finalConfig.ecology.partialHarvesting.enabled,true);
 assert.ok(Math.abs(Object.values(replay.expenseByKind).reduce((a,b)=>a+b,0)-replay.operatingExpense)<1e-6);
 assert.ok(Math.abs(Object.values(replay.lossesByKind).reduce((a,b)=>a+b,0)-replay.energyLoss)<1e-6);
+const budget=new Simulation();budget.stop();
+const originalCapacity=budget.getReproductionOpportunity().carryingCapacity;
+budget.config.ecology.reproductionFoodUnitsPerOrganism=3;
+assert.equal(originalCapacity,294);assert.equal(budget.getReproductionOpportunity().carryingCapacity,245);
+assert.ok(budget.getReproductionOpportunity().opportunity>0,'modest provisioning margin is not a reproduction ban');
+assert.equal(budget.config.organism.maxAge,750);assert.equal(budget.config.organism.foodEnergy,20);
+assert.equal(act(false,{energy:100,resource:'GREEN'}).result.consumedEnergy,20);
+assert.equal(act(false,{energy:100,resource:'RED'}).result.consumedEnergy,7);
+const pressure=budget.getReproductionOpportunity();
+for(const row of budget.world.tiles)for(const tile of row)if(tile.type==='FOOD')tile.resource='RED';
+assert.deepEqual(budget.getReproductionOpportunity(),pressure,'legacy food-pressure units do not distinguish color calories');
 console.log('Energy audit fixtures: blocked attempt + idle billing, bounded 15% cost change, partial-harvest mass preservation and unchanged full-body energy passed.');
 process.exit(0);
