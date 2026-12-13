@@ -1,0 +1,13 @@
+{
+ "schemaVersion":1,"id":"paid-peer-succession-2026-12-13",
+ "question":"Does a paid pantry-funded successor linked to two surviving local peers preserve structure better than parent-linked renewal? Urgent feeding is off to isolate nursery wiring. No rejuvenation or free connections.",
+ "profile":"adaptive-foraging","cycleTicks":1000,"sampleEvery":250,"horizons":[1200],
+ "seedBlocks":{"screening":[160104,160121,160138],"validation":[782113,982451]},
+ "control":"off","primaryMetric":"bondTicks",
+ "treatments":[
+  {"id":"off","overrides":{}},
+  {"id":"parent-linked","overrides":{"bond.reserveAccess.nurseryEnabled":true}},
+  {"id":"peer-linked","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.reserveAccess.peerConnectionsEnabled":true}}
+ ],
+ "resources":{"maxWorkers":2,"maxJobSeconds":1200,"workerHeapMb":512}
+}

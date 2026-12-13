@@ -61,11 +61,18 @@ export function feedFastPantries(s){
 function localSite(s,parent,loop,occupied){
  const maximum=s.config.bond.adaptiveMorphology.maximumDegree;
  const degree=m=>[...s.bonds.values()].filter(e=>e.firstId===m.id||e.secondId===m.id).length;
- if(degree(parent)>=maximum)return null;
+ const peerMode=s.config.bond.reserveAccess.peerConnectionsEnabled;
+ if(!peerMode&&degree(parent)>=maximum)return null;
+ const peers=loop.members.filter(m=>m!==parent&&s.bonds.has(s.bondKey(parent.id,m.id))&&degree(m)<maximum);
  for(let i=0;i<DIRECTIONS.length;i++){
   const d=DIRECTIONS[(i+s.simulationTicks+parent.id)%DIRECTIONS.length];
   const position=s.world.wrapPosition(parent.x+d.x,parent.y+d.y);
   if(!s.world.isWalkable(position.x,position.y)||occupied.has(`${position.x},${position.y}`))continue;
+  if(peerMode){
+   const partners=peers.filter(m=>s.areAdjacent(position,m)).slice(0,2);
+   if(partners.length===2)return {position,partners};
+   continue;
+  }
   const partner=loop.members.find(m=>m!==parent&&degree(m)<maximum&&s.areAdjacent(position,m));
   if(partner)return {position,partners:[parent,partner]};
  }
@@ -104,6 +111,7 @@ export function handleReserveNursery(s){
     {genomeEngine:s.genomeEngine,brainGenerator:s.brainGenerator,mutationEngine:s.mutationEngine});
    inheritResourcePolicy(s,parent,child);parent.reserveNurseryUsed=true;
    child.reserveNurseryBornTick=s.simulationTicks;s.lastOrdinaryReproductionParents?.add(parent.id);
+   child.reserveNurseryPeerSuccessor=Boolean(s.config.bond.reserveAccess.peerConnectionsEnabled);
    recordRunwayBirth(s,parent,child);
    const birthLoss=Math.max(0,beforeBirth-parent.energy-child.energy);
    add(s.energyEconomics.losses,'nurseryReproduction',birthLoss);add(parent.energyLedger.losses,'nurseryReproduction',birthLoss);

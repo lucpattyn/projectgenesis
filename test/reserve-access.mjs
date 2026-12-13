@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import {Simulation} from '../server/simulation/simulation.js';
 import {prepareLoopCirculation} from '../server/simulation/loop-circulation.js';
 import {feedFastPantries,handleReserveNursery,reserveAccessSnapshot} from '../server/simulation/reserve-access.js';
+import {closedLoops} from '../server/simulation/food-pantries.js';
+import {ReincarnationController} from '../server/simulation/reincarnation.js';
+import {captureCheckpoint,decodeCheckpoint,restoreCheckpoint,checkpointFingerprint} from '../server/checkpoints.js';
 const fixture=()=>{
  const s=new Simulation();s.stop();s.headlessObservationMode=true;
  Object.assign(s.config.bond.adaptiveMorphology,{enabled:true,alignedBudgetsEnabled:true,renewalEnabled:true});
@@ -53,5 +56,27 @@ for(const mode of ['off','unpaid','broken','poor','young','blocked','population'
 }
 ({s,a,b,c,d,remote}=fixture());s.config.bond.reserveAccess.fastFeedingEnabled=false;
 const snapshot=s.reserveAccessStats;reserveAccessSnapshot(s);assert.equal(s.reserveAccessStats,snapshot,'snapshot is read-only');
+// A peer-linked successor must retain a closed path after its real parent dies.
+({s,a,b,c,d,remote}=fixture());s.config.bond.reserveAccess.peerConnectionsEnabled=true;
+a.age=Math.ceil(s.config.organism.maxAge*.6);a.energy=90;
+for(const m of [a,b,c,d])m.foodPantry.BLUE=40;
+s.getReproductionOpportunity=()=>({opportunity:1});before=owned(s);handleReserveNursery(s);
+const successor=s.organisms.at(-1);assert.equal(s.reserveAccessStats.births,1);
+assert.equal(s.bonds.has(s.bondKey(a.id,successor.id)),false,'not dependent on the retiring parent');
+assert.ok(Math.abs(before-owned(s)-(s.energyEconomics.losses.pantryTransfer??0))<1e-8);
+a.alive=false;a.deathReason='maximum age';s.removeDeadOrganisms();
+assert.ok(closedLoops(s).some(loop=>loop.memberIds.includes(successor.id)),'paid successor keeps a cycle with living peers');
+assert.equal(successor.alive,true);assert.equal(a.alive,false,'no resurrection or age reset');
+// Save a live paid-nursery trajectory, including actual parent/child aliases.
+({s,a,b,c,d,remote}=fixture());s.config.bond.reserveAccess.peerConnectionsEnabled=true;
+a.age=Math.ceil(s.config.organism.maxAge*.6);a.energy=90;
+for(const m of [a,b,c,d])m.foodPantry.BLUE=40;
+s.getReproductionOpportunity=()=>({opportunity:1});handleReserveNursery(s);delete s.getReproductionOpportunity;
+const code=await checkpointFingerprint(),controller=new ReincarnationController(),restored=fixture().s,otherController=new ReincarnationController();
+restoreCheckpoint(restored,otherController,decodeCheckpoint(captureCheckpoint(s,controller,code),code));
+assert.equal(restored.reserveNurseryCohort[0].child,restored.organisms.find(m=>m.id===s.organisms.at(-1).id));
+for(let i=0;i<50;i++){s.step();restored.step();}
+assert.deepEqual(restored.getSnapshot(),s.getSnapshot(),'active nursery/feeding trajectory resumes exactly');
+assert.equal(restored.random.getState(),s.random.getState());
 console.log('Reserve access: funded-loop urgent meals, per-hop losses/ownership, no remote food, paid local birth/seeds, no rejuvenation/duplication, bounded replacement and off/unpaid/site/age/budget controls passed.');
 process.exit(0);

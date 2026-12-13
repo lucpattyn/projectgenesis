@@ -420,7 +420,7 @@ export const BASE_CONFIG = {
     resourcePolicy: {
       mode:'off',minimum:0,maximum:0.3,mutationRate:0.1,mutationStep:0.03
     },
-    reserveAccess:{fastFeedingEnabled:false,nurseryEnabled:false},
+    reserveAccess:{fastFeedingEnabled:false,nurseryEnabled:false,peerConnectionsEnabled:false},
     localMessaging: {
       mode: 'reference',
       hopCost: 0.01,

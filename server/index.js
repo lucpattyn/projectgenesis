@@ -31,6 +31,7 @@ if(adaptiveEnabled) {
   simulation.config.bond.organismHarvest.wasteCaptureEnabled=process.env.GENESIS_WASTE_BASKETS==='1';
   simulation.config.bond.reserveAccess.fastFeedingEnabled=process.env.GENESIS_FAST_PANTRY==='1';
   simulation.config.bond.reserveAccess.nurseryEnabled=process.env.GENESIS_RESERVE_NURSERY==='1';
+  simulation.config.bond.reserveAccess.peerConnectionsEnabled=process.env.GENESIS_NURSERY_PEERS==='1';
   simulation.config.bond.loopCirculation.enabled=process.env.GENESIS_LOOP_CIRCULATION==='1';
   simulation.config.bond.loopCirculation.closureEnabled=process.env.GENESIS_LOOP_CLOSURE==='1';
   simulation.config.bond.reproductionRunway.enabled=process.env.GENESIS_REPRODUCTION_RUNWAY==='1';
