@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "question": "Can existing storage catch actual overflow/death leftovers rather than draining live surplus? Small development screen, not a universal survival claim.",
+  "primaryMetric": "bondTicks",
+  "groups": [
+    {
+      "block": "screening",
+      "ticks": 1200,
+      "treatments": [
+        {
+          "id": "off",
+          "planned": 3,
+          "completed": 3,
+          "failed": 0,
+          "missing": 0,
+          "means": {
+            "bondTicks": 46212,
+            "finalBonds": 64.66666666666667,
+            "totalDeaths": 42.333333333333336,
+            "starvationDeaths": 8,
+            "ageDeaths": 34.333333333333336,
+            "births": 58,
+            "longestLineageTicks": 771.6666666666666,
+            "lineagesOutlivingFounders": 1,
+            "longestMotifTicks": 452.3333333333333,
+            "operatingExpense": 35132.10243418567,
+            "pantryFed": 77.52540344446358,
+            "pantryBondFuel": 135.08368164966836,
+            "messagesSent": 0,
+            "communicationCost": 0,
+            "cargoCommitted": 0,
+            "messageArrived": 0,
+            "messageUseful": 0,
+            "messageFulfilled": 0,
+            "policyBirthInheritances": 0,
+            "policyCycleInheritances": 0,
+            "policyMutations": 0,
+            "contactBanked": 0,
+            "reserveContacts": 0,
+            "wasteCaptured": 0,
+            "wasteCaptureCost": 0
+          }
+        },
+        {
+          "id": "baskets",
+          "planned": 3,
+          "completed": 3,
+          "failed": 0,
+          "missing": 0,
+          "means": {
+            "bondTicks": 44090,
+            "finalBonds": 53.333333333333336,
+            "totalDeaths": 44,
+            "starvationDeaths": 11.666666666666666,
+            "ageDeaths": 32.333333333333336,
+            "births": 56.333333333333336,
+            "longestLineageTicks": 770.6666666666666,
+            "lineagesOutlivingFounders": 0.3333333333333333,
+            "longestMotifTicks": 427,
+            "operatingExpense": 34903.80178220555,
+            "pantryFed": 100.3655069279335,
+            "pantryBondFuel": 128.02418941458663,
+            "messagesSent": 0,
+            "communicationCost": 0,
+            "cargoCommitted": 0,
+            "messageArrived": 0,
+            "messageUseful": 0,
+            "messageFulfilled": 0,
+            "policyBirthInheritances": 0,
+            "policyCycleInheritances": 0,
+            "policyMutations": 0,
+            "contactBanked": 0,
+            "reserveContacts": 0,
+            "wasteCaptured": 32.39643609579199,
+            "wasteCaptureCost": 1.866666666666667
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "treatment": "baskets",
+          "control": "off",
+          "direction": "treatment minus control",
+          "missingSeeds": [],
+          "metrics": {
+            "bondTicks": {
+              "n": 3,
+              "meanDifference": -2122,
+              "bootstrap95": [
+                -6285,
+                1004
+              ]
+            },
+            "finalBonds": {
+              "n": 3,
+              "meanDifference": -11.333333333333334,
+              "bootstrap95": [
+                -14,
+                -6
+              ]
+            },
+            "totalDeaths": {
+              "n": 3,
+              "meanDifference": 1.6666666666666667,
+              "bootstrap95": [
+                -1,
+                4
+              ]
+            },
+            "starvationDeaths": {
+              "n": 3,
+              "meanDifference": 3.6666666666666665,
+              "bootstrap95": [
+                3,
+                4
+              ]
+            },
+            "ageDeaths": {
+              "n": 3,
+              "meanDifference": -2,
+              "bootstrap95": [
+                -4,
+                0
+              ]
+            },
+            "births": {
+              "n": 3,
+              "meanDifference": -1.6666666666666667,
+              "bootstrap95": [
+                -6,
+                1
+              ]
+            },
+            "longestLineageTicks": {
+              "n": 3,
+              "meanDifference": -1,
+              "bootstrap95": [
+                -70,
+                67
+              ]
+            },
+            "lineagesOutlivingFounders": {
+              "n": 3,
+              "meanDifference": -0.6666666666666666,
+              "bootstrap95": [
+                -2,
+                0
+              ]
+            },
+            "longestMotifTicks": {
+              "n": 3,
+              "meanDifference": -25.333333333333332,
+              "bootstrap95": [
+                -80,
+                4
+              ]
+            },
+            "operatingExpense": {
+              "n": 3,
+              "meanDifference": -228.30065198011775,
+              "bootstrap95": [
+                -1430.5642577487743,
+                632.5909567370618
+              ]
+            },
+            "pantryFed": {
+              "n": 3,
+              "meanDifference": 22.840103483469917,
+              "bootstrap95": [
+                1.4983088252325132,
+                62.759431600515455
+              ]
+            },
+            "pantryBondFuel": {
+              "n": 3,
+              "meanDifference": -7.059492235081739,
+              "bootstrap95": [
+                -36.558148877717315,
+                19.795110034272525
+              ]
+            },
+            "messagesSent": {
+              "n": 3,
+              "meanDifference": 0,
+              "bootstrap95": [
+                0,
+                0
+              ]
+            },
+            "communicationCost": {
+              "n": 3,
+              "meanDifference": 0,
+              "bootstrap95": [
+                0,
+                0
+              ]
+            },
+            "cargoCommitted": {
+              "n": 3,
+              "meanDifference": 0,
+              "bootstrap95": [
+                0,
+                0
+              ]
+            },
+            "messageArrived": {
+              "n": 3,
+              "meanDifference": 0,
+              "bootstrap95": [
+                0,
+                0
+              ]
+            },
+            "messageUseful": {
+              "n": 3,
+              "meanDifference": 0,
+              "bootstrap95": [
+                0,
+                0
+              ]
+            },
+            "messageFulfilled": {
+              "n": 3,
+              "meanDifference": 0,
+              "bootstrap95": [
+                0,
+                0
+              ]
+            },
+            "policyBirthInheritances": {
+              "n": 3,
+              "meanDifference": 0,
+              "bootstrap95": [
+                0,
+                0
+              ]
+            },
+            "policyCycleInheritances": {
+              "n": 3,
+              "meanDifference": 0,
+              "bootstrap95": [
+                0,
+                0
+              ]
+            },
+            "policyMutations": {
+              "n": 3,
+              "meanDifference": 0,
+              "bootstrap95": [
+                0,
+                0
+              ]
+            },
+            "contactBanked": {
+              "n": 3,
+              "meanDifference": 0,
+              "bootstrap95": [
+                0,
+                0
+              ]
+            },
+            "reserveContacts": {
+              "n": 3,
+              "meanDifference": 0,
+              "bootstrap95": [
+                0,
+                0
+              ]
+            },
+            "wasteCaptured": {
+              "n": 3,
+              "meanDifference": 32.39643609579199,
+              "bootstrap95": [
+                24.939306353763552,
+                42.23738454860911
+              ]
+            },
+            "wasteCaptureCost": {
+              "n": 3,
+              "meanDifference": 1.866666666666667,
+              "bootstrap95": [
+                1.2,
+                2.400000000000001
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "unrequestedBlocks": [
+    "validation"
+  ],
+  "warning": "Seeds are the paired units, not ticks, motifs or workers. Screening and validation are separate. Percentile bootstrap intervals (2000 fixed-RNG resamples) are descriptive, especially at small n; no multiple-comparison correction or general survival/intelligence claim. Missing/failed runs are explicit; no unpaired imputation. Runtime costs are not electrical energy."
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "5bdd7ab8aad4c8b0a0bd3d61f8c467c7db9fd37e60f82205fc9ba3778f0d4a35",
+  "sourceHash": "f87366d27e109a03915af1a74c0649b5778872a9648fdd77952ea705a1ce99a4",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "paid-peer-succession-2026-12-13",
+    "question": "Does a paid pantry-funded successor linked to two surviving local peers preserve structure better than parent-linked renewal? Urgent feeding is off to isolate nursery wiring. No rejuvenation or free connections.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      1200
+    ],
+    "seedBlocks": {
+      "screening": [
+        160104,
+        160121,
+        160138
+      ],
+      "validation": [
+        782113,
+        982451
+      ]
+    },
+    "control": "off",
+    "primaryMetric": "bondTicks",
+    "treatments": [
+      {
+        "id": "off",
+        "overrides": {}
+      },
+      {
+        "id": "parent-linked",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true
+        }
+      },
+      {
+        "id": "peer-linked",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.reserveAccess.peerConnectionsEnabled": true
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 2,
+      "maxJobSeconds": 1200,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "screening"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-12-13T08:06:49.974Z",
+      "workers": 2,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 9,
+      "identity": {
+        "sourceHash": "f87366d27e109a03915af1a74c0649b5778872a9648fdd77952ea705a1ce99a4",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "780f0ed9914050cea7a75a62b81d9612bd310cb2",
+        "branch": "codex/genesis-consolidation",
+        "dirtyStatus": "M README.md\n M research-results/guided-image-memory-task.json\n M server/experiments/batch-manifest.mjs\n M server/index.js\n M server/simulation/config.js\n M server/simulation/reserve-access.js\n M test/reserve-access.mjs\n?? NEXT_STEP_SELECTIVE_COMMUNICATION_2026-11-09.md\n?? REINCARNATION_DEPLOYMENT_HANDOFF.md\n?? config/batches/peer-renewal-screen.json\n?? research-results/contact-reserves-screen-2026-12-13/\n?? research-results/waste-baskets-screen-2026-12-13/"
+      },
+      "finishedAt": "2026-12-13T08:10:04.161Z",
+      "completed": 9,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}

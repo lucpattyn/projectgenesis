@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "9f013e3d33ba22443e5415fecc7461569187091a920170af328c65d4039c7937",
+  "sourceHash": "8cc3bd3742c16d6ab355b9cd362127877411280cff83b95f706d3ca0f34a32ed",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "reserve-renewal-independent-rng-screen-2026-12-13",
+    "question": "With failed nursery attempts isolated from ecological RNG, compare paid local parent/peer-linked renewal against no intervention. Earlier nursery performance screens were confounded and are superseded.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      1200
+    ],
+    "seedBlocks": {
+      "screening": [
+        160104,
+        160121,
+        160138
+      ],
+      "validation": [
+        884321,
+        993721
+      ]
+    },
+    "control": "off",
+    "primaryMetric": "bondTicks",
+    "treatments": [
+      {
+        "id": "off",
+        "overrides": {}
+      },
+      {
+        "id": "parent-linked",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true
+        }
+      },
+      {
+        "id": "peer-linked",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.reserveAccess.peerConnectionsEnabled": true
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 2,
+      "maxJobSeconds": 1200,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "screening"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-12-13T08:25:46.240Z",
+      "workers": 2,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 2,
+      "identity": {
+        "sourceHash": "8cc3bd3742c16d6ab355b9cd362127877411280cff83b95f706d3ca0f34a32ed",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "4092f630cc2a311ea3db88bfaefba98a7904c91f",
+        "branch": "codex/genesis-consolidation",
+        "dirtyStatus": "M README.md\n M package.json\n M public/main.js\n M research-results/guided-image-memory-task.json\n M server/simulation/reserve-access.js\n M test/demo-release-smoke.mjs\n M test/reserve-access.mjs\n?? NEXT_STEP_SELECTIVE_COMMUNICATION_2026-11-09.md\n?? REINCARNATION_DEPLOYMENT_HANDOFF.md\n?? config/demo-reserve-renewal.env\n?? research-results/aborted-reserve-renewal-validation-2026-12-13/\n?? research-results/contact-reserves-screen-2026-12-13/\n?? research-results/peer-renewal-screen-2026-12-13/\n?? research-results/reserve-access-screen-2026-12-13/\n?? research-results/reserve-renewal-rng-fixed-screen-2026-12-13/\n?? research-results/reserve-renewal-rng-fixed-validation-2026-12-13/\n?? research-results/waste-baskets-screen-2026-12-13/\n?? scripts/start-renewal-demo.mjs"
+      },
+      "finishedAt": "2026-12-13T08:26:33.321Z",
+      "completed": 2,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}

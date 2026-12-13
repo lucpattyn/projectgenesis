@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "a853e4ae5f336764f4d64c6ef021fdc81ac1dd8f2345fa891b66b2dff691574c",
+  "sourceHash": "3d2051dcd172a43f69cf0b2df01d50f170fc209e4d198a0ecf117aff933f7082",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "waste-baskets-2026-12-13",
+    "question": "Can existing storage catch actual overflow/death leftovers rather than draining live surplus? Small development screen, not a universal survival claim.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      1200
+    ],
+    "seedBlocks": {
+      "screening": [
+        160104,
+        160121,
+        160138
+      ],
+      "validation": [
+        782113,
+        982451
+      ]
+    },
+    "control": "off",
+    "primaryMetric": "bondTicks",
+    "treatments": [
+      {
+        "id": "off",
+        "overrides": {
+          "bond.organismHarvest.reserveCaptureEnabled": false,
+          "bond.organismHarvest.wasteCaptureEnabled": false
+        }
+      },
+      {
+        "id": "baskets",
+        "overrides": {
+          "bond.organismHarvest.reserveCaptureEnabled": false,
+          "bond.organismHarvest.wasteCaptureEnabled": true
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 2,
+      "maxJobSeconds": 1200,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "screening"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-12-13T06:23:07.084Z",
+      "workers": 2,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 6,
+      "identity": {
+        "sourceHash": "3d2051dcd172a43f69cf0b2df01d50f170fc209e4d198a0ecf117aff933f7082",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "d6fe11fff01b92fc557b5de14a0f2cfe26580a6f",
+        "branch": "codex/genesis-consolidation",
+        "dirtyStatus": "M README.md\n M package.json\n M public/main.js\n M research-results/guided-image-memory-task.json\n M server/experiments/batch-job.mjs\n M server/experiments/batch-manifest.mjs\n M server/experiments/batch-summary.mjs\n M server/index.js\n M server/simulation/config.js\n M server/simulation/food-pantries.js\n M server/simulation/organism-harvest.js\n M server/simulation/simulation.js\n?? NEXT_STEP_SELECTIVE_COMMUNICATION_2026-11-09.md\n?? REINCARNATION_DEPLOYMENT_HANDOFF.md\n?? config/batches/contact-reserves-screen.json\n?? config/batches/waste-baskets-screen.json\n?? config/demo-contact-reserves.env\n?? config/demo-waste-baskets.env\n?? research-results/contact-reserves-screen-2026-12-13/\n?? server/simulation/waste-baskets.js\n?? test/contact-reserves.mjs\n?? test/waste-baskets.mjs"
+      },
+      "finishedAt": "2026-12-13T06:26:21.922Z",
+      "completed": 6,
+      "failed": 0,
+      "cancelled": false
+    },
+    {
+      "startedAt": "2026-12-13T06:26:43.295Z",
+      "workers": 1,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 0,
+      "identity": {
+        "sourceHash": "3d2051dcd172a43f69cf0b2df01d50f170fc209e4d198a0ecf117aff933f7082",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "d6fe11fff01b92fc557b5de14a0f2cfe26580a6f",
+        "branch": "codex/genesis-consolidation",
+        "dirtyStatus": "M README.md\n M package.json\n M public/main.js\n M research-results/guided-image-memory-task.json\n M server/experiments/batch-job.mjs\n M server/experiments/batch-manifest.mjs\n M server/experiments/batch-summary.mjs\n M server/index.js\n M server/simulation/config.js\n M server/simulation/food-pantries.js\n M server/simulation/organism-harvest.js\n M server/simulation/simulation.js\n M test/demo-release-smoke.mjs\n?? NEXT_STEP_SELECTIVE_COMMUNICATION_2026-11-09.md\n?? REINCARNATION_DEPLOYMENT_HANDOFF.md\n?? config/batches/contact-reserves-screen.json\n?? config/batches/waste-baskets-screen.json\n?? config/demo-contact-reserves.env\n?? config/demo-waste-baskets.env\n?? research-results/contact-reserves-screen-2026-12-13/\n?? server/simulation/waste-baskets.js\n?? test/contact-reserves.mjs\n?? test/waste-baskets.mjs"
+      },
+      "finishedAt": "2026-12-13T06:26:43.369Z",
+      "completed": 0,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}

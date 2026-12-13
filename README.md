@@ -1,10 +1,16 @@
 # Project Genesis (Primes)
 
+Latest 13 December experiment: [paid reserve access and generational renewal](RESERVE_ACCESS_AND_RENEWAL_2026-12-13.md). Existing stores can fund a real local descendant without rejuvenating its parent. Corrected tests show lower hunger burden where this activates and verified post-parent-death handovers, but total bond-time was lower or unchanged and some colonies were smaller. `npm run start:renewal` provides a separate experimental canvas on **localhost:3001**; the stable/default world on port 3000 is unchanged. The report includes all seeds and a prototype RNG confound that was found, fixed and excluded from the final evidence.
+
+13 December local experiment: [energy baskets and measured survival review](BASKET_SURVIVAL_REVIEW_2026-12-13.md). Existing pantries already store/reuse food. New optional waste baskets recover nearby discarded overflow/death energy, with costs and capacity limits. They work as storage, but the three-seed screen did **not** improve survival, so the stable demo and current live run remain unchanged. `npm run start:baskets` is an explicit experimental visual mode, not the recommended survival preset.
+
 Development work on `codex/genesis-consolidation` follows the [five-stage consolidation plan](CONSOLIDATION_PLAN_2026-11-09.md). Stage 1 adds opt-in deterministic world checkpoints and smaller, gzip-capable viewer updates without changing ecological rules. See [checkpoint operations and measured payloads](CHECKPOINTS_AND_VIEWER_2026-11-09.md). The published `genesis-demo-2026-10-24` tag remains unchanged; this development work is not yet pushed or deployed.
 
 Stage 2 adds an independent [multi-seed evaluation harness](MULTI_SEED_RUNNER_2026-11-09.md): bounded workers, resumable per-run results, separate screening/validation seeds, paired summaries and conservative founder/structural-continuity measurements. Start with `npm run test:batch`, then the small manifest/CLI commands in that guide. The 30-seed and 10,000-tick templates are not automatically run, and no messaging or new survival behavior is introduced by this infrastructure.
 
 Stages 3–5 add opt-in [paid local messaging](LOCAL_MESSAGING_2026-11-09.md), a [matched factorial ablation and one-trait inherited saving experiment](ABLATION_AND_RESOURCE_POLICY_2026-11-09.md). [All 36 runs and current conclusions](CONSOLIDATION_RESULTS_2026-11-09.md): messaging delivered information-dependent food but not a consistent survival gain, interactions were seed-dependent, and evolved saving did not outperform fixed saving. These retain controls and explicit costs; working code is not evidence of learned intelligence. The published demo defaults remain unchanged.
+
+Next planned experiment: [cheaper, selective local communication](NEXT_STEP_SELECTIVE_COMMUNICATION_2026-11-09.md)—measure waste, test a slower simple schedule, then a bounded event-driven candidate, with separate ecological/content controls and a validation gate before demo promotion. Plan only; not enabled or implemented yet.
 
 Primes, also called Project Genesis, is a long-term Artificial Life research project built around a server-driven simulation engine. Its central hypothesis is that prime factorization can serve as a canonical language for generation: a prime represents one irreducible generator, while a composite represents their composition.
 

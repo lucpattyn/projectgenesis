@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "2fc6744bfe754d7d6e55fa5a9496808c2dff10d5c01e9dc77f90607041518d00",
+  "sourceHash": "2b5f3a506d93116c0af4ef0afdea78a69cdf7b9820e937723a66811efe9d07a8",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "reserve-renewal-independent-rng-heldout-2026-12-13",
+    "question": "Frozen corrected nursery mechanisms on two verified-unused seeds. Prior validation on 782113/982451 was aborted for RNG confounding without inspecting outcomes; those seeds are retired. No further tuning on these validation results.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      2000
+    ],
+    "seedBlocks": {
+      "screening": [
+        160104,
+        160121,
+        160138
+      ],
+      "validation": [
+        884321,
+        993721
+      ]
+    },
+    "control": "off",
+    "primaryMetric": "bondTicks",
+    "treatments": [
+      {
+        "id": "off",
+        "overrides": {}
+      },
+      {
+        "id": "parent-linked",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true
+        }
+      },
+      {
+        "id": "peer-linked",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.reserveAccess.peerConnectionsEnabled": true
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 2,
+      "maxJobSeconds": 1200,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "validation"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-12-13T08:13:43.595Z",
+      "workers": 2,
+      "blocks": [
+        "validation"
+      ],
+      "retryFailed": false,
+      "plannedNow": 6,
+      "identity": {
+        "sourceHash": "2b5f3a506d93116c0af4ef0afdea78a69cdf7b9820e937723a66811efe9d07a8",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "4092f630cc2a311ea3db88bfaefba98a7904c91f",
+        "branch": "codex/genesis-consolidation",
+        "dirtyStatus": "M README.md\n M research-results/guided-image-memory-task.json\n?? NEXT_STEP_SELECTIVE_COMMUNICATION_2026-11-09.md\n?? REINCARNATION_DEPLOYMENT_HANDOFF.md\n?? research-results/contact-reserves-screen-2026-12-13/\n?? research-results/peer-renewal-screen-2026-12-13/\n?? research-results/reserve-access-screen-2026-12-13/\n?? research-results/waste-baskets-screen-2026-12-13/"
+      },
+      "finishedAt": "2026-12-13T08:20:11.193Z",
+      "completed": 6,
+      "failed": 0,
+      "cancelled": false
+    },
+    {
+      "startedAt": "2026-12-13T08:23:39.409Z",
+      "workers": 1,
+      "blocks": [
+        "validation"
+      ],
+      "retryFailed": false,
+      "plannedNow": 0,
+      "identity": {
+        "sourceHash": "2b5f3a506d93116c0af4ef0afdea78a69cdf7b9820e937723a66811efe9d07a8",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "4092f630cc2a311ea3db88bfaefba98a7904c91f",
+        "branch": "codex/genesis-consolidation",
+        "dirtyStatus": "M README.md\n M package.json\n M public/main.js\n M research-results/guided-image-memory-task.json\n M test/demo-release-smoke.mjs\n?? NEXT_STEP_SELECTIVE_COMMUNICATION_2026-11-09.md\n?? REINCARNATION_DEPLOYMENT_HANDOFF.md\n?? config/demo-reserve-renewal.env\n?? research-results/aborted-reserve-renewal-validation-2026-12-13/\n?? research-results/contact-reserves-screen-2026-12-13/\n?? research-results/peer-renewal-screen-2026-12-13/\n?? research-results/reserve-access-screen-2026-12-13/\n?? research-results/waste-baskets-screen-2026-12-13/\n?? scripts/start-renewal-demo.mjs"
+      },
+      "finishedAt": "2026-12-13T08:23:39.474Z",
+      "completed": 0,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}

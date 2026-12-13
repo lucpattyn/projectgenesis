@@ -2,6 +2,8 @@
 
 13 December 2026 · `codex/genesis-consolidation` · local, uncommitted experiment; not pushed/deployed.
 
+Later update the same day: the basket/prototype code was preserved in local snapshot `780f0ed`. Subsequent paid-renewal work and the separate port-3001 experiment are documented in `RESERVE_ACCESS_AND_RENEWAL_2026-12-13.md`; that newer handoff supersedes this report's live-run status. The basket results below remain unchanged.
+
 ## What already worked
 
 The screenshot suggested unused resources, but visible organisms/food do not prove energy can reach a needy member in time. The running stable simulation already has capped food pantries, visible food-colored `+` markers, local reuse for declining members and a final pantry check for unpaid bond maintenance. It also has contact harvesting for immediate needs, without recruitment.

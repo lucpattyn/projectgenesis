@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "9ad965b668c27a4cac376f8e3745e75ffbbb9c0c3554475e901e5f6d55c61ef1",
+  "sourceHash": "f8297a3658edc4738f76fc7225d00ed02f00b7df44a1af5b09645603683047d4",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "contact-reserve-baskets-2026-12-13",
+    "question": "Does paid local capture of protected unbonded surplus into existing pantries improve persistence and hunger outcomes? Small development screen, not proven survival benefit.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      1200
+    ],
+    "seedBlocks": {
+      "screening": [
+        160104,
+        160121,
+        160138
+      ],
+      "validation": [
+        782113,
+        982451
+      ]
+    },
+    "control": "off",
+    "primaryMetric": "bondTicks",
+    "treatments": [
+      {
+        "id": "off",
+        "overrides": {
+          "bond.organismHarvest.reserveCaptureEnabled": false
+        }
+      },
+      {
+        "id": "baskets",
+        "overrides": {
+          "bond.organismHarvest.reserveCaptureEnabled": true
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 2,
+      "maxJobSeconds": 1200,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "screening"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-12-13T06:15:50.626Z",
+      "workers": 2,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 6,
+      "identity": {
+        "sourceHash": "f8297a3658edc4738f76fc7225d00ed02f00b7df44a1af5b09645603683047d4",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "d6fe11fff01b92fc557b5de14a0f2cfe26580a6f",
+        "branch": "codex/genesis-consolidation",
+        "dirtyStatus": "M README.md\n M package.json\n M public/main.js\n M research-results/guided-image-memory-task.json\n M server/experiments/batch-job.mjs\n M server/experiments/batch-manifest.mjs\n M server/experiments/batch-summary.mjs\n M server/index.js\n M server/simulation/config.js\n M server/simulation/food-pantries.js\n M server/simulation/organism-harvest.js\n?? NEXT_STEP_SELECTIVE_COMMUNICATION_2026-11-09.md\n?? REINCARNATION_DEPLOYMENT_HANDOFF.md\n?? config/batches/contact-reserves-screen.json\n?? test/contact-reserves.mjs"
+      },
+      "finishedAt": "2026-12-13T06:19:28.817Z",
+      "completed": 6,
+      "failed": 0,
+      "cancelled": false
+    },
+    {
+      "startedAt": "2026-12-13T06:20:50.455Z",
+      "workers": 1,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 0,
+      "identity": {
+        "sourceHash": "f8297a3658edc4738f76fc7225d00ed02f00b7df44a1af5b09645603683047d4",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "d6fe11fff01b92fc557b5de14a0f2cfe26580a6f",
+        "branch": "codex/genesis-consolidation",
+        "dirtyStatus": "M README.md\n M package.json\n M public/main.js\n M research-results/guided-image-memory-task.json\n M server/experiments/batch-job.mjs\n M server/experiments/batch-manifest.mjs\n M server/experiments/batch-summary.mjs\n M server/index.js\n M server/simulation/config.js\n M server/simulation/food-pantries.js\n M server/simulation/organism-harvest.js\n?? NEXT_STEP_SELECTIVE_COMMUNICATION_2026-11-09.md\n?? REINCARNATION_DEPLOYMENT_HANDOFF.md\n?? config/batches/contact-reserves-screen.json\n?? config/demo-contact-reserves.env\n?? test/contact-reserves.mjs"
+      },
+      "finishedAt": "2026-12-13T06:20:50.515Z",
+      "completed": 0,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}

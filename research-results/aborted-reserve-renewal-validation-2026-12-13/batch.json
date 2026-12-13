@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "1f51fbe1e0c831aeddc130fe53c4f1d7fb23748fb4dae848db524e6b334030d6",
+  "sourceHash": "6581eed2ca873242717068f762f156e45196fc0099d1db282ceb1c8fc17ff6ed",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "reserve-renewal-heldout-2026-12-13",
+    "question": "Frozen parent-linked and peer-linked pantry-funded renewal versus the stable control on the two previously unused declared validation seeds. Check persistence, hunger exposure and real handover; do not tune on these results.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      2000
+    ],
+    "seedBlocks": {
+      "screening": [
+        160104,
+        160121,
+        160138
+      ],
+      "validation": [
+        782113,
+        982451
+      ]
+    },
+    "control": "off",
+    "primaryMetric": "bondTicks",
+    "treatments": [
+      {
+        "id": "off",
+        "overrides": {}
+      },
+      {
+        "id": "parent-linked",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true
+        }
+      },
+      {
+        "id": "peer-linked",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.reserveAccess.peerConnectionsEnabled": true
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 2,
+      "maxJobSeconds": 1200,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "validation"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-12-13T08:10:37.657Z",
+      "workers": 2,
+      "blocks": [
+        "validation"
+      ],
+      "retryFailed": false,
+      "plannedNow": 6,
+      "identity": {
+        "sourceHash": "6581eed2ca873242717068f762f156e45196fc0099d1db282ceb1c8fc17ff6ed",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "64edb0d1d3f365ed298f76b62264be71919f7a58",
+        "branch": "codex/genesis-consolidation",
+        "dirtyStatus": "M README.md\n M research-results/guided-image-memory-task.json\n?? NEXT_STEP_SELECTIVE_COMMUNICATION_2026-11-09.md\n?? REINCARNATION_DEPLOYMENT_HANDOFF.md\n?? research-results/contact-reserves-screen-2026-12-13/\n?? research-results/reserve-access-screen-2026-12-13/\n?? research-results/waste-baskets-screen-2026-12-13/"
+      }
+    }
+  ]
+}

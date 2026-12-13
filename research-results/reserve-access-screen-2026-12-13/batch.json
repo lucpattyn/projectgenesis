@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "6672da84a5a11990f015e892ee4c566ddf4b3094ee4ce549526fe7375bd7d82a",
+  "sourceHash": "2edc6ad829774dae0d5732d1a8b430e8f97aebf84be299529758b24ab72ef2a3",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "paid-reserve-access-and-renewal-2026-12-13",
+    "question": "Do urgent food redemption inside paid loops and pantry-funded local renewal improve persistence separately and together? No extra income, reduced ageing or basket harvesting.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      1200
+    ],
+    "seedBlocks": {
+      "screening": [
+        160104,
+        160121,
+        160138
+      ],
+      "validation": [
+        782113,
+        982451
+      ]
+    },
+    "control": "off",
+    "primaryMetric": "bondTicks",
+    "treatments": [
+      {
+        "id": "off",
+        "overrides": {}
+      },
+      {
+        "id": "feeding",
+        "overrides": {
+          "bond.reserveAccess.fastFeedingEnabled": true
+        }
+      },
+      {
+        "id": "nursery",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true
+        }
+      },
+      {
+        "id": "both",
+        "overrides": {
+          "bond.reserveAccess.fastFeedingEnabled": true,
+          "bond.reserveAccess.nurseryEnabled": true
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 2,
+      "maxJobSeconds": 1200,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "screening"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-12-13T08:02:07.113Z",
+      "workers": 2,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 12,
+      "identity": {
+        "sourceHash": "2edc6ad829774dae0d5732d1a8b430e8f97aebf84be299529758b24ab72ef2a3",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "d6fe11fff01b92fc557b5de14a0f2cfe26580a6f",
+        "branch": "codex/genesis-consolidation",
+        "dirtyStatus": "M README.md\n M package.json\n M public/main.js\n M research-results/guided-image-memory-task.json\n M server/experiments/batch-job.mjs\n M server/experiments/batch-manifest.mjs\n M server/experiments/batch-summary.mjs\n M server/index.js\n M server/simulation/config.js\n M server/simulation/food-pantries.js\n M server/simulation/organism-harvest.js\n M server/simulation/simulation.js\n M test/demo-release-smoke.mjs\n?? BASKET_SURVIVAL_REVIEW_2026-12-13.md\n?? NEXT_STEP_SELECTIVE_COMMUNICATION_2026-11-09.md\n?? REINCARNATION_DEPLOYMENT_HANDOFF.md\n?? config/batches/contact-reserves-screen.json\n?? config/batches/reserve-access-screen.json\n?? config/batches/waste-baskets-screen.json\n?? config/demo-waste-baskets.env\n?? research-results/contact-reserves-screen-2026-12-13/\n?? research-results/waste-baskets-screen-2026-12-13/\n?? server/simulation/reserve-access.js\n?? server/simulation/waste-baskets.js\n?? test/contact-reserves.mjs\n?? test/reserve-access.mjs\n?? test/waste-baskets.mjs"
+      },
+      "finishedAt": "2026-12-13T08:07:00.886Z",
+      "completed": 12,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}
