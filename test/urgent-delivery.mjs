@@ -3,6 +3,8 @@ import {Simulation} from '../server/simulation/simulation.js';
 import {prepareFoodPantries} from '../server/simulation/food-pantries.js';
 import {validateDelivery} from '../server/simulation/pantry-delivery.js';
 import {stock} from '../server/simulation/pantry-inventory.js';
+import {processLocalMessaging,messageSnapshot} from '../server/simulation/local-messaging.js';
+import {pantryNetwork} from '../server/simulation/food-pantries.js';
 
 function fixture(policy) {
  const sim=new Simulation();sim.stop();sim.headlessObservationMode=true;
@@ -37,5 +39,24 @@ for(const mode of ['reference','local-only']) {
 const invalid=fixture('wrong');assert.throws(()=>validateDelivery(invalid),/Unknown/);
 const disconnected=fixture('urgent');disconnected.bonds.clear();prepareFoodPantries(disconnected);
 assert.equal(disconnected.organisms[1].energy,.6,'no transfer across a missing edge');
+// Competing remote advertisements: donor only sees the received packets.
+for(const policy of ['legacy','urgent']) {
+ const sim=fixture(policy);sim.config.bond.localMessaging.mode='real';sim.simulationTicks=10;sim.messagingEpoch=0;
+ const [relay,remote,donor]=sim.organisms;relay.x=12;relay.y=10;relay.energy=100;
+ remote.x=10;remote.y=10;donor.x=14;donor.y=10;sim.bonds.clear();
+ for(const [a,b] of [[remote,relay],[relay,donor]])sim.bonds.set(sim.bondKey(a.id,b.id),
+  {firstId:a.id,secondId:b.id,reserve:10,strength:1});
+ for(const m of sim.organisms)m.localMessages={routes:new Map(),seen:new Map(),sequence:0,lastAdvertised:10};
+ for(const [id,created,deadline] of [['old',1,80],['urgent',2,12]]) {
+  const packet={id,epoch:`${sim.seed}:0`,origin:remote.id,created,expires:100,hops:2,amount:.5,deadline};
+  donor.localMessages.routes.set(id,{packet,via:relay.id,sent:new Set(),supplied:0,used:0});
+ }
+ const opening=owned(sim);processLocalMessaging(sim,pantryNetwork(sim));
+ assert.equal(relay.messageCargo[0].request,policy==='urgent'?'urgent':'old');
+ assert.equal(relay.messageCargo[0].readyAt,11,'new cargo cannot traverse a second hop now');
+ assert.ok(Math.abs(messageSnapshot(sim).residual)<1e-9);
+ const held=relay.messageCargo.reduce((v,c)=>v+c.amount,0);
+ assert.ok(Math.abs(opening-owned(sim)-held-sim.pantryStats.transferLoss-sim.localMessagingStats.communicationCost)<1e-8);
+}
 console.log('Urgency scheduling: existing food reaches critical member first; no extra energy, transport bandwidth, RNG or remote transfer.');
 process.exit(0);

@@ -15,6 +15,7 @@ const rotate=(array,offset)=>array.length?[...array.slice(offset%array.length),.
 export function validateMessaging(sim) {
  const p=sim.config.bond.localMessaging;
  if(!p||!MESSAGE_MODES.includes(p.mode))throw new Error('Unknown local messaging mode');
+ if(p.positiveOnly!==undefined&&typeof p.positiveOnly!=='boolean')throw new Error('Positive-only scheduling requires a boolean');
  if(p.mode!=='reference'&&(!sim.config.bond.adaptiveMorphology.enabled||!sim.config.bond.foodPantries.enabled
    ||!sim.config.bond.foodPantries.adaptiveReuseEnabled))throw new Error('Local messaging requires adaptive pantry reuse');
  for(const [key,max] of Object.entries({hopLimit:8,lifetimeTicks:128,cooldownTicks:128,sendsPerTick:4}))
@@ -105,6 +106,9 @@ export function processLocalMessaging(sim,network) {
   const state=node(member);
   if(tick-state.lastAdvertised<p.cooldownTicks||state.routes.size>=ROUTES||state.seen.size>=SEEN)continue;
   const amount=mode==='shuffled'?(shuffled.get(member.id)??0):ownNeed(sim,member);
+  // Optional periodic positive-only schedule. Still use the normal cooldown:
+  // this is not a free event-trigger or a per-tick retry storm.
+  if(p.positiveOnly&&amount<=1e-9){state.lastAdvertised=tick;s.suppressedZero=(s.suppressedZero??0)+1;continue;}
   const packet={id:`${epoch}:${member.id}:${++state.sequence}`,epoch,origin:member.id,created:tick,
    expires:tick+p.lifetimeTicks,hops:0,amount:Math.min(capacity,amount)};
   if(sim.config.bond.foodPantries.deliveryPolicy==='urgent')

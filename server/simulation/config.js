@@ -425,6 +425,7 @@ export const BASE_CONFIG = {
       maximumBias:.25,inheritanceFraction:.15,sharingFraction:.05,eventCost:.01},
     localMessaging: {
       mode: 'reference',
+      positiveOnly: false,
       hopCost: 0.01,
       hopLimit: 6,
       lifetimeTicks: 32,

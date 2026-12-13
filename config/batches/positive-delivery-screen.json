@@ -1,0 +1,13 @@
+{
+ "schemaVersion":1,"id":"positive-delivery-screen-2026-12-13",
+ "question":"Observed scheduled signalling expenditure greatly exceeds useful delivered food. Independent simple scheduling screen, not retuning urgency: keep pantry order legacy, real hop cost, food and bandwidth fixed. Compare 16-tick zero-inclusive, 64-tick zero-inclusive and 16-tick positive-only requests. No memory or nursery. Candidate must lower pooled hunger burden, win >=2/3 pairs and retain >=95% total bond-time vs scheduled16; ties/negative results remain off. Priority slower64 then positive16 if both pass. Fresh validation must additionally include local-only transport before any promotion. Positive-only timing/source reveals need: not an information-free or learned control.",
+ "profile":"adaptive-foraging","cycleTicks":1000,"sampleEvery":200,"horizons":[1200],
+ "seedBlocks":{"screening":[291401,291419,291433]},
+ "control":"scheduled16","primaryMetric":"starvationDeaths",
+ "treatments":[
+  {"id":"scheduled16","overrides":{"bond.localMessaging.mode":"real"}},
+  {"id":"scheduled64","overrides":{"bond.localMessaging.mode":"real","bond.localMessaging.cooldownTicks":64}},
+  {"id":"positive16","overrides":{"bond.localMessaging.mode":"real","bond.localMessaging.positiveOnly":true}}
+ ],
+ "resources":{"maxWorkers":2,"maxJobSeconds":900,"workerHeapMb":512}
+}

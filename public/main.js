@@ -444,6 +444,7 @@ function syncControls(snapshot) {
     if(morphology?.enabled && pantry?.enabled) {
       colonyStatus.textContent+=` · stocked ${pantry.stockedChambers??0}/${pantry.chambers?.length??0} · pantry ${(pantry.stored??0).toFixed(1)} · fed ${(pantry.memberDelivered??0).toFixed(1)} · bond fuel ${(pantry.bondDelivered??0).toFixed(1)}`;
       if(pantry.adaptiveReuseEnabled)colonyStatus.textContent+=` · routed ${(pantry.routed??0).toFixed(1)}`;
+      if(pantry.deliveryPolicy==='urgent')colonyStatus.textContent+=' · urgency-first food';
       colonyStatus.title='A food-colored + inside a closed shape means it holds saved harvest. Mixed-color arms show multiple foods. No + means empty. Squares below isolated members are retained personal stores. Pantry is current stock; fed and bond fuel are cumulative energy spent this cycle, not counts of members or rescued bonds.';
     }
     if(circulation?.enabled)colonyStatus.title+=' Fast loops are the last sharing compartments; circulated is cumulative transferred energy, not new energy production.';

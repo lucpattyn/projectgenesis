@@ -38,6 +38,7 @@ if(adaptiveEnabled) {
   simulation.config.bond.loopCirculation.closureEnabled=process.env.GENESIS_LOOP_CLOSURE==='1';
   simulation.config.bond.reproductionRunway.enabled=process.env.GENESIS_REPRODUCTION_RUNWAY==='1';
   simulation.config.bond.localMessaging.mode=process.env.GENESIS_LOCAL_MESSAGING??'reference';
+  simulation.config.bond.localMessaging.positiveOnly=process.env.GENESIS_MESSAGE_POSITIVE_ONLY==='1';
   simulation.config.bond.resourcePolicy.mode=process.env.GENESIS_RESOURCE_POLICY??'off';
   simulation.config.bond.foodPantries.enabled=process.env.GENESIS_FOOD_PANTRIES!=='0';
   simulation.config.bond.foodPantries.reliableReservesEnabled=process.env.GENESIS_PANTRY_RESERVES!=='0';

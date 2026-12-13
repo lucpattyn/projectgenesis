@@ -20,6 +20,7 @@
     "test:contact-reserves": "node test/contact-reserves.mjs",
     "test:waste-baskets": "node test/waste-baskets.mjs",
     "test:reserve-access": "node test/reserve-access.mjs",
+    "test:delivery": "node test/urgent-delivery.mjs && node test/local-messaging.mjs && node test/messaging-integration.mjs",
     "test:experience-memory": "node test/experience-memory.mjs && node test/experience-memory-parity.mjs && node test/experience-selection.mjs && node test/experience-persistent-server.mjs",
     "batch": "node scripts/run-batch.mjs",
     "test:release": "npm run check && npm test && node test/aligned-budgets.mjs && node test/food-pantries.mjs && node test/pantry-routing.mjs && node test/renderer-pantry-markers.mjs && node test/renderer-organism-harvest.mjs && node test/renderer-heatmap.mjs && node test/morphology-speed-parity.mjs && node test/morphology-occupancy.mjs && node test/resource-patches.mjs && node test/demo-release-smoke.mjs",
