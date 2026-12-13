@@ -38,13 +38,37 @@ The archive retains completed records, original metadata and its stale partial s
 
 Frozen source `e2a57cc`, hash `0d6c25bf4ee2fb3237fcffd92d1974c3790498e90b5697082ea57e56cee90a9b`. Four seed-713301 records completed, 20 missing; two inheritance jobs were stopped unread. Its off/observe controls exactly reproduced the preceding source. The two-anchor action worked in the fixture but the active run still enacted zero choices: common births fund a single parent link instead, so there was no applicable alternative on that path. This is an action-opportunity limitation, not a favorable survival result. Data remain diagnostic and are not pooled with the final mechanism.
 
-## Final commitment-level screen — running
+## Final commitment-level screen — complete, no overall gate passed
 
-Frozen mechanism `c5b2995`, manifest `config/batches/experience-memory-commitment-screen.json`. Ordinary choices occur at the actual paid seed commitment; the single parent-link allocation can fund an eligible adjacent existing mentor instead, without adding energy or another seed. The two-anchor action similarly chooses a paid second anchor. Ordinary positions stay at their baseline ordering. End-to-end cold/trained × one-/two-anchor tests prove the actual recipients and unchanged investment.
+Frozen mechanism `c5b2995`, hash `e6f9f9be33119a94b949d99d0d90bf60bc8fb2f714e17fb781fd39f388772865`, manifest `config/batches/experience-memory-commitment-screen.json`. Ordinary choices occur at the actual paid seed commitment; the single parent-link allocation can fund an eligible adjacent existing mentor instead, without adding energy or another seed. The two-anchor action similarly chooses a paid second anchor. Ordinary positions stay at their baseline ordering. End-to-end cold/trained × one-/two-anchor tests prove the actual recipients and unchanged investment.
 
-Nine arms: off, observe, learn, permuted, random, inherited, scrambled, shared, inherited+shared; three original screening seeds, 2,000 ticks, at most three workers. Random ignores value ranking at a bounded confidence-limited opportunity, distinguishing a mentoring capability from useful experience content. Dynamic switching/traffic need not match after policies diverge. The initial 400/650-tick integration probes confirm real lessons/inherited priors/sharing and ledgers, but have not yet shown enacted choices or ecological gains; they are not positive survival results.
+Nine arms × three paired seeds × 2,000 ticks: **27/27 completed, zero failures/missing**, at most three workers. Random ignores value ranking at a bounded confidence-limited opportunity, distinguishing a mentoring capability from useful experience content. Dynamic switching/traffic need not match after policies diverge. The initial 400/650-tick integration probes were technical checks, not positive survival results. [Complete archived records](research-results/experience-memory-commitment-screen-2026-12-13/STATUS.md).
 
-Untouched held-out seeds reserved for a frozen candidate and relevant controls: 983451, 983477, 983499. These have not yet been run. All earlier reserved sets remain unopened. No favorable validation result will be used to retune this frozen mechanism. The declared screen gate still applies; a surviving child at 50 ticks is not automatically a continuously bonded child.
+Seed order below is 713301 / 713317 / 713333. Bond-time is summed over the three runs; hunger burden is pooled actual hunger deaths per 1,000 organism-ticks, not a mean of unequal exposures. Longest lineage can be horizon-censored.
+
+| Arm | Longest structural lineage, ticks | Total bond-ticks | Pooled hunger burden | Changed paid births / alive at 50 |
+|---|---|---:|---:|---:|
+| Memory off | 716 / 1,251 / 1,081 | 610,238 | 1.0752 | 0 / 0 |
+| Observe only | 684 / 1,269 / 1,282 | 501,685 | 1.0836 | 0 / 0 |
+| Learn locally | 684 / 1,269 / 1,446 | 430,494 | 1.0707 | 4 / 4 |
+| Permuted feedback | 684 / 1,691 / 1,446 | 512,329 | 1.0274 | 9 / 8, one pending |
+| Random choice | 684 / 1,406 / 902 | 606,512 | 1.1027 | 5 / 5 |
+| Inherited prior | 775 / 1,488 / 1,446 | 441,459 | 1.0772 | 5 / 5 |
+| Scrambled prior | 684 / 1,440 / 1,446 | 443,399 | 1.0408 | 8 / 7, one pending |
+| Paid sharing | 723 / 1,081 / 1,097 | 275,193 | 1.1629 | 2 / 2 |
+| Inherited + shared | 723 / 1,081 / 855 | 285,759 | 1.1128 | 4 / 4 |
+
+Inheritance passed 987 weak priors; sharing-only sent 585 paid exchanges. These demonstrate mechanisms, not successful ecological learning. Inherited versus observe improved mean longest lineage **14.7%**, winning all three pairs, but reduced aggregate bond-time **12.0%**; its hunger burden was essentially unchanged. Versus local learning alone, inheritance increased mean longest lineage about 9.1% and bond-time about 2.5%, an interesting secondary component contrast—not an overall win versus the stronger observation control. Scrambled/permuted controls limit causal claims about useful information.
+
+Automatic preregistered selection (`scripts/select-experience-candidate.mjs`) selected **basic learn, diagnostic only**. No candidate cleared every primary/paired-loss/bond-time/hunger guard. Shared and combined layers regressed substantially. No stable/default promotion is justified from this screen.
+
+## Held-out checks — running, no retuning
+
+Manifest `config/batches/experience-memory-heldout.json`: 983451 / 983477 / 983499, seven arms, 2,000 ticks, 21 planned runs launched at 11:18 UTC. Off/observe/learn/permuted/random are core controls; inherited/scrambled test the separately declared secondary longevity/bond-mass question. This secondary contrast was declared before opening any held-out results. No failing main candidate is replaced by a validation winner. All earlier reserved seed sets remain unopened. The frozen mechanism is not retuned; a surviving child at 50 ticks is not automatically a continuously bonded child.
+
+## Longer stability soak — running, not comparative benefit
+
+One 5,000-tick development illustration on already-used seed 713317, learn + ordinary support + inherited prior, no sharing; one worker and a 40-minute job ceiling. Checks five natural worlds, bounded state and actual ledgers. Later recipe evolution can change environmental budgets. It is not a matched causal comparison, held-out evidence or 24-hour reliability certification.
 
 ## Integrity and safety checks completed
 
@@ -53,7 +77,7 @@ Untouched held-out seeds reserved for a frozen candidate and relevant controls: 
 - Active ordinary-learning checkpoint replay spans a cycle and observes 133 real feedback events in one world; pending credit and private RNGs restore exactly.
 - Release suite passes, including conservation/routing, paid circulation/renewal, occupancy, speed parity and five clean demo startups.
 - Consolidation/checkpoint/viewer/persistent-server, batch runner, paid messaging, resource-policy and reserve-access tests pass.
-- Archived 12 + 4 completed records pass canonical record, outcome, manifest and source-identity audits. No old raw outcomes were edited.
+- Archived 12 + 4 + 4 + 27 completed records pass canonical record, outcome, manifest and source-identity audits. Both retired prototypes retain explicit missing/interrupted work. No old raw outcomes were edited.
 
 The stable port-3000 and paid-nursery port-3001 worlds were temporarily paused, not reset, to release CPU. Their states must be resumed at handoff. Optional memory canvas uses port 3002; final preset and startup status will be recorded after evaluation. User-owned research JSON and unrelated handoff files remain untouched. No remote push is authorized.
 
@@ -68,6 +92,7 @@ npm run test:batch
 npm run test:consolidation
 node scripts/audit-experience-results.mjs research-results/experience-memory-local-screen-2026-12-13 research-results/experience-memory-ordinary-prototype-2026-12-13
 node scripts/report-experience-memory.mjs research-results/experience-memory-local-screen-2026-12-13
+node scripts/select-experience-candidate.mjs research-results/experience-memory-commitment-screen-2026-12-13
 ```
 
 Results are small exploratory seed comparisons, not proof of intelligence, image understanding, indefinite survival or hardware energy savings. Structural lifetimes can be horizon-censored; deaths exclude cycle removals. Longer normal-evolution soaks change later environmental recipes and are not equal-input causal comparisons. CPU is computation cost, not watts.

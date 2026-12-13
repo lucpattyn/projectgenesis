@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "1643be5572b0c3f60956565d1653ec3db45c56ffdfc49ab0834a597557769cb5",
+  "sourceHash": "e6f9f9be33119a94b949d99d0d90bf60bc8fb2f714e17fb781fd39f388772865",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "experience-commitment-screen-2026-12-13",
+    "question": "Final exploratory revision: choose among legal anchors when a real structural seed is paid, including the common single parent-link budget. A trained parent may replace itself with an adjacent coupled existing neighbour as mentor, never add a seed or raise the bill. Ordinary birth positions retain baseline ordering; rare paid facet/nursery actions retain their legal site choices. Random-choice and permuted-feedback controls distinguish mentoring capability from useful learned information. Separately test inheritance, scrambled inheritance, paid sharing and combination; same declared continuity/bond-time/hunger gate. No further mechanism tuning against held-out outcomes.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      2000
+    ],
+    "seedBlocks": {
+      "screening": [
+        713301,
+        713317,
+        713333
+      ],
+      "validation": [
+        983451,
+        983477,
+        983499
+      ]
+    },
+    "control": "observe",
+    "primaryMetric": "longestLineageTicks",
+    "treatments": [
+      {
+        "id": "off",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.ordinarySupportEnabled": true
+        }
+      },
+      {
+        "id": "observe",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.ordinarySupportEnabled": true,
+          "bond.experienceMemory.mode": "observe"
+        }
+      },
+      {
+        "id": "learn",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.ordinarySupportEnabled": true,
+          "bond.experienceMemory.mode": "learn"
+        }
+      },
+      {
+        "id": "permuted",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.ordinarySupportEnabled": true,
+          "bond.experienceMemory.mode": "permuted"
+        }
+      },
+      {
+        "id": "random",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.ordinarySupportEnabled": true,
+          "bond.experienceMemory.mode": "random"
+        }
+      },
+      {
+        "id": "inherited",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.ordinarySupportEnabled": true,
+          "bond.experienceMemory.mode": "learn",
+          "bond.experienceMemory.inheritance": "parent"
+        }
+      },
+      {
+        "id": "scrambled",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.ordinarySupportEnabled": true,
+          "bond.experienceMemory.mode": "learn",
+          "bond.experienceMemory.inheritance": "scrambled"
+        }
+      },
+      {
+        "id": "shared",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.ordinarySupportEnabled": true,
+          "bond.experienceMemory.mode": "learn",
+          "bond.experienceMemory.sharing": true
+        }
+      },
+      {
+        "id": "inherited-shared",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.ordinarySupportEnabled": true,
+          "bond.experienceMemory.mode": "learn",
+          "bond.experienceMemory.inheritance": "parent",
+          "bond.experienceMemory.sharing": true
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 3,
+      "maxJobSeconds": 1500,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "screening"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-12-13T10:46:16.602Z",
+      "workers": 3,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 27,
+      "identity": {
+        "sourceHash": "e6f9f9be33119a94b949d99d0d90bf60bc8fb2f714e17fb781fd39f388772865",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "c5b299514837cea586ede7272689f573800f6769",
+        "branch": "codex/experience-memory-loop",
+        "dirtyStatus": ""
+      },
+      "finishedAt": "2026-12-13T11:17:33.635Z",
+      "completed": 27,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}
