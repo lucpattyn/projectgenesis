@@ -47,7 +47,8 @@ validateResourcePolicy(simulation);
 Object.assign(simulation.config.bond.experienceMemory,{
  mode:process.env.GENESIS_EXPERIENCE_MEMORY??'off',
  inheritance:process.env.GENESIS_EXPERIENCE_INHERITANCE??'none',
- sharing:process.env.GENESIS_EXPERIENCE_SHARING==='1'
+ sharing:process.env.GENESIS_EXPERIENCE_SHARING==='1',
+ ordinarySupportEnabled:process.env.GENESIS_EXPERIENCE_ORDINARY_SUPPORT==='1'
 });
 const reincarnation = new ReincarnationController({ cycleTicks: 1000,
   seed: Number(process.env.GENESIS_SEED??(adaptiveEnabled?160104:DEFAULT_CONFIG.universe.initialSeed)), enabled: true,

@@ -1,0 +1,18 @@
+{
+ "schemaVersion":1,"id":"experience-ordinary-screen-2026-12-13",
+ "question":"Exploratory revision: also admit substantial ordinary paid body transfers, not only emergencies/pantry meals. First seed of urgent-only screen was neutral with just one biased plan; complete its remaining seeds separately. Test local learning and weak inheritance/sharing separately, plus scrambled priors and their combination, with no new resource or changed legal actions. Same declared continuity/bond-time/hunger gate. Three untouched held-out seeds reserved for frozen candidate and relevant controls, not tuning.",
+ "profile":"adaptive-foraging","cycleTicks":1000,"sampleEvery":250,"horizons":[2000],
+ "seedBlocks":{"screening":[713301,713317,713333],"validation":[943451,943477,943499]},
+ "control":"observe","primaryMetric":"longestLineageTicks",
+ "treatments":[
+  {"id":"off","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.experienceMemory.ordinarySupportEnabled":true}},
+  {"id":"observe","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.experienceMemory.ordinarySupportEnabled":true,"bond.experienceMemory.mode":"observe"}},
+  {"id":"learn","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.experienceMemory.ordinarySupportEnabled":true,"bond.experienceMemory.mode":"learn"}},
+  {"id":"permuted","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.experienceMemory.ordinarySupportEnabled":true,"bond.experienceMemory.mode":"permuted"}},
+  {"id":"inherited","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.experienceMemory.ordinarySupportEnabled":true,"bond.experienceMemory.mode":"learn","bond.experienceMemory.inheritance":"parent"}},
+  {"id":"scrambled","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.experienceMemory.ordinarySupportEnabled":true,"bond.experienceMemory.mode":"learn","bond.experienceMemory.inheritance":"scrambled"}},
+  {"id":"shared","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.experienceMemory.ordinarySupportEnabled":true,"bond.experienceMemory.mode":"learn","bond.experienceMemory.sharing":true}},
+  {"id":"inherited-shared","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.experienceMemory.ordinarySupportEnabled":true,"bond.experienceMemory.mode":"learn","bond.experienceMemory.inheritance":"parent","bond.experienceMemory.sharing":true}}
+ ],
+ "resources":{"maxWorkers":2,"maxJobSeconds":1500,"workerHeapMb":512}
+}

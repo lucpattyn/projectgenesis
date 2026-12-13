@@ -8,7 +8,7 @@ const policy=s=>s.config.bond.experienceMemory;
 const model=m=>(m.experienceMemory??={weights:[0,0,0,0],confidence:0,localSamples:0,mean:.5,pending:[],lastShareTick:-Infinity});
 const stats=s=>(s.experienceStats??={admitted:0,feedback:0,observedPositive:0,observedNegative:0,
  squaredError:0,meanSquaredError:0,recordCost:0,inheritCost:0,sharingCost:0,inherited:0,shared:0,
- choices:0,biasedChoices:0,unaffordable:0,abandonedDeath:0,permuted:0,singletonControls:0});
+ choices:0,biasedChoices:0,unaffordable:0,abandonedDeath:0,permuted:0,singletonControls:0,ordinaryAdmitted:0});
 const operating=s=>m=>Math.min(s.config.bond.supportThreshold,2*Math.max(0,m.lastOperatingExpense??0));
 function pay(s,m,fee,kind){
  if(!(fee>=0&&Number.isFinite(fee)))throw new Error('Invalid experience fee');
@@ -20,6 +20,7 @@ export function validateExperienceMemory(s){
  const p=policy(s);if(!p||!['off','observe','learn','permuted'].includes(p.mode))throw new Error('Invalid experience mode');
  if(!['none','parent','scrambled'].includes(p.inheritance))throw new Error('Invalid experience inheritance');
  if(typeof p.sharing!=='boolean')throw new Error('Invalid experience sharing');
+ if(typeof p.ordinarySupportEnabled!=='boolean')throw new Error('Invalid ordinary support memory');
  for(const [key,min,max] of [['decay',.9,1],['learningRate',.001,1],['maximumBias',0,.5],['inheritanceFraction',0,.5],['sharingFraction',0,.25],['eventCost',.00001,1]])
   if(!Number.isFinite(p[key])||p[key]<min||p[key]>max)throw new Error(`Invalid experience ${key}`);
  if(active(s)&&!s.config.bond.adaptiveMorphology.enabled)throw new Error('Experience memory requires adaptive morphology');
@@ -41,9 +42,15 @@ function share(s,teacher,receiver){
  a.lastShareTick=s.simulationTicks;stats(s).shared++;
  // Hearsay never increments localSamples, hence cannot become teaching authority.
 }
-export function recordSupportExperience(s,donor,receiver,delivered){
+export function recordSupportExperience(s,donor,receiver,delivered,kind='support'){
  if(!active(s)||donor===receiver||!donor.alive||!receiver.alive)return;
- const minimum=s.config.bond.foodPantries.transferPerTick*s.config.bond.adaptiveMorphology.flowEfficiency;
+ if(kind==='ordinary'&&!policy(s).ordinarySupportEnabled)return;
+ // Ordinary body flow uses a smaller pre-existing per-edge quantum than pantry
+ // meals. Require a full configured quantum, never arbitrary dust transfers.
+ const quantum=kind==='ordinary'?Math.min(s.config.bond.foodPantries.transferPerTick,s.config.bond.adaptiveMorphology.edgeFlow)
+  :s.config.bond.foodPantries.transferPerTick;
+ const minimum=quantum*s.config.bond.adaptiveMorphology.flowEfficiency;
+ if(!(minimum>0))return;
  if(delivered+1e-9<minimum)return;
  const edge=s.bonds.get(s.bondKey(donor.id,receiver.id));
  if(!edge||edge.dormant||!s.areAdjacent(donor,receiver))return;
@@ -53,6 +60,7 @@ export function recordSupportExperience(s,donor,receiver,delivered){
    if(edge.experienceId===undefined)edge.experienceId=s.experienceNextEdge=(s.experienceNextEdge??0)+1;
    memory.pending.push({partnerId:receiver.id,edgeId:edge.experienceId,due:s.simulationTicks+DELAY,
     features:experienceFeatures(s,donor,receiver,receiver.energy-delivered),delivered});stats(s).admitted++;
+   if(kind==='ordinary')stats(s).ordinaryAdmitted++;
   }
  }
  share(s,donor,receiver);

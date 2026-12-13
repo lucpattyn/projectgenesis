@@ -36,12 +36,24 @@ export function runJob(job,{onFinal}={}) {
       operatingExpense:0,energyLoss:0,maxPantryResidual:0,maxCirculationResidual:0,maxCargoResidual:0,
       messagesSent:0,communicationCost:0,cargoCommitted:0,messageArrived:0,messageUseful:0,messageFulfilled:0,
       policyBirthInheritances:0,policyCycleInheritances:0,policyMutations:0,contactBanked:0,reserveContacts:0,wasteCaptured:0,wasteCaptureCost:0,
-      experienceFeedback:0,experienceAdmitted:0,experienceCost:0,experienceInherited:0,experienceShared:0,experienceChoices:0,experienceBiasedChoices:0,
+      experienceFeedback:0,experienceAdmitted:0,experienceOrdinaryAdmitted:0,experienceCost:0,experienceInherited:0,experienceShared:0,experienceChoices:0,experienceBiasedChoices:0,
       experienceSquaredError:0,experienceMeanSquaredError:0,experienceAbandonedDeath:0,
       organismTicks:0,fastPantryFed:0,nurseryFood:0,nurseryBirths:0,nurserySurvived50:0,nurseryDiedBefore50:0,nurseryCensored:0,
       nurseryAfterParentDeath50:0,nurseryAfterAgeDeath50:0,nurseryHandoverCensored:0,nurseryMissingParent:0};
     let opening=pantrySnapshot(sim).stored??0,peakHeap=process.memoryUsage().heapUsed;
     function check() {
+      const e=experienceMemorySnapshot(sim),fee=sim.config.bond.experienceMemory.eventCost;
+      if(e.mode!=='off'){
+        assert.ok(Math.abs((e.recordCost??0)-(e.admitted??0)*fee)<1e-7,'Experience admission fee mismatch');
+        assert.ok(Math.abs((e.sharingCost??0)-(e.shared??0)*fee)<1e-7,'Experience packet fee mismatch');
+        assert.ok(Math.abs((e.inheritCost??0)-(e.inherited??0)*fee*e.inheritanceFraction)<1e-7,'Experience inheritance fee mismatch');
+        assert.equal((e.admitted??0)-(e.feedback??0)-(e.abandonedDeath??0),e.pending,'Experience pending ledger mismatch');
+        for(const m of sim.organisms){const memory=m.experienceMemory;if(!memory)continue;
+          assert.ok(memory.pending.length<=8&&memory.localSamples>=0&&memory.localSamples<=255,'Unbounded experience memory');
+          assert.ok(Number.isFinite(memory.confidence)&&memory.confidence>=0&&memory.confidence<=1,'Invalid confidence');
+          assert.ok(memory.weights.length===4&&memory.weights.every(w=>Number.isFinite(w)&&Math.abs(w)<=1),'Invalid learned weights');
+        }
+      }
       const p=pantrySnapshot(sim),c=sim.loopCirculationStats;
       const msg=messageSnapshot(sim);metrics.maxCargoResidual=Math.max(metrics.maxCargoResidual,Math.abs(msg.residual));
       assert.ok(Math.abs(msg.residual)<1e-6,'Message cargo ledger mismatch');
@@ -113,7 +125,7 @@ export function runJob(job,{onFinal}={}) {
       metrics.nurseryFood+=(sim.reserveAccessStats?.nurseryFood??0)-(before.access.nurseryFood??0);
       metrics.nurseryBirths+=(sim.reserveAccessStats?.births??0)-(before.access.births??0);
       const experience=experienceMemorySnapshot(sim);
-      for(const [metric,key] of Object.entries({experienceFeedback:'feedback',experienceAdmitted:'admitted',experienceInherited:'inherited',
+      for(const [metric,key] of Object.entries({experienceFeedback:'feedback',experienceAdmitted:'admitted',experienceOrdinaryAdmitted:'ordinaryAdmitted',experienceInherited:'inherited',
        experienceShared:'shared',experienceChoices:'choices',experienceBiasedChoices:'biasedChoices',experienceSquaredError:'squaredError',
        experienceMeanSquaredError:'meanSquaredError',experienceAbandonedDeath:'abandonedDeath'}))metrics[metric]+=(experience[key]??0)-(before.experience[key]??0);
       for(const key of ['recordCost','sharingCost','inheritCost'])metrics.experienceCost+=(experience[key]??0)-(before.experience[key]??0);

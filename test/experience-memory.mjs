@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {Simulation} from '../server/simulation/simulation.js';
 import {ReincarnationController} from '../server/simulation/reincarnation.js';
-import {MORPHOLOGY_PROFILES} from '../server/simulation/adaptive-morphology.js';
+import {MORPHOLOGY_PROFILES,prepareAdaptiveMorphology} from '../server/simulation/adaptive-morphology.js';
 import {prepareExperienceMemory,recordSupportExperience,inheritExperienceMemory,chooseExperienceSite,resetExperienceMemory,
  experienceMemorySnapshot,validateExperienceMemory,discardExperienceMemory,experienceFeatures} from '../server/simulation/experience-memory.js';
 import {captureCheckpoint,decodeCheckpoint,restoreCheckpoint,checkpointFingerprint} from '../server/checkpoints.js';
@@ -97,6 +97,15 @@ assert.equal(a.experienceMemory.pending.length,0);assert.deepEqual(a.experienceM
 assert.equal(s.experienceStats,null);
 // A snapshot cannot allocate or mutate memory.
 const bytes=JSON.stringify(s);experienceMemorySnapshot(s);assert.equal(JSON.stringify(s),bytes);
+for(const enabled of [false,true]){
+ const f=fixture('observe');f.s.config.bond.experienceMemory.ordinarySupportEnabled=enabled;
+ f.s.config.bond.adaptiveMorphology.alignedBudgetsEnabled=true;
+ f.s.bonds.set(f.s.bondKey(f.a.id,f.young.id),{firstId:f.a.id,secondId:f.young.id,reserve:3,strength:1});
+ f.a.energy=f.s.getReproductionEnergyFloor(f.a)+10;f.young.energy=30;
+ prepareAdaptiveMorphology(f.s);
+ assert.equal(f.s.experienceStats?.ordinaryAdmitted??0,enabled?1:0,'ordinary meals teach only in explicit revision');
+ assert.ok(f.s.morphologyStats.shared>.09,'a real full ordinary transfer quantum occurred');
+}
 
 // Full physical runs/checkpoint resume, including pending feedback and cycle carry.
 const fingerprint=await checkpointFingerprint();
@@ -107,7 +116,7 @@ function scene(){const sim=new Simulation();sim.stop();sim.headlessObservationMo
  Object.assign(sim.config.bond.loopCirculation,{enabled:true,closureEnabled:true});
  const controller=new ReincarnationController({seed:713301,cycleTicks:260,adaptiveMorphologyEnabled:true});
  controller.applyRecipe(sim,controller.chooseRecipe());sim.stop();return {sim,controller};}
-const original=scene();for(let i=0;i<240;i++){original.sim.step();original.controller.observe(original.sim);}
+const original=scene();for(let i=0;i<215;i++){original.sim.step();original.controller.observe(original.sim);}
 // Force an accounted local meal in the checkpoint fixture, so the resume test
 // necessarily contains pending credit, not just an idle mode flag.
 const edge=[...original.sim.bonds.values()].find(e=>!e.dormant);
@@ -117,7 +126,8 @@ donor.energy=Math.max(donor.energy,original.sim.getBondFundingFloor(donor)+10);
 donor.energy-=1;receiver.energy+=1;recordSupportExperience(original.sim,donor,receiver,1);
 assert.ok(donor.experienceMemory.pending.length>0);
 donor.experienceMemory.weights=[0,.2,.1,.1];donor.experienceMemory.confidence=.5;
-chooseExperienceSite(original.sim,donor,[{partner:receiver},{partner:donor}]);
+chooseExperienceSite(original.sim,donor,[{partner:donor},{partner:receiver}]);
+assert.ok(original.sim.experienceChoiceRandom,'non-ecological choice RNG exists in checkpoint');
 const duplicate=scene();restoreCheckpoint(duplicate.sim,duplicate.controller,
  decodeCheckpoint(captureCheckpoint(original.sim,original.controller,fingerprint),fingerprint));
 for(let i=0;i<55;i++){

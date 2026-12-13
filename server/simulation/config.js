@@ -421,7 +421,7 @@ export const BASE_CONFIG = {
       mode:'off',minimum:0,maximum:0.3,mutationRate:0.1,mutationStep:0.03
     },
     reserveAccess:{fastFeedingEnabled:false,nurseryEnabled:false,peerConnectionsEnabled:false},
-    experienceMemory:{mode:'off',inheritance:'none',sharing:false,decay:.995,learningRate:.15,
+    experienceMemory:{mode:'off',inheritance:'none',sharing:false,ordinarySupportEnabled:false,decay:.995,learningRate:.15,
       maximumBias:.25,inheritanceFraction:.15,sharingFraction:.05,eventCost:.01},
     localMessaging: {
       mode: 'reference',

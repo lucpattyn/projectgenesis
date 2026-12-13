@@ -96,7 +96,8 @@ export function prepareAdaptiveMorphology(simulation) {
     const request=emergency ? (emergencyTarget-receiver.energy)/policy.flowEfficiency : policy.edgeFlow;
     const amount=Math.min(request,Math.max(0,(donor.energy-receiver.energy)/2),Math.max(0,donor.energy-donorFloor));
     donor.energy-=amount; receiver.energy+=amount*policy.flowEfficiency;
-    if(emergency)recordSupportExperience(simulation,donor,receiver,amount*policy.flowEfficiency);
+    if(emergency||simulation.config.bond.experienceMemory.ordinarySupportEnabled)
+      recordSupportExperience(simulation,donor,receiver,amount*policy.flowEfficiency,emergency?'support':'ordinary');
     simulation.morphologyStats.shared+=amount*policy.flowEfficiency;
     if(emergency)simulation.morphologyStats.emergencyShared=(simulation.morphologyStats.emergencyShared??0)+amount*policy.flowEfficiency;
     simulation.morphologyStats.transferLoss+=amount*(1-policy.flowEfficiency);
