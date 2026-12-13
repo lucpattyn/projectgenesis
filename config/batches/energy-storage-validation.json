@@ -1,0 +1,12 @@
+{
+ "schemaVersion":1,"id":"energy-storage-validation-2026-12-14",
+ "question":"Only run if frozen corrected-storage screening passes every predeclared hunger, bond-time, population and seed-level guard. Untouched seeds, same 2000-tick baseline/partial comparison. No parameter changes after opening outcomes, no winner replacement, no movement discount or extra energy. This three-seed check is exploratory replication, not a production/general-intelligence guarantee.",
+ "profile":"adaptive-foraging","cycleTicks":1000,"sampleEvery":250,"horizons":[2000],
+ "seedBlocks":{"validation":[421451,421477,421499]},
+ "control":"baseline","primaryMetric":"starvationDeaths",
+ "treatments":[
+  {"id":"baseline","overrides":{}},
+  {"id":"partial","overrides":{"ecology.partialHarvesting.enabled":true}}
+ ],
+ "resources":{"maxWorkers":3,"maxJobSeconds":1200,"workerHeapMb":512}
+}

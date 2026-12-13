@@ -12,7 +12,8 @@ for(const f of await readdir(`${dir}/runs`)){
 }
 const sum=(rs,k)=>rs.reduce((v,r)=>v+r[k],0),rate=rs=>sum(rs,'deaths')/Math.max(1,sum(rs,'organismTicks'));
 const gates=[];
-for(const arm of ['partial','move85']){
+for(const arm of ['partial','move85','provision3']){
+ if(!meta.manifest.treatments.some(t=>t.id===arm))continue;
  const a=rows.filter(r=>r.arm==='baseline'),b=rows.filter(r=>r.arm===arm);
  const complete=a.length===3&&b.length===3&&a.every(r=>b.filter(s=>s.seed===r.seed).length===1);
  if(!complete){gates.push({arm,complete:false,passes:false});continue;}
