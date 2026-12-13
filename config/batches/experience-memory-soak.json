@@ -1,0 +1,8 @@
+{
+ "schemaVersion":1,"id":"experience-memory-soak-2026-12-13",
+ "question":"Bounded 5,000-tick stability/ledger/cycle soak of the predeclared research illustration on already-used development seed 713317. One arm, NOT a survival benefit comparison or fresh validation. Later normal recipe selection/mutation may change environmental inputs. No behavior tuning from the soak and no claim of 24-hour certification.",
+ "profile":"adaptive-foraging","cycleTicks":1000,"sampleEvery":250,"horizons":[5000],
+ "seedBlocks":{"screening":[713317]},"control":"illustration","primaryMetric":"longestLineageTicks",
+ "treatments":[{"id":"illustration","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.experienceMemory.ordinarySupportEnabled":true,"bond.experienceMemory.mode":"learn","bond.experienceMemory.inheritance":"parent"}}],
+ "resources":{"maxWorkers":1,"maxJobSeconds":2400,"workerHeapMb":512}
+}
