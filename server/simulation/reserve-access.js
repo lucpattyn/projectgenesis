@@ -88,10 +88,18 @@ export function handleReserveNursery(s){
  if(opportunity<=0){c.deniedPopulation++;return;}
  // A reproduction split must never create body energy in this optional layer.
  const fraction=s.config.organism.reproductionCostFactor;if(!(fraction>0&&fraction<=.5))return;
+ const support=s.config.guidedStructuralIntelligence?.supportedDevelopment;
  for(const loop of compartments(s)){
+  if(support?.enabled&&s.organisms.length>=support.populationCap){c.deniedPopulation++;return;}
   for(const parent of [...loop.members].sort((a,b)=>b.age-a.age||a.id-b.id)){
    if(!ageEligible(parent)||parent.reserveNurseryUsed||!parent.genomeProfile.traits.canCouple)continue;
    const site=localSite(s,parent,loop,occupied);if(!site){c.deniedSite++;continue;}
+   if(support?.enabled){
+    const group=new Set(s.getBondGroups().find(ids=>ids.includes(parent.id))??[parent.id]);
+    const existing=[...s.bonds.values()].filter(e=>group.has(e.firstId)&&group.has(e.secondId)).length;
+    if(s.bonds.size+site.partners.length>support.connectionCap
+     ||existing+site.partners.length>support.connectionCapPerComponent){c.deniedSite++;continue;}
+   }
    const investment=site.partners.length*s.config.bond.initialReserve;
    const edges=[...s.bonds.values()].filter(e=>e.firstId===parent.id||e.secondId===parent.id);
    const halfUpkeep=edges.reduce((v,e)=>v+Math.max(0,s.bondMaintenanceBuffer(e)-(e.reserve??0))/2,0);

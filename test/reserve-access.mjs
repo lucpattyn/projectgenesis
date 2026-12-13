@@ -40,7 +40,7 @@ assert.ok(Math.abs(before-owned(s)-(s.energyEconomics.losses.pantryTransfer??0))
 assert.equal([...s.bonds.values()].filter(e=>e.firstId===child.id||e.secondId===child.id).length,2);
 const births=s.births;handleReserveNursery(s);assert.equal(s.births,births,'one funded replacement per old parent');
 assert.ok(s.organisms.every(m=>(m.foodPantry?.BLUE??0)>=0));
-for(const mode of ['off','unpaid','broken','poor','young','blocked','population']){
+for(const mode of ['off','unpaid','broken','poor','young','blocked','population','population-cap','connection-cap','component-cap']){
  ({s,a,b,c,d,remote}=fixture());a.age=Math.ceil(s.config.organism.maxAge*.6);a.energy=90;
  for(const m of [a,b,c,d])m.foodPantry.BLUE=40;
  s.getReproductionOpportunity=()=>({opportunity:mode==='population'?0:1});
@@ -50,6 +50,12 @@ for(const mode of ['off','unpaid','broken','poor','young','blocked','population'
  if(mode==='poor')for(const m of [a,b,c,d])m.foodPantry.BLUE=0;
  if(mode==='young')a.age=0;
  if(mode==='blocked')s.world.isWalkable=()=>false;
+ if(mode.endsWith('-cap')){
+  const support=s.config.guidedStructuralIntelligence.supportedDevelopment;support.enabled=true;
+  if(mode==='population-cap')support.populationCap=5;
+  if(mode==='connection-cap')support.connectionCap=s.bonds.size;
+  if(mode==='component-cap')support.connectionCapPerComponent=s.bonds.size;
+ }
  const energy=owned(s),random=s.random.getState();handleReserveNursery(s);
  assert.equal(s.organisms.length,5,mode);assert.equal(owned(s),energy,mode);
  if(mode==='off')assert.equal(s.random.getState(),random);

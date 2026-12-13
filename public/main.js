@@ -435,7 +435,8 @@ function syncControls(snapshot) {
     if(organismHarvest?.reserveCaptureEnabled)colonyStatus.textContent+=` · banked ${(organismHarvest.storedDelivered??0).toFixed(1)}`;
     if(snapshot.bonding?.wasteBaskets?.enabled)colonyStatus.textContent+=` · rescued ${(snapshot.bonding.wasteBaskets.captured??0).toFixed(1)} to baskets`;
     const access=snapshot.bonding?.reserveAccess;
-    if(access?.fastFeedingEnabled||access?.nurseryEnabled)colonyStatus.textContent+=` · reserve fed ${(access.fed??0).toFixed(1)} · funded renewals ${access.births??0}`;
+    if(access?.fastFeedingEnabled)colonyStatus.textContent+=` · fast pantry fed ${(access.fed??0).toFixed(1)}`;
+    if(access?.nurseryEnabled)colonyStatus.textContent+=` · nursery used ${(access.nurseryFood??0).toFixed(1)} · funded renewals ${access.births??0}`;
     const pantry=snapshot.bonding?.foodPantries;
     if(morphology?.enabled && pantry?.enabled) {
       colonyStatus.textContent+=` · stocked ${pantry.stockedChambers??0}/${pantry.chambers?.length??0} · pantry ${(pantry.stored??0).toFixed(1)} · fed ${(pantry.memberDelivered??0).toFixed(1)} · bond fuel ${(pantry.bondDelivered??0).toFixed(1)}`;
