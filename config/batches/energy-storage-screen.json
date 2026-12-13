@@ -1,0 +1,12 @@
+{
+ "schemaVersion":1,"id":"energy-storage-screen-2026-12-14",
+ "question":"Correct the body-only partial-harvest capacity mismatch: admit actual own legal pouch headroom as well as body room. Unbankable remainder stays on the food tile; same yields, generation, movement, age and paid structure rules. This is a separately frozen source, not retroactively changing the body-only prototype outcomes. Same predeclared survival/population/bond guards; no learned policy, no subsidy or combined move discount.",
+ "profile":"adaptive-foraging","cycleTicks":1000,"sampleEvery":250,"horizons":[2000],
+ "seedBlocks":{"screening":[713301,713317,713333]},
+ "control":"baseline","primaryMetric":"starvationDeaths",
+ "treatments":[
+  {"id":"baseline","overrides":{}},
+  {"id":"partial","overrides":{"ecology.partialHarvesting.enabled":true}}
+ ],
+ "resources":{"maxWorkers":3,"maxJobSeconds":1200,"workerHeapMb":512}
+}

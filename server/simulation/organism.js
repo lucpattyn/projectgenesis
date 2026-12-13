@@ -114,7 +114,7 @@ export class Organism {
     return Number.isFinite(value) ? clamp(value, 0, 1.8) : null;
   }
 
-  act({ world, occupiedKeys, config, ecologyConfig, signalConfig, environmentMemoryConfig, guidedInput = null, guidedInputConfig = {}, brainExecutor, coupled, collectiveStrideMultiplier = 1, deferOrdinaryHarvest = false, harvestRestraint = null, neighborStates = [], structuralFocus = null, collectiveWorkCue = 0, collectiveWorkFields = [], courierTarget = null, memoryDirectionScores = null, energyConservation = null, stationaryOperatingMultiplier = 1 }) {
+  act({ world, occupiedKeys, config, ecologyConfig, signalConfig, environmentMemoryConfig, guidedInput = null, guidedInputConfig = {}, brainExecutor, coupled, collectiveStrideMultiplier = 1, deferOrdinaryHarvest = false, harvestRestraint = null, neighborStates = [], structuralFocus = null, collectiveWorkCue = 0, collectiveWorkFields = [], courierTarget = null, memoryDirectionScores = null, energyConservation = null, stationaryOperatingMultiplier = 1, harvestStorageRoom = 0 }) {
     let consumedEnergy = 0;
     let consumedResource = null;
     const energyFlow = { income: { food: 0, gateWork: 0 }, expenses: { movement: 0, maintenance: 0, perception: 0, bonds: 0, bondReserveMaintenance: 0, gateWork: 0, memory: 0, signals: 0, idle: 0 }, losses: { capacityOverflow: 0, deathStoredEnergy: 0 } };
@@ -304,7 +304,8 @@ export class Organism {
     const restrainedHarvest = harvestAttempt && restraintApplies && wouldOverflowHarvest;
     const partialHarvesting = Boolean(ecologyConfig.partialHarvesting?.enabled);
     const requestedFoodAmount = partialHarvesting
-      ? Math.min(availableFoodAmount, Math.max(0, energyCapacity - this.energy) / Math.max(1e-9, unitMealEnergy))
+      ? Math.min(availableFoodAmount, (Math.max(0, energyCapacity - this.energy)
+        + (Number.isFinite(harvestStorageRoom)?Math.max(0,harvestStorageRoom):0)) / Math.max(1e-9, unitMealEnergy))
       : availableFoodAmount;
     const harvestDecision = harvestAttempt ? {
       origin: currentTile.foodOrigin?.type ?? "ordinary-food",

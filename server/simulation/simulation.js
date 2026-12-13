@@ -9,7 +9,8 @@ import { shrinkAtRiskComponents } from "./adaptive-shrinking.js";
 import { updateEnergyConservation } from "./energy-conservation.js";
 import { supportFromNeighbourSurplus } from "./neighbour-support.js";
 import { shareFreshHarvest } from "./harvest-member-support.js";
-import { prepareFoodPantries, storeHarvest, loseDeadPantry, pantrySnapshot, settlePantryMaintenance } from './food-pantries.js';
+import { prepareFoodPantries, storeHarvest, loseDeadPantry, pantrySnapshot, settlePantryMaintenance, pantryStorageMembers } from './food-pantries.js';
+import {storedTotal} from './pantry-inventory.js';
 import {harvestPassingOrganisms} from './organism-harvest.js';
 import {capturePassingOverflow,captureDeathLeftovers,wasteBasketSnapshot} from './waste-baskets.js';
 import {feedFastPantries,handleReserveNursery,reserveAccessSnapshot} from './reserve-access.js';
@@ -288,6 +289,10 @@ export class Simulation {
     prepareFoodPantries(this);
     prepareLoopCirculation(this);
     feedFastPantries(this);
+    // A partial meal may fill this member's own legal pouch as well as its
+    // body. No component/global room is promised. StoreHarvest rechecks the
+    // live route before capture, so a broken chamber can only lose overflow.
+    const harvestStorageIds=this.config.ecology.partialHarvesting.enabled?pantryStorageMembers(this):null;
     const pendingLoopStarvation=[];
     occupiedBefore = new Set(this.organisms.filter((item) => item.alive).map((item) => `${item.x},${item.y}`));
     updateEnergyConservation(this);
@@ -308,6 +313,8 @@ export class Simulation {
       const result = organism.act({
         stationaryOperatingMultiplier: this.config.bond.adaptiveMorphology?.enabled && coupledIds.has(organism.id)
           ? this.config.bond.adaptiveMorphology.stationaryOperatingMultiplier : 1,
+        harvestStorageRoom:harvestStorageIds?.has(organism.id)
+          ?Math.max(0,this.config.organism.foodEnergy*this.config.bond.foodPantries.capacityMealsPerMember-storedTotal(organism)):0,
         energyConservation: organism.energyConserving ? this.config.bond.energyConservation : null,
         world: this.world,
         occupiedKeys: occupiedBefore,
