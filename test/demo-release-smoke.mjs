@@ -37,8 +37,9 @@ for(const preset of ['stable','experimental','waste-baskets','reserve-renewal','
     assert.equal(state.bonding.organismHarvest.reserveCaptureEnabled,false);
     assert.equal(state.bonding.reserveAccess.nurseryEnabled,['reserve-renewal','experience-memory'].includes(preset));
     assert.equal(state.bonding.experienceMemory.mode,preset==='experience-memory'?'learn':'off');
-    assert.equal(state.bonding.experienceMemory.inheritance,'none');
+    assert.equal(state.bonding.experienceMemory.inheritance,preset==='experience-memory'?'parent':'none');
     assert.equal(state.bonding.experienceMemory.sharing,false);
+    assert.equal(state.bonding.experienceMemory.ordinarySupportEnabled,preset==='experience-memory');
     assert.equal(state.bonding.reserveAccess.fastFeedingEnabled,false);
     assert.equal(state.bonding.reserveAccess.peerConnectionsEnabled,false);
     const first=state.bonding.loopCirculation.passes??0;let advanced=false;

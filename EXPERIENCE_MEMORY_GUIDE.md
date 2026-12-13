@@ -36,7 +36,7 @@ npm run test:release
 npm run start:memory
 ```
 
-Open `http://localhost:3002/`. This is a separate optional canvas; stable and paid-nursery comparison worlds use ports 3000 and 3001. The small status line reports lessons, applied birth choices, inherited priors and paid sharing **for the current world**; counters return to zero each cycle. Memory alone need not cause an immediately different-looking shape. The preset initially enables local learning only, with inheritance and sharing off pending evidence.
+Open `http://localhost:3002/`. This is a separate optional **research illustration**, not a promoted survival preset. It uses development seed 713317, local learning, ordinary-transfer experience and weak child inheritance; paid neighbour sharing is off because its screening tradeoffs were worse. This illustration was fixed before opening held-out outcomes, not selected as their winner. Stable and paid-nursery comparison worlds use ports 3000 and 3001. The small status line reports lessons, applied birth choices, inherited priors and paid sharing **for the current world**; counters return to zero each cycle. Memory alone need not cause an immediately different-looking shape. Its seed differs from the stable live world, so comparing those two canvases is not a matched experiment.
 
 Startup variables:
 
