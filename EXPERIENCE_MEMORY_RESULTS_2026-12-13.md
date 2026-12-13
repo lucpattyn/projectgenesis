@@ -1,6 +1,6 @@
 # Experience-memory session — evidence and handoff
 
-Status: evaluation in progress. Authorized session: 13 December 2026, 15:30:46–18:30:46 Asia/Dhaka (09:30:46–12:30:46 UTC). Hard stop at three hours. Local branch `codex/experience-memory-loop`, baseline `16e8952`; no remote push/deployment.
+Status: experiments complete; no validated useful-information survival advantage. Local branch `codex/experience-memory-loop`, baseline `16e8952`; no remote push/deployment. The authorized experiment window was 13 December 2026, 15:30:46–18:30:46 Asia/Dhaka. The session was interrupted before the final handoff; documentation and runtime recovery were completed on resumption, outside that window. No further policy tuning or survival experiments were added after validation.
 
 ## Scope
 
@@ -24,13 +24,13 @@ Frozen source `1581f6e`, source hash `f0c40aba0d8b77dc5ba63d99826caefb3ef56763cb
 | 713317 | 1,251 / 182,432 / 103 | 1,178 / 187,211 / 119 | 0 / 22 |
 | 713333 | 1,081 / 228,664 / 283 | 1,074 / 225,788 / 282 | 1 / 27 |
 
-Learning equalled observation-only physically on every seed, and did not earn promotion. Observation fees changed trajectories relative to off; tiny fees are not ecologically inert. Feedback was sparse, and the later actuator audit identified proposals that could be ignored. These records are diagnostic, not evidence that a fully actuated memory policy improves survival. [Complete raw archive](research-results/experience-memory-local-screen-2026-12-13/STATUS.md).
+Learning matched observation-only on the reported ecological metrics on every seed, and did not earn promotion. Observation fees changed trajectories relative to off; tiny fees are not ecologically inert. Feedback was sparse, and the later actuator audit identified proposals that could be ignored. These records are diagnostic, not evidence that a fully actuated memory policy improves survival. [Complete raw archive](research-results/experience-memory-local-screen-2026-12-13/STATUS.md).
 
 ## Ordinary-transfer prototype — retired, incomplete
 
 Source `a979c73`, source hash `a103d8cc7cc480c893ae2a433335a209e2a184eec4142fcec873e0b5c3d6fb3b`. Ordinary configured body-flow quanta provided early real experiences. Four seed-713301 records completed; 20 planned jobs have no completed outcome. The two in-flight inheritance jobs were stopped for the wiring defect without reading their outcomes.
 
-Observe/learn/permuted each had longest lineage 684, 209,901 bond-ticks, 322 hunger deaths and 1,121 completed lessons; learn/permuted proposed 21/22 altered plans but remained physically identical to observation-only. Ordinary renewal independently chose its own anchor. That is why proposal counts were not treated as enacted decisions. The predictor also did not beat the cheap mean on this seed; more observations alone are not enough.
+Observe/learn/permuted each had longest lineage 684, 209,901 bond-ticks, 322 hunger deaths and 1,121 completed lessons; learn/permuted proposed 21/22 altered plans but matched observation-only on these reported ecological metrics. Ordinary renewal independently chose its own anchor. That is why proposal counts were not treated as enacted decisions. The predictor also did not beat the cheap mean on this seed; more observations alone are not enough.
 
 The archive retains completed records, original metadata and its stale partial summary, explicitly labelled. Do not impute missing outcomes or combine this source with corrected trials. [Prototype status](research-results/experience-memory-ordinary-prototype-2026-12-13/STATUS.md).
 
@@ -62,9 +62,23 @@ Inheritance passed 987 weak priors; sharing-only sent 585 paid exchanges. These 
 
 Automatic preregistered selection (`scripts/select-experience-candidate.mjs`) selected **basic learn, diagnostic only**. No candidate cleared every primary/paired-loss/bond-time/hunger guard. Shared and combined layers regressed substantially. No stable/default promotion is justified from this screen.
 
-## Held-out checks — running, no retuning
+## Held-out checks — complete, no promotion
 
-Manifest `config/batches/experience-memory-heldout.json`: 983451 / 983477 / 983499, seven arms, 2,000 ticks, 21 planned runs launched at 11:18 UTC. Off/observe/learn/permuted/random are core controls; inherited/scrambled test the separately declared secondary longevity/bond-mass question. This secondary contrast was declared before opening any held-out results. No failing main candidate is replaced by a validation winner. All earlier reserved seed sets remain unopened. The frozen mechanism is not retuned; a surviving child at 50 ticks is not automatically a continuously bonded child.
+Manifest `config/batches/experience-memory-heldout.json`: 983451 / 983477 / 983499, seven arms, 2,000 ticks, **21/21 completed, zero failures/missing**. Same frozen engine/hash as the final screen. Inherited/scrambled are the secondary contrast declared before opening validation; no validation winner replaces the failed main selection. All earlier reserved seed sets remain unopened. [Audited raw records](research-results/experience-memory-heldout-2026-12-13/STATUS.md).
+
+| Arm | Longest structural lineage, seed order above | Total bond-ticks | Pooled hunger deaths / 1,000 organism-ticks | Changed paid births / alive at 50 |
+|---|---|---:|---:|---:|
+| Off | 898 / 1,047 / 842 | 431,940 | 1.3305 | 0 / 0 |
+| Observe | 730 / 818 / 843 | 564,075 | 1.4963 | 0 / 0 |
+| Learn | 730 / 1,020 / 843 | 499,081 | 1.3049 | 3 / 3 |
+| Permuted | 730 / 1,020 / 843 | 499,877 | 1.2896 | 3 / 3 |
+| Random | 775 / 998 / 843 | 506,323 | 1.2034 | 4 / 4 |
+| Inherited | 730 / 912 / 956 | 495,038 | 1.2809 | 6 / 6 |
+| Scrambled prior | 730 / 912 / 956 | 495,038 | 1.2809 | 5 / 5 |
+
+Local learning's longest-lineage results exactly matched permuted feedback on all three fresh seeds. Aligned and scrambled inheritance matched the reported ecological metrics on all three, despite different internal priors and enacted-choice counts. This is **not evidence that retained useful information improved survival**. Inheritance increased mean longest lineage 8.7% versus observe, but reduced bond-time 12.2%, and scrambled priors did the same. Basic learn also failed the bond-time and paired-win guards. No candidate earns promotion; stable/default memory remains off. Sample size is exploratory, not a proof that every possible memory approach fails.
+
+All changed-birth follow-ups resolved without death/censoring/pending in these records. Being alive at 50 ticks does not establish continuous bonding or useful resource delivery. No source retuning followed these results.
 
 ## Longer stability soak — complete, not comparative benefit
 
@@ -82,9 +96,11 @@ Later recipe evolution can change environmental budgets, and natural cycles stil
 - Active memory/inheritance/sharing trajectories match at speed 1/visual versus speed 50/headless over a cycle transition: bodies, brains, food/seed ledgers, all private RNGs and controller state.
 - Release suite passes, including conservation/routing, paid circulation/renewal, occupancy, speed parity and five clean demo startups.
 - Consolidation/checkpoint/viewer/persistent-server, batch runner, paid messaging, resource-policy and reserve-access tests pass.
-- Archived 12 + 4 + 4 + 27 + 1 completed records pass canonical record, outcome, manifest and source-identity audits. Both retired prototypes retain explicit missing/interrupted work. No old raw outcomes were edited.
+- Archived 12 + 4 + 4 + 27 + 21 + 1 completed records pass canonical record, outcome, manifest and source-identity audits. Both retired prototypes retain explicit missing/interrupted work. No old raw outcomes were edited.
 
-The stable port-3000 and paid-nursery port-3001 worlds were temporarily paused, not reset, to release CPU. Their states must be resumed at handoff. Optional memory canvas uses port 3002; final preset and startup status will be recorded after evaluation. User-owned research JSON and unrelated handoff files remain untouched. No remote push is authorized.
+The stable port-3000 and paid-nursery port-3001 worlds were temporarily paused, not reset, to release CPU. On later resumption all three old server processes were no longer listening, so those in-process worlds could not simply be resumed. The optional port-3002 research server was restarted cold with the same declared preset; this is not continuation of its earlier tick-584 world. User-owned research JSON and unrelated handoff files remain untouched. No remote push is authorized.
+
+An additional real server test passes: trained active memory, pending feedback, inventories, organisms/bonds and saved settings survive a graceful checkpoint/restart; the restored settings override conflicting startup variables and delayed feedback continues. This is correctness evidence, not another survival experiment.
 
 ## Reproduction / audit
 
@@ -103,3 +119,15 @@ node scripts/select-experience-candidate.mjs research-results/experience-memory-
 Results are small exploratory seed comparisons, not proof of intelligence, image understanding, indefinite survival or hardware energy savings. Structural lifetimes can be horizon-censored; deaths exclude cycle removals. Longer normal-evolution soaks change later environmental recipes and are not equal-input causal comparisons. CPU is computation cost, not watts.
 
 The learner is an authored, optional acquired-state mechanism with four observable inputs/coefficients, a declared delayed viability proxy, fees and bounded decision bias. It is not a new evolved prime capability, does not yet gate its acquired-state ability through a separate genome factor, and does not learn semantic shape labels or image meanings. Its learned weights are not pretrained; nevertheless, the learning rule, inputs, costs and permitted actions are designed. The delayed partner-health proxy is not direct evidence that an offspring attachment or resource route improved collective survival. Reviewing that credit-assignment gap is more important than simply adding more memory fields or increasing its influence.
+
+## Recommended next bounded experiment (not implemented today)
+
+1. Keep the stable/default memory layer off and preserve the frozen controls/negative prototypes. Do not re-enable the sharing variant on the strength of its exchange counter.
+2. Audit the action-to-benefit chain: how often do proposed sites become paid seeds, those seeds become active bonds, and those bonds actually deliver useful resources? Current changed-birth survival is not a bond-establishment or rescue measure; enacted decisions were rare despite many feedbacks.
+3. Prefer a frequent, explicit work task for the next learning target: choose a local food/cargo route and receive a paid, physically local acknowledgement that energy reached a genuinely needy member before its buffer ran out. Use real inventory, bandwidth, costs and deadlines; no bonus reward energy or omniscient future labels. Existing pantry/messaging physics provide a foundation.
+4. Compare learned routing with a cheap mean/fixed heuristic, random choice, mismatched content and charged observation-only controls. Inspect prequential predictive value, context reversal and quality of inherited/shared priors before paying to spread them. Hearsay must not acquire first-hand authority automatically.
+5. Revisit genetically generated eligibility for acquired memory/teaching before treating this universal optional scaffold as part of the prime-generative model. Keep that a separate hypothesis from whether a particular online predictor helps.
+6. Predeclare task utility (timely useful delivery per total energy/computation), hunger exposure and organizational continuity. Inspect component sizes and ambiguous merges/splits too: lower graph density can make a conservative lineage ID persist longer without more useful work. Do not relax today's bond-time guard retroactively or equate the longest lineage with intelligence.
+7. Use fresh matched seeds and an explicit sample/stopping budget; promotion requires independent content-qualified results, not the most attractive development canvas. A broader seed study is preferable to adding more ad hoc survival subsidies.
+
+Questions for Astra: Is delayed partner viability too weak a proxy for the desired collective function? What locally observable outcome should earn retention and teaching priority? Can frequent delivery decisions make learned information useful without sacrificing the original sparse, paid ecology? How should genomic capability and acquired cultural state compose?
