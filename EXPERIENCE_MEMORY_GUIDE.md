@@ -18,6 +18,8 @@ Optional sharing happens only during an actual substantial direct food/support t
 
 These are deliberately authored learning capabilities. Whether the learned preferences **help** is a separate controlled question. Showing that numbers transfer is not proof that a species has learned to survive.
 
+This prototype is an additional optional acquired-state layer, not a newly evolved prime generator. It does not require a special shape or encode coefficients in the genome, and it is not yet restricted by a separate genetically generated memory/teaching capability. Existing genomic capabilities still govern the underlying reproduction/coupling actions. Treat that separation as a design limitation to review before integrating this permanently into the prime-generative philosophy. Calling the parameters inherited refers to weak acquired priors, not a new arithmetic mutation rule.
+
 ## Accounting and boundaries
 
 - Episode admission/update costs 0.01 energy, prepaid; inheritance costs a fraction of that; a sharing packet costs 0.01. Fees are explicit body-energy debits and `energyEconomics.expenses.memory` entries. They cannot use a free component wallet.
@@ -50,6 +52,8 @@ Startup variables:
 `observe` pays/learns without influencing choices. `permuted`, `random` and `scrambled` are research controls, not recommended world behaviours. Random choice uses the same bounded confidence-limited opportunity but ignores the learned value ranking; it is not claimed to have identical switching frequency or later traffic. Existing checkpoint settings take precedence over startup presets; checkpoint compatibility is strict, so do not load an old-code checkpoint by bypassing its fingerprint.
 
 The ordinary-support revision also records full configured normal body-transfer quanta, rather than waiting for emergency/pantry transfers. It creates no extra exchange. Its smaller meals bear a larger recording-cost penalty. It is a separate research switch; do not assume more recorded lessons means better survival.
+
+The live page's **integrated delayed-cue task** and saved **Evolution Lab** panels show older, different experiments. Their saved accuracy or memory-write/read scores are not this experiment's results. For this learner use the small `experimental memory` caption and the source-pinned results report. The memory lives in the server process and can cross natural cycles through carried members/children; server restarts are cold unless the existing explicit checkpoint feature is configured. Never bypass checkpoint compatibility checks to reuse an older code fingerprint.
 
 Reproduce the initial local screen from its pinned code revision, not a later edited checkout:
 
