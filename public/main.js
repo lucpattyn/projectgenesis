@@ -432,6 +432,10 @@ function syncControls(snapshot) {
     if(messaging&&messaging.mode!=='reference')colonyStatus.textContent+=` · comm ${messaging.mode}: ${messaging.sent??0} hops · used ${(messaging.usefulConsumed??0).toFixed(1)} · cost ${(messaging.communicationCost??0).toFixed(2)}`;
     if(circulation?.enabled)colonyStatus.textContent+=` · fast loops ${circulation.compartments?.length??0} · circulated ${(circulation.delivered??0).toFixed(1)}`;
     if(organismHarvest?.enabled)colonyStatus.textContent+=` · harvested ${(organismHarvest.delivered??0).toFixed(1)} energy / ${organismHarvest.contacts??0} contacts`;
+    if(organismHarvest?.reserveCaptureEnabled)colonyStatus.textContent+=` · banked ${(organismHarvest.storedDelivered??0).toFixed(1)}`;
+    if(snapshot.bonding?.wasteBaskets?.enabled)colonyStatus.textContent+=` · rescued ${(snapshot.bonding.wasteBaskets.captured??0).toFixed(1)} to baskets`;
+    const access=snapshot.bonding?.reserveAccess;
+    if(access?.fastFeedingEnabled||access?.nurseryEnabled)colonyStatus.textContent+=` · reserve fed ${(access.fed??0).toFixed(1)} · funded renewals ${access.births??0}`;
     const pantry=snapshot.bonding?.foodPantries;
     if(morphology?.enabled && pantry?.enabled) {
       colonyStatus.textContent+=` · stocked ${pantry.stockedChambers??0}/${pantry.chambers?.length??0} · pantry ${(pantry.stored??0).toFixed(1)} · fed ${(pantry.memberDelivered??0).toFixed(1)} · bond fuel ${(pantry.bondDelivered??0).toFixed(1)}`;

@@ -420,6 +420,7 @@ export const BASE_CONFIG = {
     resourcePolicy: {
       mode:'off',minimum:0,maximum:0.3,mutationRate:0.1,mutationStep:0.03
     },
+    reserveAccess:{fastFeedingEnabled:false,nurseryEnabled:false},
     localMessaging: {
       mode: 'reference',
       hopCost: 0.01,
@@ -469,6 +470,8 @@ export const BASE_CONFIG = {
     },
     organismHarvest: {
       enabled: false,
+      reserveCaptureEnabled: false,
+      wasteCaptureEnabled: false,
       maximumWithdrawalPerComponentPerTick: 4,
       captureCost: 0.1,
       efficiency: 0.8

@@ -11,6 +11,8 @@ import { supportFromNeighbourSurplus } from "./neighbour-support.js";
 import { shareFreshHarvest } from "./harvest-member-support.js";
 import { prepareFoodPantries, storeHarvest, loseDeadPantry, pantrySnapshot, settlePantryMaintenance } from './food-pantries.js';
 import {harvestPassingOrganisms} from './organism-harvest.js';
+import {capturePassingOverflow,captureDeathLeftovers,wasteBasketSnapshot} from './waste-baskets.js';
+import {feedFastPantries,handleReserveNursery,reserveAccessSnapshot} from './reserve-access.js';
 import {reproductionRunway,recordRunwayBirth} from './reproduction-runway.js';
 import {resetLocalMessaging,messageSnapshot} from './local-messaging.js';
 import {inheritResourcePolicy,resetResourcePolicies,resourcePolicySnapshot} from './resource-policy.js';
@@ -283,6 +285,7 @@ export class Simulation {
     prepareAdaptiveMorphology(this);
     prepareFoodPantries(this);
     prepareLoopCirculation(this);
+    feedFastPantries(this);
     const pendingLoopStarvation=[];
     occupiedBefore = new Set(this.organisms.filter((item) => item.alive).map((item) => `${item.x},${item.y}`));
     updateEnergyConservation(this);
@@ -331,6 +334,7 @@ export class Simulation {
 
       organism.lastConsumedEnergy = result.consumedEnergy ?? 0;
       storeHarvest(this,organism,result);
+      capturePassingOverflow(this,organism,result);
       organism.lastOperatingExpense=Object.values(result.energyFlow.expenses).reduce((sum,value)=>sum+value,0);
       applyMorphologyEnvironment(this, organism);
       let structuralAllocation = 0;
@@ -430,6 +434,7 @@ export class Simulation {
     // Settle existing commitments before spending surplus on a new generation.
     this.fundExistingBondReserves();
     this.handleReproduction();
+    handleReserveNursery(this);
     this.handleAutonomousFacetBudding();
     this.handleTopologyProactiveReproduction();
     shrinkAtRiskComponents(this);
@@ -1267,6 +1272,7 @@ export class Simulation {
   removeDeadOrganisms() {
     const deadOrganisms = this.organisms.filter((organism) => !organism.alive);
     for (const organism of deadOrganisms) {
+      captureDeathLeftovers(this,organism);
       loseDeadPantry(this,organism);
       const storedEnergy = Math.max(0, organism.energy);
       const residueEnergy = this.config.chemistry.deathResidueEnabled
@@ -1734,6 +1740,8 @@ export class Simulation {
     this.loopCirculationStats=null;this.loopCirculationPlan=[];this.loopCirculationMembers=new Set();
     this.loopCirculationLast=[];this.loopCirculationAppliedTick=null;this.loopClosureContext=null;
     this.organismHarvestStats = null;
+    this.wasteBasketStats=null;this.wasteBasketBudget=null;
+    this.reserveAccessStats=null;this.reserveNurseryCohort=[];
     this.organismHarvestTick = null;
     this.pantryTopologyCache=null;
     this.pantryStats=null;
@@ -4943,6 +4951,8 @@ export class Simulation {
         ...this.config.bond,
         localMessaging:{...this.config.bond.localMessaging,...messageSnapshot(this)},
         resourcePolicy:resourcePolicySnapshot(this),
+        wasteBaskets:wasteBasketSnapshot(this),
+        reserveAccess:reserveAccessSnapshot(this),
         reproductionRunway:{...this.config.bond.reproductionRunway,denied:this.reproductionRunwayDenied??0},
         loopCirculation:{...this.config.bond.loopCirculation,...this.loopCirculationStats,compartments:this.loopCirculationLast??[]},
         organismHarvest: {...this.config.bond.organismHarvest, ...this.organismHarvestStats,

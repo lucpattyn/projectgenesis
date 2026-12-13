@@ -1,0 +1,14 @@
+{
+ "schemaVersion":1,"id":"paid-reserve-access-and-renewal-2026-12-13",
+ "question":"Do urgent food redemption inside paid loops and pantry-funded local renewal improve persistence separately and together? No extra income, reduced ageing or basket harvesting.",
+ "profile":"adaptive-foraging","cycleTicks":1000,"sampleEvery":250,"horizons":[1200],
+ "seedBlocks":{"screening":[160104,160121,160138],"validation":[782113,982451]},
+ "control":"off","primaryMetric":"bondTicks",
+ "treatments":[
+  {"id":"off","overrides":{}},
+  {"id":"feeding","overrides":{"bond.reserveAccess.fastFeedingEnabled":true}},
+  {"id":"nursery","overrides":{"bond.reserveAccess.nurseryEnabled":true}},
+  {"id":"both","overrides":{"bond.reserveAccess.fastFeedingEnabled":true,"bond.reserveAccess.nurseryEnabled":true}}
+ ],
+ "resources":{"maxWorkers":2,"maxJobSeconds":1200,"workerHeapMb":512}
+}

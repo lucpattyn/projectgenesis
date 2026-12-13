@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server/index.js",
     "start:demo": "node --env-file=config/demo-stable.env server/index.js",
+    "start:baskets": "node --env-file=config/demo-waste-baskets.env server/index.js",
     "start:demo:experimental": "node --env-file=config/demo-experimental.env server/index.js",
     "start:persistent": "node --env-file=config/demo-persistent.env server/index.js",
     "start:messaging": "node --env-file=config/demo-messaging.env server/index.js",
@@ -14,6 +15,9 @@
     "test:messaging": "node test/local-messaging.mjs && node test/messaging-integration.mjs",
     "test:resource-policy": "node test/resource-policy.mjs",
     "test:factorial": "node test/factorial-analysis.mjs",
+    "test:contact-reserves": "node test/contact-reserves.mjs",
+    "test:waste-baskets": "node test/waste-baskets.mjs",
+    "test:reserve-access": "node test/reserve-access.mjs",
     "batch": "node scripts/run-batch.mjs",
     "test:release": "npm run check && npm test && node test/aligned-budgets.mjs && node test/food-pantries.mjs && node test/pantry-routing.mjs && node test/renderer-pantry-markers.mjs && node test/renderer-organism-harvest.mjs && node test/renderer-heatmap.mjs && node test/morphology-speed-parity.mjs && node test/morphology-occupancy.mjs && node test/resource-patches.mjs && node test/demo-release-smoke.mjs",
     "dev": "node server/index.js",

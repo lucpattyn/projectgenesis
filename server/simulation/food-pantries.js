@@ -64,7 +64,7 @@ export function closedLoops(sim) {
 }
 
 
-function pantryNetwork(sim) {
+export function pantryNetwork(sim) {
  const members=new Map(sim.organisms.filter(member=>member.alive).map(member=>[member.id,member]));
  const neighbors=new Map([...members.keys()].map(id=>[id,[]]));
  const edges=[];
@@ -81,6 +81,12 @@ function pantryNetwork(sim) {
   distance.set(next.id,distance.get(queue[i])+1);queue.push(next.id);
  }
  return {members,neighbors,edges,distance};
+}
+
+// Only real live paths to existing storage qualify; no remote/shared wallet.
+export function pantryStorageMembers(sim) {
+ return pantriesEnabled(sim)&&sim.config.bond.foodPantries.adaptiveReuseEnabled
+  ?new Set(pantryNetwork(sim).distance.keys()):new Set();
 }
 
 

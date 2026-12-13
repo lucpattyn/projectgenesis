@@ -1,0 +1,12 @@
+{
+ "schemaVersion":1,"id":"waste-baskets-2026-12-13",
+ "question":"Can existing storage catch actual overflow/death leftovers rather than draining live surplus? Small development screen, not a universal survival claim.",
+ "profile":"adaptive-foraging","cycleTicks":1000,"sampleEvery":250,"horizons":[1200],
+ "seedBlocks":{"screening":[160104,160121,160138],"validation":[782113,982451]},
+ "control":"off","primaryMetric":"bondTicks",
+ "treatments":[
+  {"id":"off","overrides":{"bond.organismHarvest.reserveCaptureEnabled":false,"bond.organismHarvest.wasteCaptureEnabled":false}},
+  {"id":"baskets","overrides":{"bond.organismHarvest.reserveCaptureEnabled":false,"bond.organismHarvest.wasteCaptureEnabled":true}}
+ ],
+ "resources":{"maxWorkers":2,"maxJobSeconds":1200,"workerHeapMb":512}
+}

@@ -27,6 +27,10 @@ if(adaptiveEnabled) {
   if(process.env.GENESIS_RESOURCE_PATCHES!==undefined)simulation.config.bond.adaptiveMorphology.resourcePatchesEnabled=process.env.GENESIS_RESOURCE_PATCHES==='1';
   if(process.env.GENESIS_ALIGNED_BUDGETS!==undefined)simulation.config.bond.adaptiveMorphology.alignedBudgetsEnabled=process.env.GENESIS_ALIGNED_BUDGETS==='1';
   simulation.config.bond.organismHarvest.enabled=process.env.GENESIS_ORGANISM_HARVEST==='1';
+  simulation.config.bond.organismHarvest.reserveCaptureEnabled=process.env.GENESIS_CONTACT_RESERVES==='1';
+  simulation.config.bond.organismHarvest.wasteCaptureEnabled=process.env.GENESIS_WASTE_BASKETS==='1';
+  simulation.config.bond.reserveAccess.fastFeedingEnabled=process.env.GENESIS_FAST_PANTRY==='1';
+  simulation.config.bond.reserveAccess.nurseryEnabled=process.env.GENESIS_RESERVE_NURSERY==='1';
   simulation.config.bond.loopCirculation.enabled=process.env.GENESIS_LOOP_CIRCULATION==='1';
   simulation.config.bond.loopCirculation.closureEnabled=process.env.GENESIS_LOOP_CLOSURE==='1';
   simulation.config.bond.reproductionRunway.enabled=process.env.GENESIS_REPRODUCTION_RUNWAY==='1';

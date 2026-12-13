@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import {Simulation} from '../server/simulation/simulation.js';
+import {prepareLoopCirculation} from '../server/simulation/loop-circulation.js';
+import {feedFastPantries,handleReserveNursery,reserveAccessSnapshot} from '../server/simulation/reserve-access.js';
+const fixture=()=>{
+ const s=new Simulation();s.stop();s.headlessObservationMode=true;
+ Object.assign(s.config.bond.adaptiveMorphology,{enabled:true,alignedBudgetsEnabled:true,renewalEnabled:true});
+ Object.assign(s.config.bond.foodPantries,{enabled:true,adaptiveReuseEnabled:true,reliableReservesEnabled:true});
+ s.config.bond.loopCirculation.enabled=true;
+ Object.assign(s.config.bond.reserveAccess,{fastFeedingEnabled:true,nurseryEnabled:true});
+ s.organisms=s.organisms.slice(0,5);s.bonds.clear();
+ const [a,b,c,d,remote]=s.organisms;
+ for(const [m,x,y] of [[a,10,10],[b,12,10],[c,12,12],[d,10,12],[remote,40,40]])Object.assign(m,{x,y,energy:70,
+  lastOperatingExpense:2,age:20,foodPantry:{GREEN:0,BLUE:0,RED:0},brainExecution:{effectors:{bind:0,reproduce:0}}});
+ for(const [x,y] of [[a,b],[b,c],[c,d],[d,a]])s.bonds.set(s.bondKey(x.id,y.id),{firstId:x.id,secondId:y.id,reserve:3,strength:1});
+ prepareLoopCirculation(s);assert.equal(s.loopCirculationPlan.length,1);
+ return {s,a,b,c,d,remote};
+};
+const owned=s=>s.organisms.reduce((v,m)=>v+m.energy+Object.values(m.foodPantry??{}).reduce((a,b)=>a+b,0),0)
+ +[...s.bonds.values()].reduce((v,e)=>v+e.reserve,0);
+let {s,a,b,c,d,remote}=fixture();a.energy=.1;c.foodPantry.BLUE=10;remote.foodPantry.BLUE=20;
+let before=owned(s);feedFastPantries(s);
+assert.ok(a.energy>3.99,'opposite member can receive its operating needs in one paid-compartment tick');
+assert.equal(remote.foodPantry.BLUE,20);assert.ok(c.foodPantry.BLUE<10);
+assert.ok(Math.abs(before-owned(s)-(s.energyEconomics.losses.pantryTransfer??0))<1e-8);
+const after=owned(s);feedFastPantries(s);assert.equal(owned(s),after,'no repeated overfeeding');
+({s,a,b,c,d,remote}=fixture());a.age=Math.ceil(s.config.organism.maxAge*.6);a.energy=90;
+for(const m of [a,b,c,d])m.foodPantry.BLUE=40;
+s.getReproductionOpportunity=()=>({opportunity:1});const age=a.age,oldId=a.id;
+before=owned(s);handleReserveNursery(s);
+assert.equal(s.reserveAccessStats.births,1);assert.equal(s.organisms.length,6);assert.equal(a.age,age);assert.equal(a.id,oldId);
+const child=s.organisms.at(-1);assert.equal(child.age,0);assert.equal(child.parentId,a.id);assert.notEqual(child.id,a.id);
+assert.equal(child.generation,a.generation+1);assert.ok(a.energy>=s.getBondFundingFloor(a));
+assert.ok(child.energy>=s.getBondFundingFloor(a));assert.ok(s.areAdjacent(a,child));
+assert.ok(s.reserveAccessStats.nurseryFood>0);
+assert.ok(Math.abs(before-owned(s)-(s.energyEconomics.losses.pantryTransfer??0))<1e-8,'parent/child/real seed reserves conserve energy');
+assert.equal([...s.bonds.values()].filter(e=>e.firstId===child.id||e.secondId===child.id).length,2);
+const births=s.births;handleReserveNursery(s);assert.equal(s.births,births,'one funded replacement per old parent');
+assert.ok(s.organisms.every(m=>(m.foodPantry?.BLUE??0)>=0));
+for(const mode of ['off','unpaid','broken','poor','young','blocked','population']){
+ ({s,a,b,c,d,remote}=fixture());a.age=Math.ceil(s.config.organism.maxAge*.6);a.energy=90;
+ for(const m of [a,b,c,d])m.foodPantry.BLUE=40;
+ s.getReproductionOpportunity=()=>({opportunity:mode==='population'?0:1});
+ if(mode==='off')s.config.bond.reserveAccess.nurseryEnabled=false;
+ if(mode==='unpaid')for(const edge of s.bonds.values())edge.reserve=0;
+ if(mode==='broken')s.bonds.delete(s.bondKey(a.id,b.id));
+ if(mode==='poor')for(const m of [a,b,c,d])m.foodPantry.BLUE=0;
+ if(mode==='young')a.age=0;
+ if(mode==='blocked')s.world.isWalkable=()=>false;
+ const energy=owned(s),random=s.random.getState();handleReserveNursery(s);
+ assert.equal(s.organisms.length,5,mode);assert.equal(owned(s),energy,mode);
+ if(mode==='off')assert.equal(s.random.getState(),random);
+}
+({s,a,b,c,d,remote}=fixture());s.config.bond.reserveAccess.fastFeedingEnabled=false;
+const snapshot=s.reserveAccessStats;reserveAccessSnapshot(s);assert.equal(s.reserveAccessStats,snapshot,'snapshot is read-only');
+console.log('Reserve access: funded-loop urgent meals, per-hop losses/ownership, no remote food, paid local birth/seeds, no rejuvenation/duplication, bounded replacement and off/unpaid/site/age/budget controls passed.');
+process.exit(0);

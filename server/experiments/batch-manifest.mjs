@@ -7,8 +7,9 @@ export function canonical(value) {
 }
 export const digest=value=>createHash('sha256').update(canonical(value)).digest('hex');
 const booleanPaths=['bond.foodPantries.enabled','bond.foodPantries.adaptiveReuseEnabled','bond.foodPantries.reliableReservesEnabled',
- 'bond.organismHarvest.enabled','bond.loopCirculation.enabled','bond.loopCirculation.closureEnabled','bond.reproductionRunway.enabled',
- 'bond.adaptiveMorphology.learningEnabled','bond.adaptiveMorphology.renewalEnabled'];
+ 'bond.organismHarvest.enabled','bond.organismHarvest.reserveCaptureEnabled','bond.organismHarvest.wasteCaptureEnabled','bond.loopCirculation.enabled','bond.loopCirculation.closureEnabled','bond.reproductionRunway.enabled',
+ 'bond.adaptiveMorphology.learningEnabled','bond.adaptiveMorphology.renewalEnabled',
+ 'bond.reserveAccess.fastFeedingEnabled','bond.reserveAccess.nurseryEnabled'];
 const numericPaths={'bond.reproductionRunway.horizonTicks':[1,500],
  'bond.foodPantries.savingsFraction':[0,1],'bond.loopCirculation.efficiency':[0.01,1]};
 const enumPaths={'bond.localMessaging.mode':['reference','local-only','real','shuffled'],

@@ -29,10 +29,12 @@ export function runJob(job,{onFinal}={}) {
     validateResourcePolicy(sim);prepareResourcePolicies(sim);
     const initialPolicies=resourcePolicySnapshot(sim);
     const initialConfig=structuredClone(sim.config),rows=[],cycles=[];
+    const nurserySeen=new Set(),nurseryPending=[];
     const metrics={bondTicks:0,totalDeaths:0,deathsByCause:{},starvationDeaths:0,ageDeaths:0,births:0,pantryFed:0,pantryBondFuel:0,
       operatingExpense:0,energyLoss:0,maxPantryResidual:0,maxCirculationResidual:0,maxCargoResidual:0,
       messagesSent:0,communicationCost:0,cargoCommitted:0,messageArrived:0,messageUseful:0,messageFulfilled:0,
-      policyBirthInheritances:0,policyCycleInheritances:0,policyMutations:0};
+      policyBirthInheritances:0,policyCycleInheritances:0,policyMutations:0,contactBanked:0,reserveContacts:0,wasteCaptured:0,wasteCaptureCost:0,
+      organismTicks:0,fastPantryFed:0,nurseryFood:0,nurseryBirths:0,nurserySurvived50:0,nurseryDiedBefore50:0,nurseryCensored:0};
     let opening=pantrySnapshot(sim).stored??0,peakHeap=process.memoryUsage().heapUsed;
     function check() {
       const p=pantrySnapshot(sim),c=sim.loopCirculationStats;
@@ -51,9 +53,17 @@ export function runJob(job,{onFinal}={}) {
     }
     observer.observe(sim,0,closedLoops(sim));
     for(let elapsed=1;elapsed<=job.ticks;elapsed++) {
-      const before={deaths:{...deaths(sim)},deathCount:sim.deaths,births:sim.births,pantry:{...sim.pantryStats},message:messageSnapshot(sim),policy:resourcePolicySnapshot(sim),
+      const before={deaths:{...deaths(sim)},deathCount:sim.deaths,births:sim.births,pantry:{...sim.pantryStats},message:messageSnapshot(sim),policy:resourcePolicySnapshot(sim),harvest:{...sim.organismHarvestStats},waste:{...sim.wasteBasketStats},access:{...sim.reserveAccessStats},
         expenses:sum(sim.energyEconomics.expenses),loss:sum(sim.energyEconomics.losses),alive:observer.alive(sim)};
       sim.step();observer.noteDeaths(before.alive,observer.alive(sim));
+      metrics.organismTicks+=before.alive.size;
+      for(const child of sim.organisms)if(child.reserveNurseryBornTick!==undefined&&!nurserySeen.has(child)){
+        nurserySeen.add(child);nurseryPending.push(child);
+      }
+      for(let i=nurseryPending.length-1;i>=0;i--){const child=nurseryPending[i];
+        const outcome=!child.alive?'nurseryDiedBefore50':!sim.organisms.includes(child)?'nurseryCensored':child.age>=50?'nurserySurvived50':null;
+        if(outcome){metrics[outcome]++;nurseryPending.splice(i,1);}
+      }
       assert.ok(sim.organisms.every(m=>Number.isFinite(m.energy)&&m.energy>=0),'Invalid organism energy');
       const p=sim.pantryStats??{};
       metrics.bondTicks+=sim.bonds.size;
@@ -72,6 +82,13 @@ export function runJob(job,{onFinal}={}) {
       const genes=resourcePolicySnapshot(sim);
       metrics.policyBirthInheritances+=(genes.inherited??0)-(before.policy.inherited??0);
       metrics.policyMutations+=(genes.mutations??0)-(before.policy.mutations??0);
+      metrics.contactBanked+=(sim.organismHarvestStats?.storedDelivered??0)-(before.harvest.storedDelivered??0);
+      metrics.reserveContacts+=(sim.organismHarvestStats?.reserveContacts??0)-(before.harvest.reserveContacts??0);
+      metrics.wasteCaptured+=(sim.wasteBasketStats?.captured??0)-(before.waste.captured??0);
+      metrics.wasteCaptureCost+=(sim.wasteBasketStats?.captureCost??0)-(before.waste.captureCost??0);
+      metrics.fastPantryFed+=(sim.reserveAccessStats?.fed??0)-(before.access.fed??0);
+      metrics.nurseryFood+=(sim.reserveAccessStats?.nurseryFood??0)-(before.access.nurseryFood??0);
+      metrics.nurseryBirths+=(sim.reserveAccessStats?.births??0)-(before.access.births??0);
       observer.observe(sim,elapsed,closedLoops(sim));
       if(elapsed%job.sampleEvery===0||sim.simulationTicks===job.cycleTicks||elapsed===job.ticks) {
         check();peakHeap=Math.max(peakHeap,process.memoryUsage().heapUsed);
@@ -97,7 +114,8 @@ export function runJob(job,{onFinal}={}) {
     check();
     const outcome={...metrics,...observer.summary(),finalPopulation:sim.organisms.length,finalBonds:sim.bonds.size,
       finalCycle:controller.cycle,finalTick:sim.simulationTicks,initialConfig,finalConfig:structuredClone(sim.config),
-      rows,cycles,initialPolicies,finalPolicies:resourcePolicySnapshot(sim),finalMessages:messageSnapshot(sim),finalStateDigest:stateHash(sim,controller)};
+      rows,cycles,initialPolicies,finalPolicies:resourcePolicySnapshot(sim),finalMessages:messageSnapshot(sim),finalPantry:pantrySnapshot(sim),finalHarvest:{...sim.organismHarvestStats},finalWaste:{...sim.wasteBasketStats},finalReserveAccess:{...sim.reserveAccessStats},
+      nurseryPendingAtHorizon:nurseryPending.length,hungerPer1000:metrics.starvationDeaths/Math.max(1,metrics.organismTicks)*1000,finalStateDigest:stateHash(sim,controller)};
     const cpu=cpuStart?process.threadCpuUsage(cpuStart):null;
     onFinal?.(sim,controller); // Optional in-process verification hook; no worker message can supply code.
     return {outcome,outcomeDigest:digest(outcome),cost:{wallMs:performance.now()-started,
