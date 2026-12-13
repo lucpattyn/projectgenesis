@@ -34,7 +34,8 @@ export function runJob(job,{onFinal}={}) {
     const initialPolicies=resourcePolicySnapshot(sim);
     const initialConfig=structuredClone(sim.config),rows=[],cycles=[];
     const nurserySeen=new Set(),nurseryPending=[],handoverPending=[],experienceBornSeen=new Set(),experienceBornPending=[];
-    const metrics={bondTicks:0,totalDeaths:0,deathsByCause:{},starvationDeaths:0,ageDeaths:0,births:0,pantryFed:0,pantryBondFuel:0,
+    const metrics={incomeByKind:{},expenseByKind:{},lossesByKind:{},allocationsByKind:{},
+      bondTicks:0,totalDeaths:0,deathsByCause:{},starvationDeaths:0,ageDeaths:0,births:0,pantryFed:0,pantryBondFuel:0,
       operatingExpense:0,energyLoss:0,maxPantryResidual:0,maxCirculationResidual:0,maxCargoResidual:0,
       messagesSent:0,communicationCost:0,cargoCommitted:0,messageArrived:0,messageUseful:0,messageFulfilled:0,
       policyBirthInheritances:0,policyCycleInheritances:0,policyMutations:0,contactBanked:0,reserveContacts:0,wasteCaptured:0,wasteCaptureCost:0,
@@ -74,7 +75,8 @@ export function runJob(job,{onFinal}={}) {
     }
     observer.observe(sim,0,closedLoops(sim));
     for(let elapsed=1;elapsed<=job.ticks;elapsed++) {
-      const before={deaths:{...deaths(sim)},deathCount:sim.deaths,births:sim.births,pantry:{...sim.pantryStats},message:messageSnapshot(sim),policy:resourcePolicySnapshot(sim),harvest:{...sim.organismHarvestStats},waste:{...sim.wasteBasketStats},access:{...sim.reserveAccessStats},
+      const before={economy:structuredClone(Object.fromEntries(['income','expenses','losses','allocations'].map(k=>[k,sim.energyEconomics[k]]))),
+        deaths:{...deaths(sim)},deathCount:sim.deaths,births:sim.births,pantry:{...sim.pantryStats},message:messageSnapshot(sim),policy:resourcePolicySnapshot(sim),harvest:{...sim.organismHarvestStats},waste:{...sim.wasteBasketStats},access:{...sim.reserveAccessStats},
         experience:experienceMemorySnapshot(sim),expenses:sum(sim.energyEconomics.expenses),loss:sum(sim.energyEconomics.losses),alive:observer.alive(sim)};
       sim.step();observer.noteDeaths(before.alive,observer.alive(sim));
       metrics.organismTicks+=before.alive.size;
@@ -124,6 +126,9 @@ export function runJob(job,{onFinal}={}) {
         metrics[key]+=(p[key]??0)-(before.pantry[key]??0);
       metrics.operatingExpense+=sum(sim.energyEconomics.expenses)-before.expenses;
       metrics.energyLoss+=sum(sim.energyEconomics.losses)-before.loss;
+      for(const [category,target] of [['income','incomeByKind'],['expenses','expenseByKind'],['losses','lossesByKind'],['allocations','allocationsByKind']])
+        for(const [key,value] of Object.entries(sim.energyEconomics[category]))
+          metrics[target][key]=(metrics[target][key]??0)+value-(before.economy[category][key]??0);
       const msg=messageSnapshot(sim);
       for(const [metric,key] of Object.entries({messagesSent:'sent',communicationCost:'communicationCost',cargoCommitted:'committed',
         messageArrived:'arrived',messageUseful:'usefulConsumed',messageFulfilled:'fulfilled'}))metrics[metric]+=(msg[key]??0)-(before.message[key]??0);

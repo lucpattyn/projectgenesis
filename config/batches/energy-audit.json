@@ -1,0 +1,9 @@
+{
+ "schemaVersion":1,"id":"energy-audit-2026-12-14",
+ "question":"Read-only per-category energy accounting of the unchanged stable ecology over two worlds. No economic adjustments, positive-only requests, acquired memory or nursery. Distinguish waste/transfer/allocations from operating expenses before selecting a bounded change.",
+ "profile":"adaptive-foraging","cycleTicks":1000,"sampleEvery":250,"horizons":[2000],
+ "seedBlocks":{"screening":[713301,713317,713333]},
+ "control":"baseline","primaryMetric":"starvationDeaths",
+ "treatments":[{"id":"baseline","overrides":{}}],
+ "resources":{"maxWorkers":2,"maxJobSeconds":1200,"workerHeapMb":512}
+}
