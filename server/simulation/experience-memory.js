@@ -17,7 +17,7 @@ function pay(s,m,fee,kind){
  s.energyEconomics.expenses.memory=(s.energyEconomics.expenses.memory??0)+fee;stats(s)[kind]+=fee;return true;
 }
 export function validateExperienceMemory(s){
- const p=policy(s);if(!p||!['off','observe','learn','permuted'].includes(p.mode))throw new Error('Invalid experience mode');
+ const p=policy(s);if(!p||!['off','observe','learn','permuted','random'].includes(p.mode))throw new Error('Invalid experience mode');
  if(!['none','parent','scrambled'].includes(p.inheritance))throw new Error('Invalid experience inheritance');
  if(typeof p.sharing!=='boolean')throw new Error('Invalid experience sharing');
  if(typeof p.ordinarySupportEnabled!=='boolean')throw new Error('Invalid ordinary support memory');
@@ -107,14 +107,21 @@ export function prepareExperienceMemory(s){
   s.experienceControlHistory.push(...resolved.map(r=>r.outcome));s.experienceControlHistory=s.experienceControlHistory.slice(-16);}
 }
 export function experienceChoiceEnabled(s,actor){
- return ['learn','permuted'].includes(policy(s)?.mode)&&((actor.experienceMemory?.confidence??0)>1e-6);
+ return ['learn','permuted','random'].includes(policy(s)?.mode)&&((actor.experienceMemory?.confidence??0)>1e-6);
 }
 export function chooseExperienceSite(s,actor,candidates){
  if(candidates.length<2||!experienceChoiceEnabled(s,actor))return candidates[0]??null;
  const memory=model(actor);let best=0,score=-Infinity;
+ if(policy(s).mode==='random'){
+  stats(s).choices++;s.experienceChoiceRandom??=createSeededRandom((s.seed^0x724da591)>>>0);
+  if(s.experienceChoiceRandom()>=policy(s).maximumBias*memory.confidence)return candidates[0];
+  const selected=Math.floor(s.experienceChoiceRandom()*candidates.length);
+  if(selected===0)return candidates[0];stats(s).biasedChoices++;
+  return {...candidates[selected],experienceSelected:true,experienceOriginal:candidates[0]};
+ }
  for(let i=0;i<candidates.length;i++){
-  const partners=(candidates[i].partners??[candidates[i].partner]).filter(m=>m&&m!==actor);
-  const value=partners.length?partners.reduce((v,m)=>v+(s.areAdjacent(actor,m)?predict(memory,experienceFeatures(s,actor,m)):.5),0)/partners.length:.5;
+  const partners=candidates[i].anchor?[candidates[i].anchor]:(candidates[i].partners??[candidates[i].partner]).filter(m=>m&&m!==actor);
+  const value=partners.length?partners.reduce((v,m)=>v+(m===actor||s.areAdjacent(actor,m)?predict(memory,experienceFeatures(s,actor,m)):.5),0)/partners.length:.5;
   if(value>score+1e-12){score=value;best=i;}
  }
  stats(s).choices++;
@@ -123,6 +130,10 @@ export function chooseExperienceSite(s,actor,candidates){
  if(s.experienceChoiceRandom()<policy(s).maximumBias*memory.confidence){stats(s).biasedChoices++;
   return {...candidates[best],experienceSelected:true,experienceOriginal:candidates[0]};}
  return candidates[0];
+}
+export function chooseExperienceAnchor(s,actor,baseline,alternatives){
+ const unique=[baseline,...alternatives.filter(m=>m!==baseline)];
+ return chooseExperienceSite(s,actor,unique.map(anchor=>({anchor})));
 }
 // Count enacted choices, not merely proposed partners later ignored by a birth
 // path. This marker has no role in ecology, fees, learning or selection.

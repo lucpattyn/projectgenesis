@@ -108,23 +108,28 @@ for(const enabled of [false,true]){
 }
 // End-to-end actuator test: the same position, a different valid anchor, the
 // exact old seed budget. Merely changing a plan is not a birth/action success.
-for(const selected of [false,true]){
+for(const selected of [false,true])for(const renewal of [false,true]){
  const f=fixture(),{s,a,young,old}=f;
  s.config.bond.adaptiveMorphology.alignedBudgetsEnabled=true;
  s.morphologyStats={};
- s.config.organism.mutationRate=0;a.age=s.config.organism.maxAge*.6;a.energy=300;
+ s.config.organism.mutationRate=0;a.age=s.config.organism.maxAge*(renewal?.6:.1);a.energy=300;
  for(const m of [young,old]){m.age=0;m.energy=60;m.brainExecution={effectors:{reproduce:0}};}
+ young.age=s.config.organism.maxAge*.9;
  a.brainExecution={effectors:{reproduce:1}};
+ s.config.bond.experienceMemory.mode=selected?'learn':'off';
+ a.experienceMemory={weights:[0,.5,0,0],confidence:1,localSamples:10,mean:.5,pending:[],lastShareTick:-Infinity};
+ s.experienceChoiceRandom=()=>0; // Controlled choice draw, not an ecological RNG override.
  for(const b of [young,old])s.bonds.set(s.bondKey(a.id,b.id),{firstId:a.id,secondId:b.id,strength:1,reserve:3});
  const facet={key:'test-actuator',memberIds:[a.id,young.id,old.id]},position={x:10,y:11};
  s.getStrongestFacetForMember=()=>facet;s.getReproductionOpportunity=()=>({opportunity:1});
- s.findFacetBirthSite=()=>({position,partner:old,...(selected?{experienceSelected:true,experienceOriginal:{position,partner:young}}:{})});
+ s.findFacetBirthSite=()=>({position,partner:young});
  s.handleReproduction();const child=s.organisms.at(-1);
  assert.equal(s.organisms.length,4);assert.equal(child.parentId,a.id);
- assert.equal(s.structuralBirthSeeds.has(s.bondKey((selected?old:young).id,child.id)),true,'paid renewal honors selected anchor');
- assert.equal(s.structuralBirthSeeds.has(s.bondKey((selected?young:old).id,child.id)),false,'no free additional partner');
+ assert.equal(s.structuralBirthSeeds.has(s.bondKey(old.id,child.id)),selected,'trained choice funds the actual mentor');
+ assert.equal(s.structuralBirthSeeds.has(s.bondKey(young.id,child.id)),renewal&&!selected,'no free additional partner');
+ assert.equal(s.structuralBirthSeeds.has(s.bondKey(a.id,child.id)),!selected||renewal,'single-seed commitment replaces rather than adds');
  assert.equal(s.experienceStats?.committedBirths??0,selected?1:0);
- assert.equal([...s.structuralBirthSeeds.values()].reduce((v,n)=>v+n,0),s.config.bond.buddingReserveInvestment+4,'same physical seed investment');
+ assert.equal([...s.structuralBirthSeeds.values()].reduce((v,n)=>v+n,0),s.config.bond.buddingReserveInvestment+(renewal?4:0),'same physical seed investment');
 }
 
 // Full physical runs/checkpoint resume, including pending feedback and cycle carry.

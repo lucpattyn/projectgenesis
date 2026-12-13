@@ -13,7 +13,7 @@ import { prepareFoodPantries, storeHarvest, loseDeadPantry, pantrySnapshot, sett
 import {harvestPassingOrganisms} from './organism-harvest.js';
 import {capturePassingOverflow,captureDeathLeftovers,wasteBasketSnapshot} from './waste-baskets.js';
 import {feedFastPantries,handleReserveNursery,reserveAccessSnapshot} from './reserve-access.js';
-import {prepareExperienceMemory,resetExperienceMemory,discardExperienceMemory,inheritExperienceMemory,experienceMemorySnapshot,experienceChoiceEnabled,chooseExperienceSite,noteExperienceBirth} from './experience-memory.js';
+import {prepareExperienceMemory,resetExperienceMemory,discardExperienceMemory,inheritExperienceMemory,experienceMemorySnapshot,experienceChoiceEnabled,chooseExperienceSite,chooseExperienceAnchor,noteExperienceBirth} from './experience-memory.js';
 import {reproductionRunway,recordRunwayBirth} from './reproduction-runway.js';
 import {resetLocalMessaging,messageSnapshot} from './local-messaging.js';
 import {inheritResourcePolicy,resetResourcePolicies,resourcePolicySnapshot} from './resource-policy.js';
@@ -896,7 +896,7 @@ export class Simulation {
       const nurseryCredit = sourceFacet ? (this.facetNurseryCredits.get(sourceFacet.key) ?? 0) : 0;
       const ordinaryOpportunity = this.random() <= reproductionOpportunity;
       if (!ordinaryOpportunity && nurseryCredit <= 0) continue;
-      const facetBirthSite = sourceFacet ? this.findFacetBirthSite(organism, sourceFacet, occupied) : null;
+      const facetBirthSite = sourceFacet ? this.findFacetBirthSite(organism, sourceFacet, occupied, false) : null;
       if (!ordinaryOpportunity && !facetBirthSite) continue;
       const localPosition = facetBirthSite?.position ?? (structuralParent ? this.findLocalBirthPosition(organism, occupied) : null);
       const childPosition = localPosition ?? this.world.findRandomOpenPosition(occupied);
@@ -927,14 +927,14 @@ export class Simulation {
         if(renewalEligible && localPosition && child.genomeProfile.traits.canCouple) {
           const peers=this.organisms.filter(other=>other.alive&&other.id!==organism.id
             && this.areAdjacent(child,other)&&this.bonds.has(this.bondKey(organism.id,other.id)));
-          const preferred=facetBirthSite?.experienceSelected&&peers.find(m=>m===facetBirthSite.partner);
-          const partners=[organism,...(preferred?[preferred]:peers)].slice(0,2);
+          const choice=peers.length?chooseExperienceAnchor(this,organism,peers[0],peers.slice(1)):null;
+          const partners=[organism,...(choice?[choice.anchor]:[])];
           const investment=Math.min(4,Math.max(0,organism.energy-(this.usesAlignedBudgets()?this.getBondFundingFloor(organism):this.config.bond.supportThreshold)));
           if(investment>0) {
             organism.energy-=investment;
             this.recordEnergyAllocation(organism,'structuralSeed',investment);
             for(const partner of partners)this.seedStructuralBond(partner.id,child.id,investment/partners.length);
-            noteExperienceBirth(this,child,facetBirthSite,Boolean(preferred&&preferred!==peers[0]));
+            noteExperienceBirth(this,child,choice,choice?.anchor!==peers[0]);
             this.morphologyStats.renewalBirths=(this.morphologyStats.renewalBirths??0)+1;
           }
         }
@@ -969,8 +969,11 @@ export class Simulation {
         const investment = Math.min(this.config.facet.reserveInvestmentPerBirth, this.facetReserves.get(sourceFacet.key));
         this.facetReserves.set(sourceFacet.key, this.facetReserves.get(sourceFacet.key) - investment);
         this.seedStructuralBond(organism.id, child.id, investment / 2);
-        this.seedStructuralBond(facetBirthSite.partner.id, child.id, investment / 2);
-        noteExperienceBirth(this,child,facetBirthSite,facetBirthSite.partner!==facetBirthSite.experienceOriginal?.partner);
+        const peers=sourceFacet.memberIds.map(id=>this.organisms.find(m=>m.id===id))
+          .filter(m=>m&&m!==organism&&this.areAdjacent(child,m));
+        const choice=chooseExperienceAnchor(this,organism,facetBirthSite.partner,peers);
+        this.seedStructuralBond(choice.anchor.id, child.id, investment / 2);
+        noteExperienceBirth(this,child,choice,choice.anchor!==facetBirthSite.partner);
         this.structuralBirths += 1;
         this.facetBirths += 1;
         this.facetReserveSpent += investment;
@@ -982,7 +985,13 @@ export class Simulation {
         if (seedEnergy > 0) {
           organism.energy -= seedEnergy;
           this.recordEnergyAllocation(organism, "structuralSeed", seedEnergy);
-          this.seedStructuralBond(organism.id, child.id, seedEnergy);
+          // Change only who receives this already-paid single seed. No extra
+          // edge, birth, reserve or upkeep exemption is granted by memory.
+          const peers=this.organisms.filter(m=>m.alive&&m!==organism&&m.genomeProfile.traits.canCouple
+            &&this.areAdjacent(child,m)&&this.bonds.has(this.bondKey(organism.id,m.id)));
+          const choice=chooseExperienceAnchor(this,organism,organism,peers);
+          this.seedStructuralBond(choice.anchor.id, child.id, seedEnergy);
+          noteExperienceBirth(this,child,choice,choice.anchor!==organism);
           this.structuralBirths += 1;
           this.structuralSeedEnergy += seedEnergy;
           this.recordTelemetry("structural-birth", `Organism #${organism.id} locally budded #${child.id} and invested ${seedEnergy.toFixed(1)} energy into a bond seed.`);
@@ -1234,11 +1243,11 @@ export class Simulation {
     return null;
   }
 
-  findFacetBirthSite(parent, facet, occupied) {
+  findFacetBirthSite(parent, facet, occupied, preferMemory=true) {
     const byId = new Map(this.organisms.filter((organism) => organism.alive).map((organism) => [organism.id, organism]));
     const partners = facet.memberIds.map((id) => byId.get(id)).filter((member) => member && member.id !== parent.id);
     const offset = Math.floor(this.random() * DIRECTIONS.length);
-    const choices=[],learning=experienceChoiceEnabled(this,parent);
+    const choices=[],learning=preferMemory&&experienceChoiceEnabled(this,parent);
     for (let index = 0; index < DIRECTIONS.length; index += 1) {
       const direction = DIRECTIONS[(offset + index) % DIRECTIONS.length];
       const position = this.world.wrapPosition(parent.x + direction.x, parent.y + direction.y);

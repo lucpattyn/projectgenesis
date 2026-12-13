@@ -13,7 +13,7 @@ const booleanPaths=['bond.foodPantries.enabled','bond.foodPantries.adaptiveReuse
  'bond.experienceMemory.sharing','bond.experienceMemory.ordinarySupportEnabled'];
 const numericPaths={'bond.reproductionRunway.horizonTicks':[1,500],
  'bond.foodPantries.savingsFraction':[0,1],'bond.loopCirculation.efficiency':[0.01,1]};
-const enumPaths={'bond.experienceMemory.mode':['off','observe','learn','permuted'],
+const enumPaths={'bond.experienceMemory.mode':['off','observe','learn','permuted','random'],
  'bond.experienceMemory.inheritance':['none','parent','scrambled'],
  'bond.localMessaging.mode':['reference','local-only','real','shuffled'],
  'bond.resourcePolicy.mode':['off','fixed','evolved','resampled','inherit-only']};
