@@ -29,12 +29,13 @@ export function runJob(job,{onFinal}={}) {
     validateResourcePolicy(sim);prepareResourcePolicies(sim);
     const initialPolicies=resourcePolicySnapshot(sim);
     const initialConfig=structuredClone(sim.config),rows=[],cycles=[];
-    const nurserySeen=new Set(),nurseryPending=[];
+    const nurserySeen=new Set(),nurseryPending=[],handoverPending=[];
     const metrics={bondTicks:0,totalDeaths:0,deathsByCause:{},starvationDeaths:0,ageDeaths:0,births:0,pantryFed:0,pantryBondFuel:0,
       operatingExpense:0,energyLoss:0,maxPantryResidual:0,maxCirculationResidual:0,maxCargoResidual:0,
       messagesSent:0,communicationCost:0,cargoCommitted:0,messageArrived:0,messageUseful:0,messageFulfilled:0,
       policyBirthInheritances:0,policyCycleInheritances:0,policyMutations:0,contactBanked:0,reserveContacts:0,wasteCaptured:0,wasteCaptureCost:0,
-      organismTicks:0,fastPantryFed:0,nurseryFood:0,nurseryBirths:0,nurserySurvived50:0,nurseryDiedBefore50:0,nurseryCensored:0};
+      organismTicks:0,fastPantryFed:0,nurseryFood:0,nurseryBirths:0,nurserySurvived50:0,nurseryDiedBefore50:0,nurseryCensored:0,
+      nurseryAfterParentDeath50:0,nurseryAfterAgeDeath50:0,nurseryHandoverCensored:0,nurseryMissingParent:0};
     let opening=pantrySnapshot(sim).stored??0,peakHeap=process.memoryUsage().heapUsed;
     function check() {
       const p=pantrySnapshot(sim),c=sim.loopCirculationStats;
@@ -59,6 +60,24 @@ export function runJob(job,{onFinal}={}) {
       metrics.organismTicks+=before.alive.size;
       for(const child of sim.organisms)if(child.reserveNurseryBornTick!==undefined&&!nurserySeen.has(child)){
         nurserySeen.add(child);nurseryPending.push(child);
+        const parent=sim.reserveNurseryCohort?.find(e=>e.child===child)?.parent;
+        if(parent)handoverPending.push({child,parent,ended:null});else metrics.nurseryMissingParent++;
+      }
+      for(let i=handoverPending.length-1;i>=0;i--){const h=handoverPending[i];
+        if(!h.child.alive){handoverPending.splice(i,1);continue;}
+        if(!sim.organisms.includes(h.child)||(h.parent.alive&&!sim.organisms.includes(h.parent))){
+          metrics.nurseryHandoverCensored++;handoverPending.splice(i,1);continue;
+        }
+        if(!h.parent.alive&&h.ended===null)h.ended=elapsed;
+        if(h.ended!==null&&elapsed-h.ended>=50){
+          const peers=[...sim.bonds.values()].filter(e=>!e.dormant&&(e.firstId===h.child.id||e.secondId===h.child.id))
+            .map(e=>sim.organisms.find(m=>m.id===(e.firstId===h.child.id?e.secondId:e.firstId)))
+            .filter(m=>m?.alive&&sim.areAdjacent(m,h.child));
+          if(peers.length>=2){metrics.nurseryAfterParentDeath50++;
+            if(h.parent.deathReason==='maximum age')metrics.nurseryAfterAgeDeath50++;
+            handoverPending.splice(i,1);
+          }
+        }
       }
       for(let i=nurseryPending.length-1;i>=0;i--){const child=nurseryPending[i];
         const outcome=!child.alive?'nurseryDiedBefore50':!sim.organisms.includes(child)?'nurseryCensored':child.age>=50?'nurserySurvived50':null;
@@ -112,10 +131,12 @@ export function runJob(job,{onFinal}={}) {
       }
     }
     check();
+    assert.equal(nurserySeen.size,metrics.nurseryBirths,'Nursery birth observation mismatch');
     const outcome={...metrics,...observer.summary(),finalPopulation:sim.organisms.length,finalBonds:sim.bonds.size,
       finalCycle:controller.cycle,finalTick:sim.simulationTicks,initialConfig,finalConfig:structuredClone(sim.config),
       rows,cycles,initialPolicies,finalPolicies:resourcePolicySnapshot(sim),finalMessages:messageSnapshot(sim),finalPantry:pantrySnapshot(sim),finalHarvest:{...sim.organismHarvestStats},finalWaste:{...sim.wasteBasketStats},finalReserveAccess:{...sim.reserveAccessStats},
-      nurseryPendingAtHorizon:nurseryPending.length,hungerPer1000:metrics.starvationDeaths/Math.max(1,metrics.organismTicks)*1000,finalStateDigest:stateHash(sim,controller)};
+      nurseryPendingAtHorizon:nurseryPending.length,nurseryHandoverPendingAtHorizon:handoverPending.length,
+      hungerPer1000:metrics.starvationDeaths/Math.max(1,metrics.organismTicks)*1000,finalStateDigest:stateHash(sim,controller)};
     const cpu=cpuStart?process.threadCpuUsage(cpuStart):null;
     onFinal?.(sim,controller); // Optional in-process verification hook; no worker message can supply code.
     return {outcome,outcomeDigest:digest(outcome),cost:{wallMs:performance.now()-started,
