@@ -1,0 +1,7 @@
+# Read-only starvation-decision trace
+
+One development seed, 713301. The original 1,200- and 2,000-tick probes use the first-screen engine hash `0aba2a16de123e3f8769a25f72b3041b8fcd0192e3a1184bff8e0e137c763946`; they are overlapping prefixes, not independent samples. Original helper collected identity on completion. The final helper captures identity before execution; a 2,000-tick replay under final hash `d2827f7cb8a5926b23a0c98c700a0b7952fe6781ae0fcc67c1ca79ad3276c75a` reproduces the event trace/counts with new delivery/signal features off. The later server validation-order correction does not change these headless actor rules.
+
+At 1,200 ticks: 7 actual hunger deaths, none with own/adjacent/component edible stocks at the decision. At 2,000: 268 hunger deaths, none with own edible stock; 3 with adjacent edible surplus; 16 with edible surplus somewhere in the remaining connected structure. One has a small 0.0718-unit personal RED fuel store, not GREEN/BLUE nourishment under the existing color rules. Cargo/body energy/external field food are not silently counted as instantly usable pantry nutrition.
+
+Actual starvation hooks are instrumented without changing actions, RNG or food balances. Snapshots do not establish whether earlier action could have prevented a death, and connectivity does not establish timely transport feasibility. These counts neither prove a universal shortage nor validate a new survival mechanism. Keep all events, including failures, and do not pool replayed/prefix records as new seeds.

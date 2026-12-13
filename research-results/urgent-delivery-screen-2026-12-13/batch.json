@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "210313fc589b6f4762343a9b9057341c783f0df5e32c01322787cc44caa5cc43",
+  "sourceHash": "0aba2a16de123e3f8769a25f72b3041b8fcd0192e3a1184bff8e0e137c763946",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "urgent-delivery-screen-2026-12-13",
+    "question": "Scheduling before learning: same food, physics and budgets. Compare legacy versus urgent direct feeding in reference and paid local-message modes. Audit remaining critical member-ticks with reachable/adjacent owner-surplus; reachability is diagnostic, not an actor oracle. No prior memory/nursery. Fresh validation only if normalized hunger falls in at least two screening pairs without aggregate bond-time falling more than 5% or critical-with-stock exposure increasing. Do not select a visually favorable seed.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 200,
+    "horizons": [
+      1200
+    ],
+    "seedBlocks": {
+      "screening": [
+        271401,
+        271419,
+        271433
+      ],
+      "validation": [
+        281451,
+        281477,
+        281499
+      ]
+    },
+    "control": "reference",
+    "primaryMetric": "starvationDeaths",
+    "treatments": [
+      {
+        "id": "reference",
+        "overrides": {
+          "bond.foodPantries.deliveryAuditEnabled": true
+        }
+      },
+      {
+        "id": "urgent",
+        "overrides": {
+          "bond.foodPantries.deliveryAuditEnabled": true,
+          "bond.foodPantries.deliveryPolicy": "urgent"
+        }
+      },
+      {
+        "id": "messages",
+        "overrides": {
+          "bond.foodPantries.deliveryAuditEnabled": true,
+          "bond.localMessaging.mode": "real"
+        }
+      },
+      {
+        "id": "urgent-messages",
+        "overrides": {
+          "bond.foodPantries.deliveryAuditEnabled": true,
+          "bond.foodPantries.deliveryPolicy": "urgent",
+          "bond.localMessaging.mode": "real"
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 3,
+      "maxJobSeconds": 900,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "screening"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-12-13T17:49:35.895Z",
+      "workers": 3,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 12,
+      "identity": {
+        "sourceHash": "0aba2a16de123e3f8769a25f72b3041b8fcd0192e3a1184bff8e0e137c763946",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "bdbcd848e60e877ab97bc8e43f32dd4196467af5",
+        "branch": "codex/urgent-food-delivery",
+        "dirtyStatus": "M research-results/guided-image-memory-task.json\n?? NEXT_STEP_SELECTIVE_COMMUNICATION_2026-11-09.md\n?? REINCARNATION_DEPLOYMENT_HANDOFF.md"
+      },
+      "finishedAt": "2026-12-13T18:00:29.989Z",
+      "completed": 12,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}

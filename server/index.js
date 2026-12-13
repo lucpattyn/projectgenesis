@@ -45,9 +45,6 @@ if(adaptiveEnabled) {
   if(process.env.GENESIS_PANTRY_REUSE!==undefined)simulation.config.bond.foodPantries.adaptiveReuseEnabled=process.env.GENESIS_PANTRY_REUSE==='1';
   simulation.config.bond.foodPantries.deliveryPolicy=process.env.GENESIS_DELIVERY_POLICY??'legacy';
 }
-validateMessaging(simulation);
-validateDelivery(simulation);
-validateResourcePolicy(simulation);
 Object.assign(simulation.config.bond.experienceMemory,{
  mode:process.env.GENESIS_EXPERIENCE_MEMORY??'off',
  inheritance:process.env.GENESIS_EXPERIENCE_INHERITANCE??'none',
@@ -87,6 +84,11 @@ if(resumed) {
   delete resumed.state; // Retain only provenance, not a second frozen world in memory.
   console.log(`Resumed world from ${resumed.source}; checkpoint settings take precedence over startup presets.`);
 } else reincarnation.applyRecipe(simulation, reincarnation.chooseRecipe());
+// Recipe application enables the adaptive world; saved settings also take
+// precedence. Validate the effective configuration, not the pre-recipe shell.
+validateMessaging(simulation);
+validateDelivery(simulation);
+validateResourcePolicy(simulation);
 validateExperienceMemory(simulation);
 if(checkpoints)await queueCheckpoint();
 simulation.start();

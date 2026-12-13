@@ -8,6 +8,7 @@ import {pantryNetwork} from '../server/simulation/food-pantries.js';
 import {stock,storedTotal,operatingTarget} from '../server/simulation/pantry-inventory.js';
 import {batchIdentity} from '../server/experiments/batch-runner.mjs';
 const seed=Number(process.argv[2]??713301),ticks=Number(process.argv[3]??1200);
+const identity=await batchIdentity(); // Capture BEFORE running, not after source edits elsewhere.
 if(!Number.isSafeInteger(seed)||!Number.isSafeInteger(ticks)||ticks<1||ticks>5000)throw Error('Bounded seed/ticks required');
 const sim=new Simulation();sim.stop();sim.headlessObservationMode=true;
 Object.assign(sim.config.bond.adaptiveMorphology,MORPHOLOGY_PROFILES['adaptive-foraging']);
@@ -43,8 +44,8 @@ const counts={deaths:events.length,withOwnEdible:events.filter(e=>e.ownEdible>1e
  withAdjacentSurplus:events.filter(e=>e.adjacentSurplus>1e-9).length,
  withComponentEdible:events.filter(e=>e.componentEdible>1e-9).length,
  withComponentSurplus:events.filter(e=>e.componentSurplus>1e-9).length};
-const result={seed,ticks,identity:await batchIdentity(),counts,events,
+const result={seed,ticks,identity,counts,events,
  note:'Read-only snapshots at real starvation decisions, not counterfactual preventability. Stored cargo and protected food are not immediately usable surplus; future transfers cannot rescue a dead member.'};
-await mkdir('data/urgent-food-audit',{recursive:true});
-await writeFile(`data/urgent-food-audit/${seed}-${ticks}.json`,JSON.stringify(result,null,2));
+await mkdir('data/urgent-food-audit-final',{recursive:true});
+await writeFile(`data/urgent-food-audit-final/${seed}-${ticks}.json`,JSON.stringify(result,null,2));
 console.log(JSON.stringify({seed,ticks,...counts}));sim.stop();process.exit(0);

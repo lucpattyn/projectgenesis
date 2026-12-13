@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "29eda9d52a903f57299cb8b169499c3cb43e922bffc67844d9314f29479821c1",
+  "sourceHash": "e24afe318b8622b64d386091f18d6a49f298e86f6cc8710d7718b10c21c3d5fa",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "positive-delivery-screen-2026-12-13",
+    "question": "Observed scheduled signalling expenditure greatly exceeds useful delivered food. Independent simple scheduling screen, not retuning urgency: keep pantry order legacy, real hop cost, food and bandwidth fixed. Compare 16-tick zero-inclusive, 64-tick zero-inclusive and 16-tick positive-only requests. No memory or nursery. Candidate must lower pooled hunger burden, win >=2/3 pairs and retain >=95% total bond-time vs scheduled16; ties/negative results remain off. Priority slower64 then positive16 if both pass. Fresh validation must additionally include local-only transport before any promotion. Positive-only timing/source reveals need: not an information-free or learned control.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 200,
+    "horizons": [
+      1200
+    ],
+    "seedBlocks": {
+      "screening": [
+        291401,
+        291419,
+        291433
+      ]
+    },
+    "control": "scheduled16",
+    "primaryMetric": "starvationDeaths",
+    "treatments": [
+      {
+        "id": "scheduled16",
+        "overrides": {
+          "bond.localMessaging.mode": "real"
+        }
+      },
+      {
+        "id": "scheduled64",
+        "overrides": {
+          "bond.localMessaging.mode": "real",
+          "bond.localMessaging.cooldownTicks": 64
+        }
+      },
+      {
+        "id": "positive16",
+        "overrides": {
+          "bond.localMessaging.mode": "real",
+          "bond.localMessaging.positiveOnly": true
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 2,
+      "maxJobSeconds": 900,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "screening"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-12-13T18:01:14.971Z",
+      "workers": 2,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 9,
+      "identity": {
+        "sourceHash": "e24afe318b8622b64d386091f18d6a49f298e86f6cc8710d7718b10c21c3d5fa",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "a975ea8a1199887801296f88c75e2c7611f8b194",
+        "branch": "codex/urgent-food-delivery",
+        "dirtyStatus": "M research-results/guided-image-memory-task.json\n?? NEXT_STEP_SELECTIVE_COMMUNICATION_2026-11-09.md\n?? REINCARNATION_DEPLOYMENT_HANDOFF.md"
+      },
+      "finishedAt": "2026-12-13T18:08:15.797Z",
+      "completed": 9,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}

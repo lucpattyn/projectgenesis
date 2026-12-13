@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import {Simulation} from '../server/simulation/simulation.js';
 import {prepareFoodPantries,pantryNetwork} from '../server/simulation/food-pantries.js';
 import {processLocalMessaging,messageSnapshot} from '../server/simulation/local-messaging.js';
+import {ReincarnationController} from '../server/simulation/reincarnation.js';
+import {captureCheckpoint,decodeCheckpoint,restoreCheckpoint,checkpointFingerprint} from '../server/checkpoints.js';
 function fixture(positiveOnly,hunger=false){
  const sim=new Simulation();sim.stop();sim.headlessObservationMode=true;
  Object.assign(sim.config.bond.adaptiveMorphology,{enabled:true,alignedBudgetsEnabled:true});
@@ -29,7 +31,17 @@ for(let t=1;t<=12;t++){
 }
 assert.ok(first>=7&&first<=12,'positive-only must retain paid multi-hop demand/food latency');
 assert.ok(messageSnapshot(hungry).communicationCost>0,'real requests still pay');
+const at12={useful:messageSnapshot(hungry).usefulConsumed,cost:messageSnapshot(hungry).communicationCost};
+const fingerprint=await checkpointFingerprint(),controller=new ReincarnationController({seed:hungry.seed});
+const capture=(s,c)=>decodeCheckpoint(captureCheckpoint(s,c,fingerprint),fingerprint);
+const restored=fixture(false),restoredController=new ReincarnationController({seed:0});
+restoreCheckpoint(restored,restoredController,capture(hungry,controller));
+assert.equal(restored.config.bond.localMessaging.positiveOnly,true);
+for(let t=13;t<=40;t++){
+ for(const s of [hungry,restored]){s.simulationTicks=t;prepareFoodPantries(s);}
+ assert.deepEqual(capture(hungry,controller),capture(restored,restoredController),'positive-only pending cargo, queues and cooldown survive checkpoint');
+}
 console.log(JSON.stringify({zeroDemandOldCost:messageSnapshot(old).communicationCost,zeroDemandPositiveOnlyCost:0,
- firstUsefulTick:first,useful:messageSnapshot(hungry).usefulConsumed,cost:messageSnapshot(hungry).communicationCost}));
+ firstUsefulTick:first,usefulAt12:at12.useful,costAt12:at12.cost,checkpointReplayThroughTick:40}));
 console.log('Positive-only periodic requests: no zero-demand broadcast, real paid delayed delivery, bounds, ownership and RNG passed.');
 process.exit(0);
