@@ -1,0 +1,103 @@
+import assert from 'node:assert/strict';
+import {Simulation} from '../server/simulation/simulation.js';
+import {ReincarnationController} from '../server/simulation/reincarnation.js';
+import {MORPHOLOGY_PROFILES} from '../server/simulation/adaptive-morphology.js';
+import {prepareExperienceMemory,recordSupportExperience,inheritExperienceMemory,chooseExperienceSite,resetExperienceMemory,
+ experienceMemorySnapshot,validateExperienceMemory,discardExperienceMemory,experienceFeatures} from '../server/simulation/experience-memory.js';
+import {captureCheckpoint,decodeCheckpoint,restoreCheckpoint,checkpointFingerprint} from '../server/checkpoints.js';
+
+function fixture(mode='learn'){
+ const s=new Simulation();s.stop();s.headlessObservationMode=true;
+ Object.assign(s.config.bond.adaptiveMorphology,MORPHOLOGY_PROFILES['adaptive-foraging'],{enabled:true});
+ s.config.bond.experienceMemory.mode=mode;validateExperienceMemory(s);
+ s.organisms=s.organisms.slice(0,3);s.bonds.clear();
+ const [a,young,old]=s.organisms;
+ for(const [m,x] of [[a,10],[young,11],[old,9]])Object.assign(m,{x,y:10,energy:100,lastOperatingExpense:2});
+ young.age=0;old.age=s.config.organism.maxAge*.9;
+ return {s,a,young,old};
+}
+// Controlled task: external fixture supplies identical donor meals and controlled
+// partner failure. This proves credit assignment, not survival in the ecosystem.
+function episode(f,reverse=false){
+ const {s,a,young,old}=f;
+ for(const b of [young,old]){
+  s.bonds.set(s.bondKey(a.id,b.id),{firstId:a.id,secondId:b.id,reserve:3,strength:1});
+  a.energy=100;b.energy=69;a.energy-=1;b.energy+=1;
+  recordSupportExperience(s,a,b,1);
+ }
+ const failed=reverse?young:old;
+ s.bonds.delete(s.bondKey(a.id,failed.id));
+ for(let i=0;i<32;i++){s.simulationTicks++;prepareExperienceMemory(s);}
+}
+const real=fixture(),sham=fixture('permuted');
+for(let i=0;i<28;i++){episode(real);episode(sham);}
+const value=(f,b)=>.5+f.a.experienceMemory.weights.reduce((v,w,i)=>v+w*experienceFeatures(f.s,f.a,b)[i],0);
+assert.ok(value(real,real.young)>value(real,real.old)+.12,'learn remaining-life context');
+assert.ok(value(sham,sham.young)<value(sham,sham.old)-.12,'permuted labels reverse preference');
+assert.equal(real.s.experienceStats.recordCost,sham.s.experienceStats.recordCost,'matched controlled fees');
+assert.equal(real.s.experienceStats.feedback,sham.s.experienceStats.feedback);
+assert.ok(real.s.experienceStats.squaredError<real.s.experienceStats.meanSquaredError,'beat mean-only prequential predictor');
+const rng=real.s.random.getState(),candidates=[{partner:real.old},{partner:real.young}];
+for(let i=0;i<1000;i++)chooseExperienceSite(real.s,real.a,candidates);
+assert.ok(real.s.experienceStats.biasedChoices>30,'acquired preference changes decisions');
+assert.equal(real.s.random.getState(),rng,'policy choices never reroll ecology');
+for(let i=0;i<48;i++)episode(real,true);
+assert.ok(value(real,real.old)>value(real,real.young)+.12,'learn reversal rather than freeze first winner');
+const learned=structuredClone(real.a.experienceMemory);
+for(let i=0;i<1000;i++){real.s.simulationTicks++;prepareExperienceMemory(real.s);}
+assert.ok(real.a.experienceMemory.confidence<learned.confidence*.01,'forget without evidence');
+
+let {s,a,young,old}=fixture('off');const opening=a.energy,state=s.random.getState();
+recordSupportExperience(s,a,young,1);prepareExperienceMemory(s);
+assert.equal(a.experienceMemory,undefined);assert.equal(a.energy,opening);assert.equal(s.random.getState(),state);
+assert.equal(chooseExperienceSite(s,a,[{partner:young},{partner:old}]).partner,young);
+({s,a,young,old}=fixture());
+s.bonds.set(s.bondKey(a.id,young.id),{firstId:a.id,secondId:young.id,reserve:3});
+a.energy=0;recordSupportExperience(s,a,young,1);assert.equal(a.energy,0);assert.equal(a.experienceMemory.pending.length,0);
+a.energy=100;recordSupportExperience(s,a,young,1);const edgeId=a.experienceMemory.pending[0].edgeId;
+s.bonds.set(s.bondKey(a.id,young.id),{firstId:a.id,secondId:young.id,reserve:3,experienceId:edgeId+1});
+for(let i=0;i<32;i++){s.simulationTicks++;prepareExperienceMemory(s);}
+assert.equal(s.experienceStats.observedNegative,1,'recreated edge cannot spoof old acknowledgement');
+assert.ok(s.experienceStats.recordCost>0);
+s.config.bond.experienceMemory.inheritance='parent';
+a.experienceMemory={weights:[.1,.2,.3,.4],confidence:.8,localSamples:10,mean:.7,pending:[{partnerId:123}],lastShareTick:-Infinity};
+old.energy=100;const oldEnergy=old.energy;inheritExperienceMemory(s,a,old);
+assert.ok(old.energy<oldEnergy);assert.equal(old.experienceMemory.localSamples,0);assert.deepEqual(old.experienceMemory.pending,[]);
+assert.ok(old.experienceMemory.confidence<=.15);assert.notEqual(old.experienceMemory.weights,a.experienceMemory.weights);
+const before=structuredClone(a.experienceMemory);s.config.bond.experienceMemory.sharing=true;
+s.bonds.get(s.bondKey(a.id,young.id)).experienceId=edgeId+2;
+young.energy=100;recordSupportExperience(s,a,young,1);
+assert.equal(s.experienceStats.shared,1);assert.equal(young.experienceMemory.localSamples,0);
+assert.ok(s.experienceStats.sharingCost>0);
+const shared=s.experienceStats.shared;recordSupportExperience(s,young,old,1);
+assert.equal(s.experienceStats.shared,shared,'no remote broadcasts/hearsay authority');
+const energy=a.energy;recordSupportExperience(s,a,young,.001);assert.equal(a.energy,energy,'tiny trickle cannot mint episodes');
+discardExperienceMemory(s,a);assert.equal(a.experienceMemory.pending.length,0);
+a.experienceMemory.pending.push({partnerId:777});resetExperienceMemory(s);
+assert.equal(a.experienceMemory.pending.length,0);assert.deepEqual(a.experienceMemory.weights,before.weights,'carry retains general learned weights');
+assert.equal(s.experienceStats,null);
+// A snapshot cannot allocate or mutate memory.
+const bytes=JSON.stringify(s);experienceMemorySnapshot(s);assert.equal(JSON.stringify(s),bytes);
+
+// Full physical runs/checkpoint resume, including pending feedback and cycle carry.
+const fingerprint=await checkpointFingerprint();
+function scene(){const sim=new Simulation();sim.stop();sim.headlessObservationMode=true;
+ Object.assign(sim.config.bond.adaptiveMorphology,MORPHOLOGY_PROFILES['adaptive-foraging']);
+ Object.assign(sim.config.bond.experienceMemory,{mode:'learn',inheritance:'parent',sharing:true});
+ Object.assign(sim.config.bond.foodPantries,{enabled:true,adaptiveReuseEnabled:true,reliableReservesEnabled:true});
+ Object.assign(sim.config.bond.loopCirculation,{enabled:true,closureEnabled:true});
+ const controller=new ReincarnationController({seed:713301,cycleTicks:260,adaptiveMorphologyEnabled:true});
+ controller.applyRecipe(sim,controller.chooseRecipe());sim.stop();return {sim,controller};}
+const original=scene();for(let i=0;i<240;i++){original.sim.step();original.controller.observe(original.sim);}
+const duplicate=scene();restoreCheckpoint(duplicate.sim,duplicate.controller,
+ decodeCheckpoint(captureCheckpoint(original.sim,original.controller,fingerprint),fingerprint));
+for(let i=0;i<55;i++){
+ original.sim.step();original.controller.observe(original.sim);duplicate.sim.step();duplicate.controller.observe(duplicate.sim);
+ assert.deepEqual(decodeCheckpoint(captureCheckpoint(original.sim,original.controller,fingerprint),fingerprint),
+  decodeCheckpoint(captureCheckpoint(duplicate.sim,duplicate.controller,fingerprint),fingerprint),'memory checkpoint replay');
+}
+assert.ok(original.controller.cycle>=1);
+console.log(JSON.stringify({fixedTask:'passed',feedback:real.s.experienceStats.feedback,
+ mse:sham.s.experienceStats.squaredError/sham.s.experienceStats.feedback,realDecisions:real.s.experienceStats.biasedChoices,
+ ecologicalFeedback:experienceMemorySnapshot(original.sim).feedback??0}));
+process.exit(0);

@@ -1,0 +1,14 @@
+{
+ "schemaVersion":1,"id":"experience-local-screen-2026-12-13",
+ "question":"Does paid delayed local partner memory improve structural continuity over off, equally instrumented observation-only and permuted feedback? Nursery is enabled in every arm; no inheritance/sharing. Primary longest structural lineage; report all bond-time/hunger/cost/opportunity tradeoffs. Screening only, no tuning on reserved validation seeds.",
+ "profile":"adaptive-foraging","cycleTicks":1000,"sampleEvery":250,"horizons":[2000],
+ "seedBlocks":{"screening":[713301,713317,713333],"validation":[913451,913477,913499]},
+ "control":"observe","primaryMetric":"longestLineageTicks",
+ "treatments":[
+  {"id":"off","overrides":{"bond.reserveAccess.nurseryEnabled":true}},
+  {"id":"observe","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.experienceMemory.mode":"observe"}},
+  {"id":"learn","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.experienceMemory.mode":"learn"}},
+  {"id":"permuted","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.experienceMemory.mode":"permuted"}}
+ ],
+ "resources":{"maxWorkers":2,"maxJobSeconds":1500,"workerHeapMb":512}
+}

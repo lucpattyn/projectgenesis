@@ -3,6 +3,7 @@
 import {DIRECTIONS} from './config.js';
 import {stock,operatingTarget,stats as pantryStats,foodMarker} from './pantry-inventory.js';
 import {inheritResourcePolicy} from './resource-policy.js';
+import {recordSupportExperience,inheritExperienceMemory,experienceChoiceEnabled,chooseExperienceSite} from './experience-memory.js';
 import {recordRunwayBirth} from './reproduction-runway.js';
 import {createSeededRandom} from './utils.js';
 const add=(object,key,value)=>{object[key]=(object[key]??0)+value;};
@@ -41,6 +42,7 @@ function commitFood(s,receiver,plan,kind){
  let delivered=0,lost=0;
  for(const t of plan.transfers){
   stock(t.m)[t.color]-=t.gross;receiver.energy+=t.delivered;delivered+=t.delivered;lost+=t.gross-t.delivered;
+  recordSupportExperience(s,t.m,receiver,t.delivered);
   foodMarker(s,t.m,receiver,t.delivered,t.color,'pantry-release');
  }
  const p=pantryStats(s),c=counts(s);p.memberDelivered+=delivered;p.transferLoss+=lost;
@@ -65,19 +67,21 @@ function localSite(s,parent,loop,occupied){
  const peerMode=s.config.bond.reserveAccess.peerConnectionsEnabled;
  if(!peerMode&&degree(parent)>=maximum)return null;
  const peers=loop.members.filter(m=>m!==parent&&s.bonds.has(s.bondKey(parent.id,m.id))&&degree(m)<maximum);
+ const choices=[],learning=experienceChoiceEnabled(s,parent);
  for(let i=0;i<DIRECTIONS.length;i++){
   const d=DIRECTIONS[(i+s.simulationTicks+parent.id)%DIRECTIONS.length];
   const position=s.world.wrapPosition(parent.x+d.x,parent.y+d.y);
   if(!s.world.isWalkable(position.x,position.y)||occupied.has(`${position.x},${position.y}`))continue;
   if(peerMode){
    const partners=peers.filter(m=>s.areAdjacent(position,m)).slice(0,2);
-   if(partners.length===2)return {position,partners};
+   if(partners.length===2){if(!learning)return {position,partners};choices.push({position,partners});}
    continue;
   }
-  const partner=loop.members.find(m=>m!==parent&&degree(m)<maximum&&s.areAdjacent(position,m));
-  if(partner)return {position,partners:[parent,partner]};
+  for(const partner of loop.members.filter(m=>m!==parent&&degree(m)<maximum&&s.areAdjacent(position,m))){
+   const candidate={position,partners:[parent,partner]};if(!learning)return candidate;choices.push(candidate);
+  }
  }
- return null;
+ return chooseExperienceSite(s,parent,choices);
 }
 export function handleReserveNursery(s){
  if(!active(s)||!s.config.bond.reserveAccess.nurseryEnabled)return;
@@ -122,6 +126,7 @@ export function handleReserveNursery(s){
    const child=parent.reproduce(s.nextOrganismId++,site.position,s.config.organism,
     {genomeEngine:s.genomeEngine,brainGenerator:s.brainGenerator,mutationEngine:s.mutationEngine});
    inheritResourcePolicy(s,parent,child);parent.reserveNurseryUsed=true;
+   inheritExperienceMemory(s,parent,child);
    child.reserveNurseryBornTick=s.simulationTicks;s.lastOrdinaryReproductionParents?.add(parent.id);
    child.reserveNurseryPeerSuccessor=Boolean(s.config.bond.reserveAccess.peerConnectionsEnabled);
    recordRunwayBirth(s,parent,child);

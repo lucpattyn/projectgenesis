@@ -19,6 +19,7 @@
     "test:contact-reserves": "node test/contact-reserves.mjs",
     "test:waste-baskets": "node test/waste-baskets.mjs",
     "test:reserve-access": "node test/reserve-access.mjs",
+    "test:experience-memory": "node test/experience-memory.mjs",
     "batch": "node scripts/run-batch.mjs",
     "test:release": "npm run check && npm test && node test/aligned-budgets.mjs && node test/food-pantries.mjs && node test/pantry-routing.mjs && node test/renderer-pantry-markers.mjs && node test/renderer-organism-harvest.mjs && node test/renderer-heatmap.mjs && node test/morphology-speed-parity.mjs && node test/morphology-occupancy.mjs && node test/resource-patches.mjs && node test/demo-release-smoke.mjs",
     "dev": "node server/index.js",

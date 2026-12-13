@@ -1,6 +1,7 @@
 import { DIRECTIONS } from './config.js';
 import {prepareResourcePatches, debitPatchHarvest} from './resource-patches.js';
 import {closurePreferenceAt,noteClosureMove} from './loop-circulation.js';
+import {recordSupportExperience} from './experience-memory.js';
 
 export const MORPHOLOGY_PROFILES = {
   'original-adaptive': {name:'original-adaptive',stationaryOperatingMultiplier:.25,edgeFlow:.75,collectiveMovementInterval:5,environmentNavigationBias:0,dangerNavigationBias:0,learningEnabled:true,renewalEnabled:false,paidFormationEnabled:false,fieldDemoEnabled:false},
@@ -95,6 +96,7 @@ export function prepareAdaptiveMorphology(simulation) {
     const request=emergency ? (emergencyTarget-receiver.energy)/policy.flowEfficiency : policy.edgeFlow;
     const amount=Math.min(request,Math.max(0,(donor.energy-receiver.energy)/2),Math.max(0,donor.energy-donorFloor));
     donor.energy-=amount; receiver.energy+=amount*policy.flowEfficiency;
+    if(emergency)recordSupportExperience(simulation,donor,receiver,amount*policy.flowEfficiency);
     simulation.morphologyStats.shared+=amount*policy.flowEfficiency;
     if(emergency)simulation.morphologyStats.emergencyShared=(simulation.morphologyStats.emergencyShared??0)+amount*policy.flowEfficiency;
     simulation.morphologyStats.transferLoss+=amount*(1-policy.flowEfficiency);

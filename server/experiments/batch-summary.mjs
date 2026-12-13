@@ -14,7 +14,9 @@ export function summarize(manifest,jobs,records,requestedBlocks) {
     'lineagesOutlivingFounders','longestMotifTicks','operatingExpense','pantryFed','pantryBondFuel',
     'messagesSent','communicationCost','cargoCommitted','messageArrived','messageUseful','messageFulfilled','policyBirthInheritances','policyCycleInheritances','policyMutations','contactBanked','reserveContacts','wasteCaptured','wasteCaptureCost',
     'organismTicks','hungerPer1000','fastPantryFed','nurseryFood','nurseryBirths','nurserySurvived50','nurseryDiedBefore50','nurseryCensored',
-    'nurseryAfterParentDeath50','nurseryAfterAgeDeath50','nurseryHandoverCensored','nurseryMissingParent'];
+    'nurseryAfterParentDeath50','nurseryAfterAgeDeath50','nurseryHandoverCensored','nurseryMissingParent',
+    'experienceFeedback','experienceAdmitted','experienceCost','experienceInherited','experienceShared','experienceChoices','experienceBiasedChoices',
+    'experienceSquaredError','experienceMeanSquaredError','experienceAbandonedDeath'];
   const byId=new Map(records.map(r=>[r.job.id,r])),groups=[];
   for(const block of requestedBlocks)for(const ticks of manifest.horizons) {
     const planned=jobs.filter(job=>job.block===block&&job.ticks===ticks);

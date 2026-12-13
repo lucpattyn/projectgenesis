@@ -13,6 +13,7 @@ import { prepareFoodPantries, storeHarvest, loseDeadPantry, pantrySnapshot, sett
 import {harvestPassingOrganisms} from './organism-harvest.js';
 import {capturePassingOverflow,captureDeathLeftovers,wasteBasketSnapshot} from './waste-baskets.js';
 import {feedFastPantries,handleReserveNursery,reserveAccessSnapshot} from './reserve-access.js';
+import {prepareExperienceMemory,resetExperienceMemory,discardExperienceMemory,inheritExperienceMemory,experienceMemorySnapshot,experienceChoiceEnabled,chooseExperienceSite} from './experience-memory.js';
 import {reproductionRunway,recordRunwayBirth} from './reproduction-runway.js';
 import {resetLocalMessaging,messageSnapshot} from './local-messaging.js';
 import {inheritResourcePolicy,resetResourcePolicies,resourcePolicySnapshot} from './resource-policy.js';
@@ -282,6 +283,7 @@ export class Simulation {
     const coupledIds = this.getCoupledIds();
     this.updateComponentLifecycle();
     this.updateGateDiscovery();
+    prepareExperienceMemory(this);
     prepareAdaptiveMorphology(this);
     prepareFoodPantries(this);
     prepareLoopCirculation(this);
@@ -945,6 +947,7 @@ export class Simulation {
       newborns.push(child);
       recordRunwayBirth(this,organism,child);
       inheritResourcePolicy(this,organism,child);
+      inheritExperienceMemory(this,organism,child);
       this.lastOrdinaryReproductionParents.add(organism.id);
       occupied.add(`${childPosition.x},${childPosition.y}`);
       this.births += 1;
@@ -1059,6 +1062,7 @@ export class Simulation {
       newborns.push(child);
       recordRunwayBirth(this,parent,child);
       inheritResourcePolicy(this,parent,child);
+      inheritExperienceMemory(this,parent,child);
       occupied.add(`${child.x},${child.y}`);
       this.births += 1;
       this.structuralBirths += 1;
@@ -1189,6 +1193,7 @@ export class Simulation {
       newborns.push(child);
       recordRunwayBirth(this,parent,child);
       inheritResourcePolicy(this,parent,child);
+      inheritExperienceMemory(this,parent,child);
       occupied.add(`${child.x},${child.y}`);
       usedParents.add(parent.id);
       this.births += 1;
@@ -1226,14 +1231,18 @@ export class Simulation {
     const byId = new Map(this.organisms.filter((organism) => organism.alive).map((organism) => [organism.id, organism]));
     const partners = facet.memberIds.map((id) => byId.get(id)).filter((member) => member && member.id !== parent.id);
     const offset = Math.floor(this.random() * DIRECTIONS.length);
+    const choices=[],learning=experienceChoiceEnabled(this,parent);
     for (let index = 0; index < DIRECTIONS.length; index += 1) {
       const direction = DIRECTIONS[(offset + index) % DIRECTIONS.length];
       const position = this.world.wrapPosition(parent.x + direction.x, parent.y + direction.y);
       if (!this.world.isWalkable(position.x, position.y) || occupied.has(`${position.x},${position.y}`)) continue;
-      const partner = partners.find((member) => this.isPositionAdjacentToMember(position, member));
-      if (partner) return { position, partner };
+      for(const partner of partners.filter(member=>this.isPositionAdjacentToMember(position,member))){
+        const candidate={position,partner};
+        if(!learning)return candidate;
+        choices.push(candidate);
+      }
     }
-    return null;
+    return chooseExperienceSite(this,parent,choices);
   }
 
   isPositionAdjacentToMember(position, member) {
@@ -1272,6 +1281,7 @@ export class Simulation {
   removeDeadOrganisms() {
     const deadOrganisms = this.organisms.filter((organism) => !organism.alive);
     for (const organism of deadOrganisms) {
+      discardExperienceMemory(this,organism);
       captureDeathLeftovers(this,organism);
       loseDeadPantry(this,organism);
       const storedEnergy = Math.max(0, organism.energy);
@@ -1734,6 +1744,7 @@ export class Simulation {
   }
 
   reset() {
+    resetExperienceMemory(this);
     resetLocalMessaging(this);
     resetResourcePolicies(this);
     this.reproductionRunwayBirths=[];this.reproductionRunwayDenied=0;
@@ -4953,6 +4964,7 @@ export class Simulation {
         resourcePolicy:resourcePolicySnapshot(this),
         wasteBaskets:wasteBasketSnapshot(this),
         reserveAccess:reserveAccessSnapshot(this),
+        experienceMemory:experienceMemorySnapshot(this),
         reproductionRunway:{...this.config.bond.reproductionRunway,denied:this.reproductionRunwayDenied??0},
         loopCirculation:{...this.config.bond.loopCirculation,...this.loopCirculationStats,compartments:this.loopCirculationLast??[]},
         organismHarvest: {...this.config.bond.organismHarvest, ...this.organismHarvestStats,

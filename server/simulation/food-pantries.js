@@ -4,6 +4,7 @@ import {COLORS,stock,total,cargoTotal,storedTotal,stats,loss,operatingTarget,foo
  localPantryMode,remainingBandwidth,spendBandwidth} from './pantry-inventory.js';
 import {processLocalMessaging} from './local-messaging.js';
 import {prepareResourcePolicies,savingsFraction} from './resource-policy.js';
+import {recordSupportExperience} from './experience-memory.js';
 export const pantriesEnabled=sim=>Boolean(sim.config.bond.adaptiveMorphology?.enabled && sim.config.bond.foodPantries?.enabled);
 
 function canonical(ids) {
@@ -194,6 +195,7 @@ export function prepareFoodPantries(sim) {
       localPantryMode(sim)&&donor!==member?remainingBandwidth(sim,donor):Infinity);if(withdrawn<=0)continue;
     if(localPantryMode(sim)&&donor!==member)spendBandwidth(sim,donor,withdrawn);
     pouch[color]-=withdrawn;member.energy+=withdrawn*efficiency;need-=withdrawn*efficiency;
+    recordSupportExperience(sim,donor,member,withdrawn*efficiency);
     s.memberDelivered+=withdrawn*efficiency;s.transferLoss+=withdrawn*(1-efficiency);
     if(target>2*(member.lastOperatingExpense??0))s.anticipatoryDelivered+=withdrawn*efficiency;
     loss(sim,'pantryTransfer',withdrawn*(1-efficiency));

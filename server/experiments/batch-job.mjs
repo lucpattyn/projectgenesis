@@ -9,6 +9,7 @@ import {BatchObserver} from './batch-observer.mjs';
 import {simulationStateDigest} from './batch-state.mjs';
 import {messageSnapshot,validateMessaging} from '../simulation/local-messaging.js';
 import {prepareResourcePolicies,resourcePolicySnapshot,validateResourcePolicy} from '../simulation/resource-policy.js';
+import {experienceMemorySnapshot,validateExperienceMemory} from '../simulation/experience-memory.js';
 
 const sum=object=>Object.values(object??{}).reduce((a,b)=>a+b,0);
 const deaths=sim=>sim.energyEconomics.deaths;
@@ -26,6 +27,7 @@ export function runJob(job,{onFinal}={}) {
     const controller=new ReincarnationController({seed:job.seed,cycleTicks:job.cycleTicks,adaptiveMorphologyEnabled:true});
     controller.applyRecipe(sim,controller.chooseRecipe());sim.stop();
     validateMessaging(sim);
+    validateExperienceMemory(sim);
     validateResourcePolicy(sim);prepareResourcePolicies(sim);
     const initialPolicies=resourcePolicySnapshot(sim);
     const initialConfig=structuredClone(sim.config),rows=[],cycles=[];
@@ -34,6 +36,8 @@ export function runJob(job,{onFinal}={}) {
       operatingExpense:0,energyLoss:0,maxPantryResidual:0,maxCirculationResidual:0,maxCargoResidual:0,
       messagesSent:0,communicationCost:0,cargoCommitted:0,messageArrived:0,messageUseful:0,messageFulfilled:0,
       policyBirthInheritances:0,policyCycleInheritances:0,policyMutations:0,contactBanked:0,reserveContacts:0,wasteCaptured:0,wasteCaptureCost:0,
+      experienceFeedback:0,experienceAdmitted:0,experienceCost:0,experienceInherited:0,experienceShared:0,experienceChoices:0,experienceBiasedChoices:0,
+      experienceSquaredError:0,experienceMeanSquaredError:0,experienceAbandonedDeath:0,
       organismTicks:0,fastPantryFed:0,nurseryFood:0,nurseryBirths:0,nurserySurvived50:0,nurseryDiedBefore50:0,nurseryCensored:0,
       nurseryAfterParentDeath50:0,nurseryAfterAgeDeath50:0,nurseryHandoverCensored:0,nurseryMissingParent:0};
     let opening=pantrySnapshot(sim).stored??0,peakHeap=process.memoryUsage().heapUsed;
@@ -55,7 +59,7 @@ export function runJob(job,{onFinal}={}) {
     observer.observe(sim,0,closedLoops(sim));
     for(let elapsed=1;elapsed<=job.ticks;elapsed++) {
       const before={deaths:{...deaths(sim)},deathCount:sim.deaths,births:sim.births,pantry:{...sim.pantryStats},message:messageSnapshot(sim),policy:resourcePolicySnapshot(sim),harvest:{...sim.organismHarvestStats},waste:{...sim.wasteBasketStats},access:{...sim.reserveAccessStats},
-        expenses:sum(sim.energyEconomics.expenses),loss:sum(sim.energyEconomics.losses),alive:observer.alive(sim)};
+        experience:experienceMemorySnapshot(sim),expenses:sum(sim.energyEconomics.expenses),loss:sum(sim.energyEconomics.losses),alive:observer.alive(sim)};
       sim.step();observer.noteDeaths(before.alive,observer.alive(sim));
       metrics.organismTicks+=before.alive.size;
       for(const child of sim.organisms)if(child.reserveNurseryBornTick!==undefined&&!nurserySeen.has(child)){
@@ -108,21 +112,29 @@ export function runJob(job,{onFinal}={}) {
       metrics.fastPantryFed+=(sim.reserveAccessStats?.fed??0)-(before.access.fed??0);
       metrics.nurseryFood+=(sim.reserveAccessStats?.nurseryFood??0)-(before.access.nurseryFood??0);
       metrics.nurseryBirths+=(sim.reserveAccessStats?.births??0)-(before.access.births??0);
+      const experience=experienceMemorySnapshot(sim);
+      for(const [metric,key] of Object.entries({experienceFeedback:'feedback',experienceAdmitted:'admitted',experienceInherited:'inherited',
+       experienceShared:'shared',experienceChoices:'choices',experienceBiasedChoices:'biasedChoices',experienceSquaredError:'squaredError',
+       experienceMeanSquaredError:'meanSquaredError',experienceAbandonedDeath:'abandonedDeath'}))metrics[metric]+=(experience[key]??0)-(before.experience[key]??0);
+      for(const key of ['recordCost','sharingCost','inheritCost'])metrics.experienceCost+=(experience[key]??0)-(before.experience[key]??0);
       observer.observe(sim,elapsed,closedLoops(sim));
       if(elapsed%job.sampleEvery===0||sim.simulationTicks===job.cycleTicks||elapsed===job.ticks) {
         check();peakHeap=Math.max(peakHeap,process.memoryUsage().heapUsed);
         rows.push({elapsed,cycle:controller.cycle,tick:sim.simulationTicks,population:sim.organisms.length,bonds:sim.bonds.size,
           bondTicks:metrics.bondTicks,starvationDeaths:metrics.starvationDeaths,births:metrics.births,
           messagesSent:metrics.messagesSent,messageUseful:metrics.messageUseful,communicationCost:metrics.communicationCost,
-          resourcePolicies:genes,stateDigest:stateHash(sim,controller)});
+          resourcePolicies:genes,experienceMemory:experience,stateDigest:stateHash(sim,controller)});
       }
       if(elapsed<job.ticks&&sim.simulationTicks>=job.cycleTicks) {
-        check();const outgoing=controller.score(sim),outgoingMessages=messageSnapshot(sim),outgoingPolicies=resourcePolicySnapshot(sim);
+        check();const outgoing=controller.score(sim),outgoingMessages=messageSnapshot(sim),outgoingPolicies=resourcePolicySnapshot(sim),outgoingExperience=experienceMemorySnapshot(sim);
         controller.observe(sim);sim.stop();
         const incomingPolicies=resourcePolicySnapshot(sim);
+        const incomingExperience=experienceMemorySnapshot(sim);
+        metrics.experienceInherited+=incomingExperience.inherited??0;
+        metrics.experienceCost+=(incomingExperience.inheritCost??0);
         metrics.policyCycleInheritances+=incomingPolicies.inherited??0;
         metrics.policyMutations+=incomingPolicies.mutations??0;
-        cycles.push({elapsed,outgoing,messages:outgoingMessages,resourcePolicies:outgoingPolicies,incomingPolicies,
+        cycles.push({elapsed,outgoing,messages:outgoingMessages,resourcePolicies:outgoingPolicies,incomingPolicies,outgoingExperience,incomingExperience,
           carry:structuredClone(controller.lastCarry),recipe:structuredClone(controller.recipe)});
         opening=pantrySnapshot(sim).stored??0;
         // Carry preserves private observation IDs. Cycle removal is NOT counted
@@ -134,7 +146,7 @@ export function runJob(job,{onFinal}={}) {
     assert.equal(nurserySeen.size,metrics.nurseryBirths,'Nursery birth observation mismatch');
     const outcome={...metrics,...observer.summary(),finalPopulation:sim.organisms.length,finalBonds:sim.bonds.size,
       finalCycle:controller.cycle,finalTick:sim.simulationTicks,initialConfig,finalConfig:structuredClone(sim.config),
-      rows,cycles,initialPolicies,finalPolicies:resourcePolicySnapshot(sim),finalMessages:messageSnapshot(sim),finalPantry:pantrySnapshot(sim),finalHarvest:{...sim.organismHarvestStats},finalWaste:{...sim.wasteBasketStats},finalReserveAccess:{...sim.reserveAccessStats},
+      rows,cycles,initialPolicies,finalExperienceMemory:experienceMemorySnapshot(sim),finalPolicies:resourcePolicySnapshot(sim),finalMessages:messageSnapshot(sim),finalPantry:pantrySnapshot(sim),finalHarvest:{...sim.organismHarvestStats},finalWaste:{...sim.wasteBasketStats},finalReserveAccess:{...sim.reserveAccessStats},
       nurseryPendingAtHorizon:nurseryPending.length,nurseryHandoverPendingAtHorizon:handoverPending.length,
       hungerPer1000:metrics.starvationDeaths/Math.max(1,metrics.organismTicks)*1000,finalStateDigest:stateHash(sim,controller)};
     const cpu=cpuStart?process.threadCpuUsage(cpuStart):null;

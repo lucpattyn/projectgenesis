@@ -14,6 +14,7 @@ import { ReincarnationController } from "./simulation/reincarnation.js";
 import { setMorphologyField, MORPHOLOGY_PROFILES } from "./simulation/adaptive-morphology.js";
 import {validateMessaging} from './simulation/local-messaging.js';
 import {validateResourcePolicy} from './simulation/resource-policy.js';
+import {validateExperienceMemory} from './simulation/experience-memory.js';
 
 const serverSessionId = randomUUID();
 const simulation = new Simulation(DEFAULT_CONFIG);
@@ -43,6 +44,12 @@ if(adaptiveEnabled) {
 }
 validateMessaging(simulation);
 validateResourcePolicy(simulation);
+Object.assign(simulation.config.bond.experienceMemory,{
+ mode:process.env.GENESIS_EXPERIENCE_MEMORY??'off',
+ inheritance:process.env.GENESIS_EXPERIENCE_INHERITANCE??'none',
+ sharing:process.env.GENESIS_EXPERIENCE_SHARING==='1'
+});
+validateExperienceMemory(simulation);
 const reincarnation = new ReincarnationController({ cycleTicks: 1000,
   seed: Number(process.env.GENESIS_SEED??(adaptiveEnabled?160104:DEFAULT_CONFIG.universe.initialSeed)), enabled: true,
   adaptiveMorphologyEnabled: adaptiveEnabled });
