@@ -1,0 +1,17 @@
+{
+ "schemaVersion":1,"id":"experience-heldout-2026-12-13",
+ "question":"Untouched-seed checks of frozen c5b2995 after 27 completed exploratory runs. No candidate cleared the original gate: basic learn is diagnostic, NOT a selected winner. Core off/observe/learn/permuted/random controls plus the separately declared inherited-versus-scrambled longevity/bond-mass question. No default promotion or post-validation winner swapping; no further mechanism tuning after opening these outcomes.",
+ "profile":"adaptive-foraging","cycleTicks":1000,"sampleEvery":250,"horizons":[2000],
+ "seedBlocks":{"validation":[983451,983477,983499]},
+ "control":"observe","primaryMetric":"longestLineageTicks",
+ "treatments":[
+  {"id":"off","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.experienceMemory.ordinarySupportEnabled":true}},
+  {"id":"observe","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.experienceMemory.ordinarySupportEnabled":true,"bond.experienceMemory.mode":"observe"}},
+  {"id":"learn","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.experienceMemory.ordinarySupportEnabled":true,"bond.experienceMemory.mode":"learn"}},
+  {"id":"permuted","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.experienceMemory.ordinarySupportEnabled":true,"bond.experienceMemory.mode":"permuted"}},
+  {"id":"random","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.experienceMemory.ordinarySupportEnabled":true,"bond.experienceMemory.mode":"random"}},
+  {"id":"inherited","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.experienceMemory.ordinarySupportEnabled":true,"bond.experienceMemory.mode":"learn","bond.experienceMemory.inheritance":"parent"}},
+  {"id":"scrambled","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.experienceMemory.ordinarySupportEnabled":true,"bond.experienceMemory.mode":"learn","bond.experienceMemory.inheritance":"scrambled"}}
+ ],
+ "resources":{"maxWorkers":3,"maxJobSeconds":1500,"workerHeapMb":512}
+}
