@@ -53,8 +53,9 @@ Runtime calibration switches (startup; saved checkpoint configuration takes prec
 |---|---|---|
 | `GENESIS_PARTIAL_HARVEST` | `0` | `1` permits only a retainable meal, with the corrected own-pantry room calculation |
 | `GENESIS_MOVE_COST_MULTIPLIER` | `1` | Bounded .5–1.5 scale applied once to the generated move cost; .85 was rejected here |
-| `GENESIS_REPRODUCTION_FOOD_UNITS` | `2.5` | Existing provisioning/carrying-capacity assumption; 3.0 is only a predeclared conditional fallback, not an adopted fix |
 
 No existing stable preset is silently edited. These controls do not make movement free, increase food energy, remove old age or turn on development support. Use a new checkpoint path for changed simulation code; never bypass source compatibility.
+
+The conditional reproduction-margin fallback was withdrawn without running it when storage-aware harvesting passed screening. Its unused runtime flag/allowlist were removed; the considered plan remains in git history. It is not another active tuning knob.
 
 Energy fixtures cover blocked-attempt/idle billing, unchanged non-movement charges under the .85 scalar, partial-food mass preservation, real pouch funding, no extra full-body energy and cost/harvest settings persisting through reincarnation. Per-category expense/loss totals reconcile with existing whole-run counters. Default physical/RNG/carry parity and ecological regression checks are being verified before handoff. Final results and runtime decision will be added after the corrected-storage screen.

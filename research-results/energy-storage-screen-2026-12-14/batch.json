@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "10c356bba77b5d607a648cdb86629463fe74ee75e3bee92752c3ebf5a16971f4",
+  "sourceHash": "c0b6421368c6ba90128c048a72bc5d5e3bd20f9033114694e52db103afa0be9c",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "energy-storage-screen-2026-12-14",
+    "question": "Correct the body-only partial-harvest capacity mismatch: admit actual own legal pouch headroom as well as body room. Unbankable remainder stays on the food tile; same yields, generation, movement, age and paid structure rules. This is a separately frozen source, not retroactively changing the body-only prototype outcomes. Same predeclared survival/population/bond guards; no learned policy, no subsidy or combined move discount.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      2000
+    ],
+    "seedBlocks": {
+      "screening": [
+        713301,
+        713317,
+        713333
+      ]
+    },
+    "control": "baseline",
+    "primaryMetric": "starvationDeaths",
+    "treatments": [
+      {
+        "id": "baseline",
+        "overrides": {}
+      },
+      {
+        "id": "partial",
+        "overrides": {
+          "ecology.partialHarvesting.enabled": true
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 3,
+      "maxJobSeconds": 1200,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "screening"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-12-13T18:29:23.115Z",
+      "workers": 3,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 6,
+      "identity": {
+        "sourceHash": "c0b6421368c6ba90128c048a72bc5d5e3bd20f9033114694e52db103afa0be9c",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "12e0bf00b9bdc309da651f51f7c7ae0640551000",
+        "branch": "codex/energy-balance",
+        "dirtyStatus": "M research-results/guided-image-memory-task.json\n?? NEXT_STEP_SELECTIVE_COMMUNICATION_2026-11-09.md\n?? REINCARNATION_DEPLOYMENT_HANDOFF.md"
+      },
+      "finishedAt": "2026-12-13T18:48:59.125Z",
+      "completed": 6,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}
