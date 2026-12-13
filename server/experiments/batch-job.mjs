@@ -10,6 +10,7 @@ import {simulationStateDigest} from './batch-state.mjs';
 import {messageSnapshot,validateMessaging} from '../simulation/local-messaging.js';
 import {prepareResourcePolicies,resourcePolicySnapshot,validateResourcePolicy} from '../simulation/resource-policy.js';
 import {experienceMemorySnapshot,validateExperienceMemory} from '../simulation/experience-memory.js';
+import {validateDelivery} from '../simulation/pantry-delivery.js';
 
 const sum=object=>Object.values(object??{}).reduce((a,b)=>a+b,0);
 const deaths=sim=>sim.energyEconomics.deaths;
@@ -27,6 +28,7 @@ export function runJob(job,{onFinal}={}) {
     const controller=new ReincarnationController({seed:job.seed,cycleTicks:job.cycleTicks,adaptiveMorphologyEnabled:true});
     controller.applyRecipe(sim,controller.chooseRecipe());sim.stop();
     validateMessaging(sim);
+    validateDelivery(sim);
     validateExperienceMemory(sim);
     validateResourcePolicy(sim);prepareResourcePolicies(sim);
     const initialPolicies=resourcePolicySnapshot(sim);
@@ -39,6 +41,7 @@ export function runJob(job,{onFinal}={}) {
       experienceFeedback:0,experienceAdmitted:0,experienceOrdinaryAdmitted:0,experienceCost:0,experienceInherited:0,experienceShared:0,experienceChoices:0,experienceBiasedChoices:0,
       experienceCommittedBirths:0,experienceBirthSurvived50:0,experienceBirthDiedBefore50:0,experienceBirthCensored:0,
       experienceSquaredError:0,experienceMeanSquaredError:0,experienceAbandonedDeath:0,
+      deliveryCriticalTicks:0,deliveryCriticalWithReachableStock:0,deliveryCriticalWithAdjacentStock:0,
       organismTicks:0,fastPantryFed:0,nurseryFood:0,nurseryBirths:0,nurserySurvived50:0,nurseryDiedBefore50:0,nurseryCensored:0,
       nurseryAfterParentDeath50:0,nurseryAfterAgeDeath50:0,nurseryHandoverCensored:0,nurseryMissingParent:0};
     let opening=pantrySnapshot(sim).stored??0,peakHeap=process.memoryUsage().heapUsed;
@@ -117,6 +120,8 @@ export function runJob(job,{onFinal}={}) {
       metrics.ageDeaths+=(deaths(sim)['maximum age']??0)-(before.deaths['maximum age']??0);
       metrics.pantryFed+=(p.memberDelivered??0)-(before.pantry.memberDelivered??0);
       metrics.pantryBondFuel+=(p.bondDelivered??0)-(before.pantry.bondDelivered??0);
+      for(const key of ['deliveryCriticalTicks','deliveryCriticalWithReachableStock','deliveryCriticalWithAdjacentStock'])
+        metrics[key]+=(p[key]??0)-(before.pantry[key]??0);
       metrics.operatingExpense+=sum(sim.energyEconomics.expenses)-before.expenses;
       metrics.energyLoss+=sum(sim.energyEconomics.losses)-before.loss;
       const msg=messageSnapshot(sim);

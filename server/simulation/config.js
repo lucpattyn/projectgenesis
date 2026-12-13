@@ -436,6 +436,8 @@ export const BASE_CONFIG = {
       reliableReservesEnabled: false,
       savingsFraction: 0.15,
       adaptiveReuseEnabled: true,
+      deliveryPolicy: 'legacy',
+      deliveryAuditEnabled: false,
       transferPerTick: 0.5,
       maximumLoopSize: 8,
       capacityMealsPerMember: 0.5,

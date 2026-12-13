@@ -1,5 +1,6 @@
 import {stock,total,cargoTotal,storedTotal,stats,loss,operatingTarget,foodMarker,
  messagingMode,remainingBandwidth,spendBandwidth} from './pantry-inventory.js';
+import {runway} from './pantry-delivery.js';
 
 export const MESSAGE_MODES=['reference','local-only','real','shuffled'];
 const ROUTES=32,SEEN=64,CARGO=32;
@@ -106,6 +107,8 @@ export function processLocalMessaging(sim,network) {
   const amount=mode==='shuffled'?(shuffled.get(member.id)??0):ownNeed(sim,member);
   const packet={id:`${epoch}:${member.id}:${++state.sequence}`,epoch,origin:member.id,created:tick,
    expires:tick+p.lifetimeTicks,hops:0,amount:Math.min(capacity,amount)};
+  if(sim.config.bond.foodPantries.deliveryPolicy==='urgent')
+   packet.deadline=tick+Math.min(p.lifetimeTicks,Math.max(1,runway(member)));
   state.lastAdvertised=tick;state.seen.set(packet.id,packet.expires);
   state.routes.set(packet.id,{packet,via:null,sent:new Set(),supplied:0,used:0});
   s.advertisements++;if(packet.amount>0)s.positiveAdvertisements++;
@@ -154,8 +157,12 @@ export function processLocalMessaging(sim,network) {
    if(receiver)entry.amount-=move(member,receiver,entry,entry.amount);
   }
   member.messageCargo=(member.messageCargo??[]).filter(entry=>entry.amount>0);
-  const routes=rotate([...state.routes.values()].filter(r=>r.via!==null&&r.packet.amount>r.supplied)
+  let routes=rotate([...state.routes.values()].filter(r=>r.via!==null&&r.packet.amount>r.supplied)
     .sort((a,b)=>a.packet.created-b.packet.created||a.packet.id.localeCompare(b.packet.id)),tick%Math.max(1,state.routes.size));
+  // Only locally received advertisements are ranked. No donor reads a remote
+  // organism's current state; stale deadlines cannot make extra food/bandwidth.
+  if(sim.config.bond.foodPantries.deliveryPolicy==='urgent')
+   routes.sort((a,b)=>(a.packet.deadline??a.packet.expires)-(b.packet.deadline??b.packet.expires));
   for(const route of routes) {
    const receiver=members.get(route.via);if(!receiver||!validLink(member.id,receiver.id))continue;
    for(const color of ['GREEN','BLUE']) {

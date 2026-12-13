@@ -15,6 +15,7 @@ import { setMorphologyField, MORPHOLOGY_PROFILES } from "./simulation/adaptive-m
 import {validateMessaging} from './simulation/local-messaging.js';
 import {validateResourcePolicy} from './simulation/resource-policy.js';
 import {validateExperienceMemory} from './simulation/experience-memory.js';
+import {validateDelivery} from './simulation/pantry-delivery.js';
 
 const serverSessionId = randomUUID();
 const simulation = new Simulation(DEFAULT_CONFIG);
@@ -41,8 +42,10 @@ if(adaptiveEnabled) {
   simulation.config.bond.foodPantries.enabled=process.env.GENESIS_FOOD_PANTRIES!=='0';
   simulation.config.bond.foodPantries.reliableReservesEnabled=process.env.GENESIS_PANTRY_RESERVES!=='0';
   if(process.env.GENESIS_PANTRY_REUSE!==undefined)simulation.config.bond.foodPantries.adaptiveReuseEnabled=process.env.GENESIS_PANTRY_REUSE==='1';
+  simulation.config.bond.foodPantries.deliveryPolicy=process.env.GENESIS_DELIVERY_POLICY??'legacy';
 }
 validateMessaging(simulation);
+validateDelivery(simulation);
 validateResourcePolicy(simulation);
 Object.assign(simulation.config.bond.experienceMemory,{
  mode:process.env.GENESIS_EXPERIENCE_MEMORY??'off',

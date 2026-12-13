@@ -5,6 +5,7 @@ import {COLORS,stock,total,cargoTotal,storedTotal,stats,loss,operatingTarget,foo
 import {processLocalMessaging} from './local-messaging.js';
 import {prepareResourcePolicies,savingsFraction} from './resource-policy.js';
 import {recordSupportExperience} from './experience-memory.js';
+import {deliveryOrder,auditDelivery} from './pantry-delivery.js';
 export const pantriesEnabled=sim=>Boolean(sim.config.bond.adaptiveMorphology?.enabled && sim.config.bond.foodPantries?.enabled);
 
 function canonical(ids) {
@@ -181,7 +182,7 @@ export function prepareFoodPantries(sim) {
   pouch[color]-=spoiled;s.spoiled+=spoiled;loss(sim,'pantrySpoilage',spoiled);
  }
  // Snapshot needs: incoming food cannot be relayed repeatedly in one tick.
- for(const member of members.values()) {
+ for(const member of deliveryOrder(sim,[...members.values()])) {
   const target=operatingTarget(sim,member);
   let need=Math.max(0,target-member.energy);
   for(const donor of [member,...neighbors.get(member.id)]) {
@@ -234,6 +235,7 @@ export function prepareFoodPantries(sim) {
   }
  }
  if(policy.adaptiveReuseEnabled){processLocalMessaging(sim,network);routePantryFood(sim,network);}
+ auditDelivery(sim,network);
  for(const member of members.values())member.pantryPreviousEnergy=member.energy;
 }
 
