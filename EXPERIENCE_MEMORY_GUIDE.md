@@ -8,7 +8,7 @@ After actually helping an adjacent bonded member with a substantial meal or emer
 
 A four-coefficient online predictor relates that outcome to an intercept and three local inputs: relative remaining life, operating-energy buffer and decaying support history on that connection. Weights start at zero. A mean-only predictor is recorded as a simple comparison. Coefficients and confidence fade every tick. No archive of coordinates, successful shapes or unlimited episodes accumulates.
 
-The acquired predictor can bias a bounded fraction of otherwise legal local offspring site/partner choices. The original first legal choice remains the fallback. This first experiment does not prioritize food away from the hungriest members or add another reproduction impulse. Ordinary renewal honors the selected anchor only if it already qualifies for the old paid two-anchor action, with the same seed budget and no extra partner. `Biased plans` are proposals; `committedBirths`/the visible `applied births` count an actual changed placement or paid anchor, not necessarily a rescued bond. Offspring survival is measured separately.
+The acquired predictor can bias a bounded fraction of otherwise legal local offspring site/partner choices. The original first legal choice remains the fallback. This first experiment does not prioritize food away from the hungriest members or add another reproduction impulse. Ordinary choices happen at the actual paid commitment: a single parent-link seed can instead fund one eligible local mentor, and a two-anchor renewal can replace its second eligible anchor. The seed budget and number of paid allocations do not increase. Ordinary birth positions keep their original ordering. `Biased plans` are proposals; `committedBirths`/the visible `applied births` count an actual changed placement or paid anchor, not necessarily a rescued bond. Offspring survival is measured separately. Self age/energy is observable when evaluating the parent fallback; no self-support episode is invented.
 
 ## Children and neighbours
 
@@ -42,19 +42,19 @@ Startup variables:
 
 | Variable | Values | Stable/default |
 |---|---|---|
-| `GENESIS_EXPERIENCE_MEMORY` | `off`, `observe`, `learn`, `permuted` | `off` |
+| `GENESIS_EXPERIENCE_MEMORY` | `off`, `observe`, `learn`, `permuted`, `random` | `off` |
 | `GENESIS_EXPERIENCE_INHERITANCE` | `none`, `parent`, `scrambled` | `none` |
 | `GENESIS_EXPERIENCE_SHARING` | `0`, `1` | `0` |
 | `GENESIS_EXPERIENCE_ORDINARY_SUPPORT` | `0`, `1` | `0` |
 
-`observe` pays/learns without influencing choices. `permuted` and `scrambled` are research controls, not recommended world behaviours. Existing checkpoint settings take precedence over startup presets; checkpoint compatibility is strict, so do not load an old-code checkpoint by bypassing its fingerprint.
+`observe` pays/learns without influencing choices. `permuted`, `random` and `scrambled` are research controls, not recommended world behaviours. Random choice uses the same bounded confidence-limited opportunity but ignores the learned value ranking; it is not claimed to have identical switching frequency or later traffic. Existing checkpoint settings take precedence over startup presets; checkpoint compatibility is strict, so do not load an old-code checkpoint by bypassing its fingerprint.
 
 The ordinary-support revision also records full configured normal body-transfer quanta, rather than waiting for emergency/pantry transfers. It creates no extra exchange. Its smaller meals bear a larger recording-cost penalty. It is a separate research switch; do not assume more recorded lessons means better survival.
 
 Reproduce the initial local screen from its pinned code revision, not a later edited checkout:
 
 ```powershell
-node scripts/run-batch.mjs --manifest config/batches/experience-memory-actuated-screen.json --out data/experience-actuated --workers 2
+node scripts/run-batch.mjs --manifest config/batches/experience-memory-commitment-screen.json --out data/experience-commitment --workers 3
 ```
 
 Raw results include source hash, Node version, all seed outcomes, cycle transitions, pantry/cargo conservation checks, fees, feedback/choice counts, predictive errors, structural lifetimes, hunger exposure and CPU. No feature should become the default simply because its best seed looks attractive.

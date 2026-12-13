@@ -34,11 +34,17 @@ Observe/learn/permuted each had longest lineage 684, 209,901 bond-ticks, 322 hun
 
 The archive retains completed records, original metadata and its stale partial summary, explicitly labelled. Do not impute missing outcomes or combine this source with corrected trials. [Prototype status](research-results/experience-memory-ordinary-prototype-2026-12-13/STATUS.md).
 
-## Corrected actuation screen — running
+## Two-anchor actuation prototype — retired, incomplete
 
-Frozen source `e2a57cc`, hash `0d6c25bf4ee2fb3237fcffd92d1974c3790498e90b5697082ea57e56cee90a9b`. Manifest `config/batches/experience-memory-actuated-screen.json`: off, observe, learn, permuted, inherited, scrambled, shared, inherited+shared; same three screening seeds and 2,000-tick horizon. The first off/observe pair exactly reproduces the preceding controls. Actual changed births and their 50-tick survival/censoring are now separate from plan counts. A surviving child is not automatically a continuously bonded child.
+Frozen source `e2a57cc`, hash `0d6c25bf4ee2fb3237fcffd92d1974c3790498e90b5697082ea57e56cee90a9b`. Four seed-713301 records completed, 20 missing; two inheritance jobs were stopped unread. Its off/observe controls exactly reproduced the preceding source. The two-anchor action worked in the fixture but the active run still enacted zero choices: common births fund a single parent link instead, so there was no applicable alternative on that path. This is an action-opportunity limitation, not a favorable survival result. Data remain diagnostic and are not pooled with the final mechanism.
 
-Untouched held-out seeds reserved for a frozen candidate and relevant controls: 963451, 963477, 963499. These have not yet been run. Previously reserved sets remain unopened. No favorable validation result will be used to retune the mechanism in this session.
+## Final commitment-level screen — running
+
+Frozen mechanism `c5b2995`, manifest `config/batches/experience-memory-commitment-screen.json`. Ordinary choices occur at the actual paid seed commitment; the single parent-link allocation can fund an eligible adjacent existing mentor instead, without adding energy or another seed. The two-anchor action similarly chooses a paid second anchor. Ordinary positions stay at their baseline ordering. End-to-end cold/trained × one-/two-anchor tests prove the actual recipients and unchanged investment.
+
+Nine arms: off, observe, learn, permuted, random, inherited, scrambled, shared, inherited+shared; three original screening seeds, 2,000 ticks, at most three workers. Random ignores value ranking at a bounded confidence-limited opportunity, distinguishing a mentoring capability from useful experience content. Dynamic switching/traffic need not match after policies diverge. The initial 400/650-tick integration probes confirm real lessons/inherited priors/sharing and ledgers, but have not yet shown enacted choices or ecological gains; they are not positive survival results.
+
+Untouched held-out seeds reserved for a frozen candidate and relevant controls: 983451, 983477, 983499. These have not yet been run. All earlier reserved sets remain unopened. No favorable validation result will be used to retune this frozen mechanism. The declared screen gate still applies; a surviving child at 50 ticks is not automatically a continuously bonded child.
 
 ## Integrity and safety checks completed
 

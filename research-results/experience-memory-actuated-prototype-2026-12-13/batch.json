@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "135b2c0239f32373a4123dd6641f28848659dc763a48c9af0343d92dc0149797",
+  "sourceHash": "0d6c25bf4ee2fb3237fcffd92d1974c3790498e90b5697082ea57e56cee90a9b",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "experience-actuated-screen-2026-12-13",
+    "question": "Correct the dropped birth-anchor actuator: a learned ordinary-renewal partner replaces the otherwise first eligible partner, at the same existing paid two-anchor seed budget. Count enacted placements/anchors and actual offspring survival, not just proposed choices. Ordinary support enabled; separately compare local learning, weak inherited/scrambled priors, paid sharing and combination. Same predeclared continuity/bond-time/hunger screen gate; all variants exploratory. Previous incomplete ordinary screen retired for the wiring defect without inspecting its in-flight inheritance outcomes.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      2000
+    ],
+    "seedBlocks": {
+      "screening": [
+        713301,
+        713317,
+        713333
+      ],
+      "validation": [
+        963451,
+        963477,
+        963499
+      ]
+    },
+    "control": "observe",
+    "primaryMetric": "longestLineageTicks",
+    "treatments": [
+      {
+        "id": "off",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.ordinarySupportEnabled": true
+        }
+      },
+      {
+        "id": "observe",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.ordinarySupportEnabled": true,
+          "bond.experienceMemory.mode": "observe"
+        }
+      },
+      {
+        "id": "learn",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.ordinarySupportEnabled": true,
+          "bond.experienceMemory.mode": "learn"
+        }
+      },
+      {
+        "id": "permuted",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.ordinarySupportEnabled": true,
+          "bond.experienceMemory.mode": "permuted"
+        }
+      },
+      {
+        "id": "inherited",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.ordinarySupportEnabled": true,
+          "bond.experienceMemory.mode": "learn",
+          "bond.experienceMemory.inheritance": "parent"
+        }
+      },
+      {
+        "id": "scrambled",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.ordinarySupportEnabled": true,
+          "bond.experienceMemory.mode": "learn",
+          "bond.experienceMemory.inheritance": "scrambled"
+        }
+      },
+      {
+        "id": "shared",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.ordinarySupportEnabled": true,
+          "bond.experienceMemory.mode": "learn",
+          "bond.experienceMemory.sharing": true
+        }
+      },
+      {
+        "id": "inherited-shared",
+        "overrides": {
+          "bond.reserveAccess.nurseryEnabled": true,
+          "bond.experienceMemory.ordinarySupportEnabled": true,
+          "bond.experienceMemory.mode": "learn",
+          "bond.experienceMemory.inheritance": "parent",
+          "bond.experienceMemory.sharing": true
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 2,
+      "maxJobSeconds": 1500,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "screening"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-12-13T10:29:31.614Z",
+      "workers": 2,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 24,
+      "identity": {
+        "sourceHash": "0d6c25bf4ee2fb3237fcffd92d1974c3790498e90b5697082ea57e56cee90a9b",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "e2a57cc5337855be6e5d7b0c23214689ac0980b5",
+        "branch": "codex/experience-memory-loop",
+        "dirtyStatus": ""
+      }
+    }
+  ]
+}

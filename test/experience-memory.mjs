@@ -70,6 +70,17 @@ let {s,a,young,old}=fixture('off');const opening=a.energy,state=s.random.getStat
 recordSupportExperience(s,a,young,1);prepareExperienceMemory(s);
 assert.equal(a.experienceMemory,undefined);assert.equal(a.energy,opening);assert.equal(s.random.getState(),state);
 assert.equal(chooseExperienceSite(s,a,[{partner:young},{partner:old}]).partner,young);
+{
+ const f=fixture('random');
+ f.a.experienceMemory={weights:[1,-1,1,-1],confidence:1,localSamples:10,mean:.5,pending:[],lastShareTick:-Infinity};
+ const ecological=f.s.random.getState(),sequence=[];
+ for(let i=0;i<1000;i++)sequence.push(chooseExperienceSite(f.s,f.a,[{partner:f.young},{partner:f.old}]).partner.id);
+ assert.ok(f.s.experienceStats.biasedChoices>50&&f.s.experienceStats.biasedChoices<250);
+ f.s.experienceChoiceRandom=null;f.a.experienceMemory.weights=[-1,1,-1,1];
+ const again=Array.from({length:1000},()=>chooseExperienceSite(f.s,f.a,[{partner:f.young},{partner:f.old}]).partner.id);
+ assert.deepEqual(sequence,again,'random capability control ignores learned value content');
+ assert.equal(f.s.random.getState(),ecological);
+}
 ({s,a,young,old}=fixture());
 s.bonds.set(s.bondKey(a.id,young.id),{firstId:a.id,secondId:young.id,reserve:3});
 a.energy=0;recordSupportExperience(s,a,young,1);assert.equal(a.energy,0);assert.equal(a.experienceMemory.pending.length,0);
