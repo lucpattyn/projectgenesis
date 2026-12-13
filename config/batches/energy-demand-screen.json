@@ -1,0 +1,12 @@
+{
+ "schemaVersion":1,"id":"energy-demand-screen-2026-12-14",
+ "question":"New exploratory supply/demand calibration AFTER partial-harvest validation failed, not a replacement winner for that question. Revisit the exact dose considered before held-out outcomes: existing reproduction food-units assumption 2.5→3.0. This gives a 20% provisioning margin, nominal soft cap 294→245. No partial harvesting, movement discount, new food, age changes or extra support. Same hunger/bond/population/severe-loss guards. If screening qualifies, confirm ONLY on new untouched seeds 431451/431477/431499; never reuse 421xxx. This is the final biological adjustment in this work pass.",
+ "profile":"adaptive-foraging","cycleTicks":1000,"sampleEvery":250,"horizons":[2000],
+ "seedBlocks":{"screening":[713301,713317,713333]},
+ "control":"baseline","primaryMetric":"starvationDeaths",
+ "treatments":[
+  {"id":"baseline","overrides":{}},
+  {"id":"provision3","overrides":{"ecology.reproductionFoodUnitsPerOrganism":3}}
+ ],
+ "resources":{"maxWorkers":3,"maxJobSeconds":1200,"workerHeapMb":512}
+}

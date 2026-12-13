@@ -1,0 +1,12 @@
+{
+ "schemaVersion":1,"id":"energy-demand-validation-2026-12-14",
+ "question":"Only if provision3 screening qualifies: independent confirmation of the newly declared supply/demand calibration. Untouched seeds, no policy tuning after opening results, no winner swap, same hunger/bond/population/severe-loss guards. This is not rescue of the failed partial-harvesting validation, and its earlier 421xxx seeds are not reused.",
+ "profile":"adaptive-foraging","cycleTicks":1000,"sampleEvery":250,"horizons":[2000],
+ "seedBlocks":{"validation":[431451,431477,431499]},
+ "control":"baseline","primaryMetric":"starvationDeaths",
+ "treatments":[
+  {"id":"baseline","overrides":{}},
+  {"id":"provision3","overrides":{"ecology.reproductionFoodUnitsPerOrganism":3}}
+ ],
+ "resources":{"maxWorkers":3,"maxJobSeconds":1200,"workerHeapMb":512}
+}

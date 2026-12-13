@@ -239,10 +239,10 @@ export function prepareFoodPantries(sim) {
  for(const member of members.values())member.pantryPreviousEnergy=member.energy;
 }
 
-export function storeHarvest(sim,member,result,storageMembers=null) {
+export function storeHarvest(sim,member,result) {
  if(!pantriesEnabled(sim)||!member.alive||!result.consumedEnergy||!COLORS.includes(result.consumedResource))return;
  if(sim.config.bond.foodPantries.adaptiveReuseEnabled
-  ? !(storageMembers??pantryNetwork(sim).distance).has(member.id)
+  ? !pantryNetwork(sim).distance.has(member.id)
   : !closedLoops(sim).some(loop=>loop.memberIds.includes(member.id)))return;
  const policy=sim.config.bond.foodPantries,pouch=stock(member),s=stats(sim);
  const capacity=sim.config.organism.foodEnergy*policy.capacityMealsPerMember;
