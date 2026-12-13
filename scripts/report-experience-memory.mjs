@@ -7,12 +7,14 @@ for(const name of (await readdir(join(directory,'runs'))).filter(n=>n.endsWith('
  const record=JSON.parse(await readFile(join(directory,'runs',name),'utf8'));
  if(record.status!=='completed'){results.push({seed:record.job.seed,treatment:record.job.treatment,status:record.status});continue;}
  const o=record.outcome,n=o.experienceFeedback;
+ const mode=batch.manifest.treatments.find(t=>t.id===record.job.treatment)?.overrides['bond.experienceMemory.mode']??'off';
  results.push({seed:record.job.seed,treatment:record.job.treatment,ticks:record.job.ticks,status:record.status,
   longest:o.longestLineageTicks,bondTicks:o.bondTicks,hunger:o.starvationDeaths,organismTicks:o.organismTicks,hungerPer1000:o.hungerPer1000,
   finalPopulation:o.finalPopulation,finalBonds:o.finalBonds,lessons:n,plans:o.experienceChoices,changedPlans:o.experienceBiasedChoices,
   committedBirths:o.experienceCommittedBirths??null,changedBirthSurvived50:o.experienceBirthSurvived50??null,
   inherited:o.experienceInherited,shared:o.experienceShared,ordinaryAdmitted:o.experienceOrdinaryAdmitted??0,fees:o.experienceCost,
-  modelMSE:n?o.experienceSquaredError/n:null,meanMSE:n?o.experienceMeanSquaredError/n:null,
+  feedbackTargetMSE:n?o.experienceSquaredError/n:null,feedbackMeanMSE:n?o.experienceMeanSquaredError/n:null,
+  targetType:mode==='permuted'?'mismatched control labels, NOT truthful accuracy':'observed local outcomes',
   cpuMs:record.cost.threadCpuMs,wallMs:record.cost.wallMs,
   cycleCensored:o.cycles.reduce((v,c)=>v+(c.outgoingExperience?.pending??0),0),
   pending:o.finalExperienceMemory?.pending??0,deathAbandoned:o.experienceAbandonedDeath});
