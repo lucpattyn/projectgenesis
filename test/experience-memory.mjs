@@ -130,14 +130,16 @@ chooseExperienceSite(original.sim,donor,[{partner:donor},{partner:receiver}]);
 assert.ok(original.sim.experienceChoiceRandom,'non-ecological choice RNG exists in checkpoint');
 const duplicate=scene();restoreCheckpoint(duplicate.sim,duplicate.controller,
  decodeCheckpoint(captureCheckpoint(original.sim,original.controller,fingerprint),fingerprint));
+let feedbackSeen=original.sim.experienceStats?.feedback??0;
 for(let i=0;i<55;i++){
  original.sim.step();original.controller.observe(original.sim);duplicate.sim.step();duplicate.controller.observe(duplicate.sim);
  assert.deepEqual(decodeCheckpoint(captureCheckpoint(original.sim,original.controller,fingerprint),fingerprint),
   decodeCheckpoint(captureCheckpoint(duplicate.sim,duplicate.controller,fingerprint),fingerprint),'memory checkpoint replay');
+ feedbackSeen=Math.max(feedbackSeen,original.sim.experienceStats?.feedback??0);
 }
 assert.ok(original.controller.cycle>=1);
-assert.ok((original.sim.experienceStats?.feedback??0)>0,'real ordinary support supplies ecological feedback');
+assert.ok(feedbackSeen>0,'real ordinary support supplies ecological feedback before/after world counter reset');
 console.log(JSON.stringify({fixedTask:'passed',...controlled,feedback:real.s.experienceStats.feedback,
  realDecisions:real.s.experienceStats.biasedChoices,
- ecologicalFeedback:experienceMemorySnapshot(original.sim).feedback??0}));
+ largestWorldFeedback:feedbackSeen}));
 process.exit(0);
