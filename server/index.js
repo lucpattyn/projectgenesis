@@ -51,11 +51,6 @@ if(adaptiveEnabled) {
     if(!Number.isFinite(factor)||factor<.5||factor>1.5)throw new Error('Movement multiplier must be within 0.5–1.5');
     simulation.config.organism.moveCost*=factor;
   }
-  if(process.env.GENESIS_REPRODUCTION_FOOD_UNITS!==undefined){
-    const units=Number(process.env.GENESIS_REPRODUCTION_FOOD_UNITS);
-    if(!Number.isFinite(units)||units<2||units>5)throw new Error('Reproduction food units must be within 2–5');
-    simulation.config.ecology.reproductionFoodUnitsPerOrganism=units;
-  }
 }
 Object.assign(simulation.config.bond.experienceMemory,{
  mode:process.env.GENESIS_EXPERIENCE_MEMORY??'off',

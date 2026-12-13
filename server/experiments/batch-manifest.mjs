@@ -14,8 +14,7 @@ const booleanPaths=['bond.foodPantries.enabled','bond.foodPantries.adaptiveReuse
  'ecology.partialHarvesting.enabled'];
 const numericPaths={'bond.reproductionRunway.horizonTicks':[1,500],
  'bond.foodPantries.savingsFraction':[0,1],'bond.loopCirculation.efficiency':[0.01,1],
- 'bond.localMessaging.cooldownTicks':[1,128],'organism.moveCost':[.5,1.5],
- 'ecology.reproductionFoodUnitsPerOrganism':[2,5]};
+ 'bond.localMessaging.cooldownTicks':[1,128],'organism.moveCost':[.5,1.5]};
 const enumPaths={'bond.foodPantries.deliveryPolicy':['legacy','urgent'],'bond.experienceMemory.mode':['off','observe','learn','permuted','random'],
  'bond.experienceMemory.inheritance':['none','parent','scrambled'],
  'bond.localMessaging.mode':['reference','local-only','real','shuffled'],

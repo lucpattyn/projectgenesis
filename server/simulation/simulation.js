@@ -293,6 +293,8 @@ export class Simulation {
     // body. No component/global room is promised. StoreHarvest rechecks the
     // live route before capture, so a broken chamber can only lose overflow.
     const harvestStorageIds=this.config.ecology.partialHarvesting.enabled?pantryStorageMembers(this):null;
+    const cacheHarvestCapture=Boolean(harvestStorageIds&&this.config.bond.foodPantries.adaptiveReuseEnabled);
+    let harvestCaptureIds=cacheHarvestCapture?harvestStorageIds:null;
     const pendingLoopStarvation=[];
     occupiedBefore = new Set(this.organisms.filter((item) => item.alive).map((item) => `${item.x},${item.y}`));
     updateEnergyConservation(this);
@@ -342,7 +344,13 @@ export class Simulation {
       });
 
       organism.lastConsumedEnergy = result.consumedEnergy ?? 0;
-      storeHarvest(this,organism,result);
+      // During this actor loop existing bonded members cannot independently
+      // move and bonds are not added/removed. Death is the only live-route
+      // invalidation. Admission keeps its original start-of-loop snapshot;
+      // only the repeated, exact capture-eligibility lookup is cached.
+      if(cacheHarvestCapture&&!organism.alive)harvestCaptureIds=null;
+      if(cacheHarvestCapture&&organism.alive&&harvestCaptureIds===null)harvestCaptureIds=pantryStorageMembers(this);
+      storeHarvest(this,organism,result,harvestCaptureIds);
       capturePassingOverflow(this,organism,result);
       organism.lastOperatingExpense=Object.values(result.energyFlow.expenses).reduce((sum,value)=>sum+value,0);
       applyMorphologyEnvironment(this, organism);
@@ -424,7 +432,7 @@ export class Simulation {
 
       if (organism.alive) {
         occupiedBefore.add(`${organism.x},${organism.y}`);
-      }
+      } else if(cacheHarvestCapture)harvestCaptureIds=null;
     }
     this.recordEnvironmentMemoryReads();
 

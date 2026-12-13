@@ -1,0 +1,9 @@
+{
+ "schemaVersion":1,"id":"energy-cache-replay-2026-12-14",
+ "question":"Technical replay of the slow completed 713317 corrected-partial run with exact live-route eligibility caching. Require identical complete outcome digest to pre-cache c0b642 source. CPU/wall may differ. This is not a new biological seed, selection trial or changed energy rule.",
+ "profile":"adaptive-foraging","cycleTicks":1000,"sampleEvery":250,"horizons":[2000],
+ "seedBlocks":{"screening":[713317]},
+ "control":"partial","primaryMetric":"starvationDeaths",
+ "treatments":[{"id":"partial","overrides":{"ecology.partialHarvesting.enabled":true}}],
+ "resources":{"maxWorkers":1,"maxJobSeconds":1200,"workerHeapMb":512}
+}
