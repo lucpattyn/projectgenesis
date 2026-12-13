@@ -78,5 +78,19 @@ assert.equal(restored.reserveNurseryCohort[0].child,restored.organisms.find(m=>m
 for(let i=0;i<50;i++){s.step();restored.step();}
 assert.deepEqual(restored.getSnapshot(),s.getSnapshot(),'active nursery/feeding trajectory resumes exactly');
 assert.equal(restored.random.getState(),s.random.getState());
+assert.equal(restored.reserveNurseryRandom.getState(),s.reserveNurseryRandom.getState());
+// A failed attempt cannot create a false improvement by rerolling the world.
+const rejected=fixture().s,control=fixture().s;
+for(const instance of [rejected,control]){
+ instance.organisms[0].age=Math.ceil(instance.config.organism.maxAge*.6);instance.organisms[0].energy=90;
+ for(const m of instance.organisms.slice(0,4))m.foodPantry.BLUE=40;
+ instance.config.bond.reserveAccess.fastFeedingEnabled=false;
+ instance.getReproductionOpportunity=()=>({opportunity:.5});
+}
+control.config.bond.reserveAccess.nurseryEnabled=false;rejected.reserveNurseryRandom=()=>1;
+for(let i=0;i<50;i++){rejected.step();control.step();}
+const physical=value=>JSON.parse(JSON.stringify(value,(key,v)=>key==='reserveAccess'?undefined:v));
+assert.deepEqual(physical(rejected.getSnapshot()),physical(control.getSnapshot()),'failed attempts preserve physical trajectory');
+assert.equal(rejected.random.getState(),control.random.getState());
 console.log('Reserve access: funded-loop urgent meals, per-hop losses/ownership, no remote food, paid local birth/seeds, no rejuvenation/duplication, bounded replacement and off/unpaid/site/age/budget controls passed.');
 process.exit(0);

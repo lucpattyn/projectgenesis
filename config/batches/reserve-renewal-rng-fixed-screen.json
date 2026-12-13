@@ -1,0 +1,13 @@
+{
+ "schemaVersion":1,"id":"reserve-renewal-independent-rng-screen-2026-12-13",
+ "question":"With failed nursery attempts isolated from ecological RNG, compare paid local parent/peer-linked renewal against no intervention. Earlier nursery performance screens were confounded and are superseded.",
+ "profile":"adaptive-foraging","cycleTicks":1000,"sampleEvery":250,"horizons":[1200],
+ "seedBlocks":{"screening":[160104,160121,160138],"validation":[884321,993721]},
+ "control":"off","primaryMetric":"bondTicks",
+ "treatments":[
+  {"id":"off","overrides":{}},
+  {"id":"parent-linked","overrides":{"bond.reserveAccess.nurseryEnabled":true}},
+  {"id":"peer-linked","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.reserveAccess.peerConnectionsEnabled":true}}
+ ],
+ "resources":{"maxWorkers":2,"maxJobSeconds":1200,"workerHeapMb":512}
+}

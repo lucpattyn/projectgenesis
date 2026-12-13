@@ -4,6 +4,7 @@ import {DIRECTIONS} from './config.js';
 import {stock,operatingTarget,stats as pantryStats,foodMarker} from './pantry-inventory.js';
 import {inheritResourcePolicy} from './resource-policy.js';
 import {recordRunwayBirth} from './reproduction-runway.js';
+import {createSeededRandom} from './utils.js';
 const add=(object,key,value)=>{object[key]=(object[key]??0)+value;};
 const counts=s=>(s.reserveAccessStats??={fed:0,feedingLoss:0,nurseryFood:0,nurseryLoss:0,births:0,
  deniedBudget:0,deniedSite:0,deniedCapacity:0,deniedPopulation:0});
@@ -104,7 +105,10 @@ export function handleReserveNursery(s){
    const original=parent.energy;parent.energy+=plan.delivered;
    let affordable;try{affordable=s.canAffordReproduction(parent);}finally{parent.energy=original;}
    if(!affordable){c.deniedBudget++;continue;}
-   if(s.random()>opportunity)break;
+   // Failed nursery attempts must not reroll unrelated food, movement or genome
+   // events. Actual births still use ordinary genetic reproduction and its RNG.
+   s.reserveNurseryRandom??=createSeededRandom((s.seed^0x39cbe71d)>>>0);
+   if(s.reserveNurseryRandom()>opportunity)break;
    // All eligibility and site checks precede the only inventory debit.
    commitFood(s,parent,plan,'nursery');const beforeBirth=parent.energy;
    const child=parent.reproduce(s.nextOrganismId++,site.position,s.config.organism,

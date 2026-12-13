@@ -1,0 +1,13 @@
+{
+ "schemaVersion":1,"id":"reserve-renewal-independent-rng-heldout-2026-12-13",
+ "question":"Frozen corrected nursery mechanisms on two verified-unused seeds. Prior validation on 782113/982451 was aborted for RNG confounding without inspecting outcomes; those seeds are retired. No further tuning on these validation results.",
+ "profile":"adaptive-foraging","cycleTicks":1000,"sampleEvery":250,"horizons":[2000],
+ "seedBlocks":{"screening":[160104,160121,160138],"validation":[884321,993721]},
+ "control":"off","primaryMetric":"bondTicks",
+ "treatments":[
+  {"id":"off","overrides":{}},
+  {"id":"parent-linked","overrides":{"bond.reserveAccess.nurseryEnabled":true}},
+  {"id":"peer-linked","overrides":{"bond.reserveAccess.nurseryEnabled":true,"bond.reserveAccess.peerConnectionsEnabled":true}}
+ ],
+ "resources":{"maxWorkers":2,"maxJobSeconds":1200,"workerHeapMb":512}
+}

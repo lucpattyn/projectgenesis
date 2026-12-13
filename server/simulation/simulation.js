@@ -1741,7 +1741,7 @@ export class Simulation {
     this.loopCirculationLast=[];this.loopCirculationAppliedTick=null;this.loopClosureContext=null;
     this.organismHarvestStats = null;
     this.wasteBasketStats=null;this.wasteBasketBudget=null;
-    this.reserveAccessStats=null;this.reserveNurseryCohort=[];
+    this.reserveAccessStats=null;this.reserveNurseryCohort=[];this.reserveNurseryRandom=null;
     this.organismHarvestTick = null;
     this.pantryTopologyCache=null;
     this.pantryStats=null;
