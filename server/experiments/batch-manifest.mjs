@@ -10,10 +10,11 @@ const booleanPaths=['bond.foodPantries.enabled','bond.foodPantries.adaptiveReuse
  'bond.organismHarvest.enabled','bond.organismHarvest.reserveCaptureEnabled','bond.organismHarvest.wasteCaptureEnabled','bond.loopCirculation.enabled','bond.loopCirculation.closureEnabled','bond.reproductionRunway.enabled',
  'bond.adaptiveMorphology.learningEnabled','bond.adaptiveMorphology.renewalEnabled',
  'bond.reserveAccess.fastFeedingEnabled','bond.reserveAccess.nurseryEnabled','bond.reserveAccess.peerConnectionsEnabled',
- 'bond.experienceMemory.sharing','bond.experienceMemory.ordinarySupportEnabled','bond.foodPantries.deliveryAuditEnabled','bond.localMessaging.positiveOnly'];
+ 'bond.experienceMemory.sharing','bond.experienceMemory.ordinarySupportEnabled','bond.foodPantries.deliveryAuditEnabled','bond.localMessaging.positiveOnly',
+ 'ecology.partialHarvesting.enabled'];
 const numericPaths={'bond.reproductionRunway.horizonTicks':[1,500],
  'bond.foodPantries.savingsFraction':[0,1],'bond.loopCirculation.efficiency':[0.01,1],
- 'bond.localMessaging.cooldownTicks':[1,128]};
+ 'bond.localMessaging.cooldownTicks':[1,128],'organism.moveCost':[.5,1.5]};
 const enumPaths={'bond.foodPantries.deliveryPolicy':['legacy','urgent'],'bond.experienceMemory.mode':['off','observe','learn','permuted','random'],
  'bond.experienceMemory.inheritance':['none','parent','scrambled'],
  'bond.localMessaging.mode':['reference','local-only','real','shuffled'],

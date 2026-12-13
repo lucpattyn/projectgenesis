@@ -44,6 +44,13 @@ if(adaptiveEnabled) {
   simulation.config.bond.foodPantries.reliableReservesEnabled=process.env.GENESIS_PANTRY_RESERVES!=='0';
   if(process.env.GENESIS_PANTRY_REUSE!==undefined)simulation.config.bond.foodPantries.adaptiveReuseEnabled=process.env.GENESIS_PANTRY_REUSE==='1';
   simulation.config.bond.foodPantries.deliveryPolicy=process.env.GENESIS_DELIVERY_POLICY??'legacy';
+  if(process.env.GENESIS_PARTIAL_HARVEST!==undefined)
+    simulation.config.ecology.partialHarvesting.enabled=process.env.GENESIS_PARTIAL_HARVEST==='1';
+  if(process.env.GENESIS_MOVE_COST_MULTIPLIER!==undefined){
+    const factor=Number(process.env.GENESIS_MOVE_COST_MULTIPLIER);
+    if(!Number.isFinite(factor)||factor<.5||factor>1.5)throw new Error('Movement multiplier must be within 0.5–1.5');
+    simulation.config.organism.moveCost*=factor;
+  }
 }
 Object.assign(simulation.config.bond.experienceMemory,{
  mode:process.env.GENESIS_EXPERIENCE_MEMORY??'off',

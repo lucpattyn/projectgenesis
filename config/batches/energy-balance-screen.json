@@ -1,0 +1,13 @@
+{
+ "schemaVersion":1,"id":"energy-balance-screen-2026-12-14",
+ "question":"Two small independent energy-budget adjustments, no stacked rescue: cap harvest at actual body headroom (leave the remainder as food) OR reduce move cost 15% from 1 to .85 consistently including reshape/forecasts. Keep baseline ecology, food generation, age, messaging reference, nursery and acquired memory unchanged. Screen against matched baseline before fresh validation; no favorable-seed selection.",
+ "profile":"adaptive-foraging","cycleTicks":1000,"sampleEvery":250,"horizons":[2000],
+ "seedBlocks":{"screening":[713301,713317,713333]},
+ "control":"baseline","primaryMetric":"starvationDeaths",
+ "treatments":[
+  {"id":"baseline","overrides":{}},
+  {"id":"partial","overrides":{"ecology.partialHarvesting.enabled":true}},
+  {"id":"move85","overrides":{"organism.moveCost":0.85}}
+ ],
+ "resources":{"maxWorkers":3,"maxJobSeconds":1200,"workerHeapMb":512}
+}
