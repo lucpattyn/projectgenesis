@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "1ed90607d7dc15bd953183f3137955cb69a64a405a8dd7c865b6a0e686bc91c5",
+  "sourceHash": "b38c6f6091a8cf590c39c19857feb184206b91ac3c622c048f12901ff133141f",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "energy-balance-screen-2026-12-14",
+    "question": "Two small independent energy-budget adjustments, no stacked rescue: cap harvest at actual body headroom (leave the remainder as food) OR reduce move cost 15% from 1 to .85 consistently including reshape/forecasts. Keep baseline ecology, food generation, age, messaging reference, nursery and acquired memory unchanged. Screen against matched baseline before fresh validation; no favorable-seed selection.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      2000
+    ],
+    "seedBlocks": {
+      "screening": [
+        713301,
+        713317,
+        713333
+      ]
+    },
+    "control": "baseline",
+    "primaryMetric": "starvationDeaths",
+    "treatments": [
+      {
+        "id": "baseline",
+        "overrides": {}
+      },
+      {
+        "id": "partial",
+        "overrides": {
+          "ecology.partialHarvesting.enabled": true
+        }
+      },
+      {
+        "id": "move85",
+        "overrides": {
+          "organism.moveCost": 0.85
+        }
+      }
+    ],
+    "resources": {
+      "maxWorkers": 3,
+      "maxJobSeconds": 1200,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "screening"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-12-13T18:19:55.922Z",
+      "workers": 3,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 9,
+      "identity": {
+        "sourceHash": "b38c6f6091a8cf590c39c19857feb184206b91ac3c622c048f12901ff133141f",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "1e4350c42df6f18ed48f4c4cf5855551456112bd",
+        "branch": "codex/energy-balance",
+        "dirtyStatus": "M research-results/guided-image-memory-task.json\n?? NEXT_STEP_SELECTIVE_COMMUNICATION_2026-11-09.md\n?? REINCARNATION_DEPLOYMENT_HANDOFF.md"
+      },
+      "finishedAt": "2026-12-13T18:28:51.820Z",
+      "completed": 9,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}

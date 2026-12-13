@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "manifestHash": "2fccff1e9a0a5de164f4c9391c69cd652000d7fb33ff5903b25a97ff82662cdf",
+  "sourceHash": "fa6a75264a60f6a888a26e9319b2f4016aca3bb29839214b5c74eb6e155485a2",
+  "nodeVersion": "v24.14.1",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "energy-audit-2026-12-14",
+    "question": "Read-only per-category energy accounting of the unchanged stable ecology over two worlds. No economic adjustments, positive-only requests, acquired memory or nursery. Distinguish waste/transfer/allocations from operating expenses before selecting a bounded change.",
+    "profile": "adaptive-foraging",
+    "cycleTicks": 1000,
+    "sampleEvery": 250,
+    "horizons": [
+      2000
+    ],
+    "seedBlocks": {
+      "screening": [
+        713301,
+        713317,
+        713333
+      ]
+    },
+    "control": "baseline",
+    "primaryMetric": "starvationDeaths",
+    "treatments": [
+      {
+        "id": "baseline",
+        "overrides": {}
+      }
+    ],
+    "resources": {
+      "maxWorkers": 2,
+      "maxJobSeconds": 1200,
+      "workerHeapMb": 512
+    }
+  },
+  "requestedBlocks": [
+    "screening"
+  ],
+  "invocations": [
+    {
+      "startedAt": "2026-12-13T18:17:38.906Z",
+      "workers": 2,
+      "blocks": [
+        "screening"
+      ],
+      "retryFailed": false,
+      "plannedNow": 3,
+      "identity": {
+        "sourceHash": "fa6a75264a60f6a888a26e9319b2f4016aca3bb29839214b5c74eb6e155485a2",
+        "nodeVersion": "v24.14.1",
+        "gitCommit": "80e1bce0f46f2a8a53f79e6adee5b425cd9654a8",
+        "branch": "codex/energy-balance",
+        "dirtyStatus": "M research-results/guided-image-memory-task.json\n?? NEXT_STEP_SELECTIVE_COMMUNICATION_2026-11-09.md\n?? REINCARNATION_DEPLOYMENT_HANDOFF.md"
+      },
+      "finishedAt": "2026-12-13T18:23:51.722Z",
+      "completed": 3,
+      "failed": 0,
+      "cancelled": false
+    }
+  ]
+}
