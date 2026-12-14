@@ -14,7 +14,7 @@ export function shareFreshHarvest(simulation, source, mealEnergy) {
     const withdrawn = Math.min(budget, (simulation.config.bond.supportThreshold-recipient.energy)/policy.efficiency);
     if (withdrawn <= 0) break;
     const delivered = withdrawn * policy.efficiency;
-    source.energy -= withdrawn; recipient.energy += delivered; budget -= withdrawn;
+    source.energy -= withdrawn; creditEnergy(simulation,recipient,delivered); budget -= withdrawn;
     result.withdrawn += withdrawn; result.delivered += delivered;
     if (cycle && !Object.hasOwn(cycle.memberStartEnergy,recipient.id)) result.external += delivered;
     simulation.harvestSupportStats.transfers++;
@@ -25,3 +25,4 @@ export function shareFreshHarvest(simulation, source, mealEnergy) {
   }
   return result;
 }
+import {creditEnergy} from './energy-accounting.js';

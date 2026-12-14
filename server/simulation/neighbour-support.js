@@ -16,7 +16,7 @@ export function supportFromNeighbourSurplus(simulation, recipient) {
     donor.energy -= withdrawal;
     donor.surplusSupportTick = simulation.simulationTicks;
     donor.surplusSupportSpent = spent + withdrawal;
-    recipient.energy += delivered;
+    creditEnergy(simulation,recipient,delivered);
     budget -= withdrawal;
     received += delivered;
     simulation.neighbourSupportStats.transfers += 1;
@@ -55,7 +55,7 @@ export function supportFromNeighbourSurplus(simulation, recipient) {
       const delivered=withdrawal*efficiency;
       edge.reserve-=withdrawal;
       edge.emergencyRelayTick=simulation.simulationTicks; edge.emergencyRelaySpent=spent+withdrawal;
-      recipient.energy+=delivered; received+=delivered; budget-=withdrawal;
+      creditEnergy(simulation,recipient,delivered); received+=delivered; budget-=withdrawal;
       simulation.neighbourSupportStats.transfers++;
       simulation.neighbourSupportStats.delivered+=delivered;
       simulation.neighbourSupportStats.lost+=withdrawal-delivered;
@@ -65,3 +65,4 @@ export function supportFromNeighbourSurplus(simulation, recipient) {
   }
   return received;
 }
+import {creditEnergy} from './energy-accounting.js';

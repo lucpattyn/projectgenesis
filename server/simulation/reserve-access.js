@@ -41,7 +41,7 @@ function planFood(s,loop,receiver,need){
 function commitFood(s,receiver,plan,kind){
  let delivered=0,lost=0;
  for(const t of plan.transfers){
-  stock(t.m)[t.color]-=t.gross;receiver.energy+=t.delivered;delivered+=t.delivered;lost+=t.gross-t.delivered;
+  stock(t.m)[t.color]-=t.gross;creditEnergy(s,receiver,t.delivered);delivered+=t.delivered;lost+=t.gross-t.delivered;
   recordSupportExperience(s,t.m,receiver,t.delivered);
   foodMarker(s,t.m,receiver,t.delivered,t.color,'pantry-release');
  }
@@ -160,3 +160,4 @@ export function handleReserveNursery(s){
 }
 export function reserveAccessSnapshot(s){return {...s.config.bond.reserveAccess,...(s.reserveAccessStats??{}),
  cohort:(s.reserveNurseryCohort??[]).map(e=>({childId:e.child.id,parentId:e.parent.id,age:e.child.age,alive:e.child.alive,tick:e.tick}))};}
+import {creditEnergy} from './energy-accounting.js';

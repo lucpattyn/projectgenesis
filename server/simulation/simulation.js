@@ -5,6 +5,7 @@ import { DEFAULT_BRAIN_GENERATOR } from "./brain-generator.js";
 import { DEFAULT_BRAIN_EXECUTOR } from "./brain-executor.js";
 import { DEFAULT_MUTATION_ENGINE } from "./mutation-engine.js";
 import { Organism } from "./organism.js";
+import {strictAccounting,operatingDebt,creditEnergy,settleOperatingDebt,recordOperatingSettlement,writeOffOperatingDebt,accountingSnapshot,accountingStats} from './energy-accounting.js';
 import { shrinkAtRiskComponents } from "./adaptive-shrinking.js";
 import { updateEnergyConservation } from "./energy-conservation.js";
 import { supportFromNeighbourSurplus } from "./neighbour-support.js";
@@ -318,7 +319,7 @@ export class Simulation {
         energyConservation: organism.energyConserving ? this.config.bond.energyConservation : null,
         world: this.world,
         occupiedKeys: occupiedBefore,
-        config: this.config.organism,
+        config: strictAccounting(this) ? {...this.config.organism,strictEnergyAccounting:true} : this.config.organism,
         ecologyConfig: this.config.ecology,
         signalConfig: this.config.signal,
         environmentMemoryConfig: this.config.environmentMemory,
@@ -342,9 +343,10 @@ export class Simulation {
       });
 
       organism.lastConsumedEnergy = result.consumedEnergy ?? 0;
+      recordOperatingSettlement(this,result);
       storeHarvest(this,organism,result);
       capturePassingOverflow(this,organism,result);
-      organism.lastOperatingExpense=Object.values(result.energyFlow.expenses).reduce((sum,value)=>sum+value,0);
+      organism.lastOperatingExpense=result.operatingSettlement?.requested??Object.values(result.energyFlow?.expenses??{}).reduce((sum,value)=>sum+value,0);
       applyMorphologyEnvironment(this, organism);
       let structuralAllocation = 0;
       let externalBondAllocation = 0;
@@ -918,7 +920,7 @@ export class Simulation {
         const release = Math.min(memoryPolicy.reproductionReserve, reserve);
         if (release > 0) {
           this.componentReserves.set(reserveKey, reserve - release);
-          organism.energy += release;
+          creditEnergy(this,organism,release);
           this.componentReserveWithdrawn += release;
         }
       }
@@ -1304,6 +1306,7 @@ export class Simulation {
   removeDeadOrganisms() {
     const deadOrganisms = this.organisms.filter((organism) => !organism.alive);
     for (const organism of deadOrganisms) {
+      writeOffOperatingDebt(this,organism);
       discardExperienceMemory(this,organism);
       captureDeathLeftovers(this,organism);
       loseDeadPantry(this,organism);
@@ -1328,6 +1331,7 @@ export class Simulation {
   }
 
   resetEnergyEconomics() {
+    delete this.energyAccounting;
     this.energyEconomics = {
       income: { food: 0, gateWork: 0 },
       expenses: { movement: 0, maintenance: 0, perception: 0, bonds: 0, bondReserveMaintenance: 0, gateWork: 0, memory: 0, signals: 0, idle: 0 },
@@ -2533,7 +2537,7 @@ export class Simulation {
       const ledger = episode.phaseAccounting?.[phase];
       if (!ledger) continue;
       ledger.startedTick ??= this.simulationTicks;
-      ledger.actionRecords += 1;
+      if(!result.operatingSettlementOnly) ledger.actionRecords += 1;
       for (const [key, value] of Object.entries(result.energyFlow?.income ?? {})) {
         if (Object.hasOwn(ledger.income, key)) ledger.income[key] += value ?? 0;
       }
@@ -3433,7 +3437,7 @@ export class Simulation {
       for (const member of [...members].sort((first, second) => first.energy - second.energy)) {
         const capacity = this.config.organism.reproductionThreshold * 1.8 * (member.genomeProfile.powers[3] ?? 1);
         const granted = Math.min(remaining, Math.max(0, capacity - member.energy));
-        member.energy += granted;
+        creditEnergy(this,member,granted);
         member.energyLedger.income.deathResidue = (member.energyLedger.income.deathResidue ?? 0) + granted;
         this.energyEconomics.income.deathResidue = (this.energyEconomics.income.deathResidue ?? 0) + granted;
         remaining -= granted;
@@ -3684,7 +3688,7 @@ export class Simulation {
     for (const recipient of transfers) {
       const transferred = recipient.transferred;
       if (transferred <= 0) continue;
-      recipient.organism.energy += transferred;
+      creditEnergy(this,recipient.organism,transferred);
       this.rewardUsefulBondWork(eater, new Set([recipient.organism.id]), transferred, "energy-sharing");
       this.energyTransfers.push({ fromId: eater.id, toId: recipient.organism.id, amount: Number(transferred.toFixed(2)), ttl: 6 });
       this.facetTransfers += 1;
@@ -3705,8 +3709,18 @@ export class Simulation {
     const potential = mealEnergy * this.config.facet.harvestBonusFraction * facet.strength;
     if (potential <= 0) return 0;
     const currentReserve = this.facetReserves.get(facet.key) ?? 0;
-    const granted = Math.min(potential, Math.max(0, this.config.facet.reserveCapacity - currentReserve));
+    settleOperatingDebt(this,eater);
+    const fundedRoom = strictAccounting(this)
+      ? Math.max(0,eater.energy-this.getReproductionEnergyFloor(eater)) : Infinity;
+    const granted = Math.min(potential, Math.max(0, this.config.facet.reserveCapacity - currentReserve),fundedRoom);
     if (granted <= 0) return 0;
+    if(strictAccounting(this)) {
+      eater.energy-=granted;
+      const s=accountingStats(this);
+      s.capitalFunded+=granted;s.capitalDebited+=granted;
+      eater.energyLedger.allocations.facetCapital=(eater.energyLedger.allocations.facetCapital??0)+granted;
+      this.energyEconomics.allocations.facetCapital=(this.energyEconomics.allocations.facetCapital??0)+granted;
+    }
     this.facetReserves.set(facet.key, currentReserve + granted);
     this.facetHarvests += 1;
     this.facetHarvestEnergy += granted;
@@ -3804,7 +3818,7 @@ export class Simulation {
         const need = supportTarget - member.energy;
         const amount = Math.min(spendableReserve, memberSupportTransfer, need);
         if (amount <= 0) continue;
-        member.energy += amount;
+        creditEnergy(this,member,amount);
         spendableReserve -= amount;
         this.componentReserveWithdrawn += amount;
         this.componentReserveMemberSupport += amount;
@@ -3847,7 +3861,7 @@ export class Simulation {
     if (!attachedBonds.length) return 0;
 
     const efficiency = 1 - this.config.bond.supportLossFraction;
-    let remainingNeed = this.config.bond.supportThreshold - member.energy;
+    let remainingNeed = this.config.bond.supportThreshold - member.energy + operatingDebt(member);
     let received = 0;
     for (const bond of attachedBonds) {
       if (remainingNeed <= 0) break;
@@ -3860,7 +3874,7 @@ export class Simulation {
       if (withdrawn <= 0) continue;
       const transferred = withdrawn * efficiency;
       bond.reserve -= withdrawn;
-      member.energy += transferred;
+      creditEnergy(this,member,transferred);
       remainingNeed -= transferred;
       received += transferred;
       this.bondSupportTransfers += 1;
@@ -4754,7 +4768,7 @@ export class Simulation {
     for (const organism of living.filter((item) => item.energy < this.config.bond.supportThreshold).sort((a, b) => a.energy - b.energy)) {
       if (budget <= 0) break;
       const amount = Math.min(budget, mode.memberSupportPerTick, this.config.bond.supportThreshold - organism.energy);
-      organism.energy += amount;
+      creditEnergy(this,organism,amount);
       budget -= amount;
       this.guidedSupportStats.memberSupport += amount;
     }
@@ -5076,6 +5090,7 @@ export class Simulation {
         totalPotentialEnergy: Number(this.primaryPotentialEnergy.toFixed(1))
       },
       energeticEconomics: {
+        ...(strictAccounting(this)?{accounting:accountingSnapshot(this)}:{}),
         ...this.energyEconomicsSnapshot(),
         overflowCapture: {
           ...this.config.overflowCapture,

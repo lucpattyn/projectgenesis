@@ -32,7 +32,7 @@ export function shrinkAtRiskComponents(simulation) {
     const capacity = simulation.config.organism.reproductionThreshold * 1.8 * (neighbour.genomeProfile.powers[3] ?? 1);
     const recovered = Math.min(stored * policy.recoveryEfficiency, Math.max(0, capacity - neighbour.energy));
     if (recovered <= 0) continue;
-    neighbour.energy += recovered;
+    creditEnergy(simulation,neighbour,recovered);
     terminal.energy = 0;
     terminal.alive = false;
     terminal.deathReason = 'adaptive reclamation';
@@ -53,3 +53,4 @@ export function shrinkAtRiskComponents(simulation) {
   }
   for (const key of simulation.shrinkHistory.keys()) if (!active.has(key)) simulation.shrinkHistory.delete(key);
 }
+import {creditEnergy} from './energy-accounting.js';

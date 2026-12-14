@@ -16,9 +16,12 @@ import {validateMessaging} from './simulation/local-messaging.js';
 import {validateResourcePolicy} from './simulation/resource-policy.js';
 import {validateExperienceMemory} from './simulation/experience-memory.js';
 import {validateDelivery} from './simulation/pantry-delivery.js';
+import {validateAccounting} from './simulation/energy-accounting.js';
+import {mkdir,appendFile,stat,rename} from 'node:fs/promises';
 
 const serverSessionId = randomUUID();
 const simulation = new Simulation(DEFAULT_CONFIG);
+simulation.config.energeticEconomics.accountingMode=process.env.GENESIS_ENERGY_ACCOUNTING??'strict';
 const adaptiveEnabled=process.env.GENESIS_ADAPTIVE_MORPHOLOGY !== '0';
 const profileName=process.env.GENESIS_MORPHOLOGY_PROFILE??'adaptive-foraging';
 if(adaptiveEnabled) {
@@ -66,6 +69,18 @@ Object.assign(simulation.config.bond.experienceMemory,{
 const reincarnation = new ReincarnationController({ cycleTicks: 1000,
   seed: Number(process.env.GENESIS_SEED??(adaptiveEnabled?160104:DEFAULT_CONFIG.universe.initialSeed)), enabled: true,
   adaptiveMorphologyEnabled: adaptiveEnabled });
+reincarnation.autonomousLab=process.env.GENESIS_AUTONOMOUS_LAB==='1';
+let labJournal=Promise.resolve();
+const journalPath=resolve('data/mac-lab/cycles.jsonl');
+function journalCycle() {
+  if(!reincarnation.autonomousLab)return;
+  const row={time:new Date().toISOString(),result:reincarnation.lastResult,carry:reincarnation.lastCarry,next:reincarnation.recipe};
+  labJournal=labJournal.then(async()=>{
+    await mkdir(resolve('data/mac-lab'),{recursive:true});
+    try {if((await stat(journalPath)).size>5_000_000)await rename(journalPath,journalPath+'.previous');}catch(error){if(error.code!=='ENOENT')throw error;}
+    await appendFile(journalPath,JSON.stringify(row)+'\n');
+  }).catch(error=>console.error('Cycle journal failed:',error.message));
+}
 const originalSimulationStep = simulation.step.bind(simulation);
 simulation.stop();
 const checkpointPath=process.env.GENESIS_CHECKPOINT_PATH?resolve(process.env.GENESIS_CHECKPOINT_PATH):null;
@@ -81,7 +96,7 @@ async function queueCheckpoint() {
 }
 simulation.step = () => {
   originalSimulationStep();
-  reincarnation.observe(simulation);
+  if(reincarnation.observe(simulation))journalCycle();
   if(checkpoints&&++ticksSinceCheckpoint>=checkpointInterval) {
     ticksSinceCheckpoint=0;
     queueCheckpoint().catch(error=>{
@@ -102,6 +117,12 @@ validateMessaging(simulation);
 validateDelivery(simulation);
 validateResourcePolicy(simulation);
 validateExperienceMemory(simulation);
+validateAccounting(simulation);
+if(reincarnation.autonomousLab) {
+  simulation.tickIntervalMs=100; // Ten scheduling opportunities/sec, speed one.
+  simulation.setSpeed(1);
+  simulation.resume();
+}
 if(checkpoints)await queueCheckpoint();
 simulation.start();
 const publicDir = join(process.cwd(), "public");
@@ -210,7 +231,7 @@ async function handleApi(request, response, url) {
     let state={...simulation.getSnapshot(),reincarnation:reincarnation.snapshot(simulation),
       persistence:checkpoints?{...checkpoints.status,resumedFrom:resumed?.source??null}:{enabled:false}};
     // Readout only; no new energy rule or actor-visible observation.
-    state.energyBudget={baseMoveCost:simulation.config.organism.moveCost,
+    state.energyBudget={accountingMode:simulation.config.energeticEconomics.accountingMode,baseMoveCost:simulation.config.organism.moveCost,
       foodUnitsPerOrganism:simulation.config.ecology.reproductionFoodUnitsPerOrganism,
       partialHarvest:Boolean(simulation.config.ecology.partialHarvesting.enabled)};
     if(checkpoints)state.telemetry={...state.telemetry,storage:'Bounded telemetry included in periodic world checkpoints; not a full replay log.'};
@@ -458,6 +479,7 @@ async function shutdown() {
   const closed=new Promise(resolve=>server.close(resolve));
   server.closeAllConnections();
   try {
+    await labJournal;
     await queueCheckpoint();if(checkpoints)await checkpoints.flush();
     await closed;process.exit(0);
   } catch(error){console.error(`Final checkpoint failed: ${error.message}`);process.exit(1);}

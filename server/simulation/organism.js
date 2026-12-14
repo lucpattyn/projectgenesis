@@ -1,6 +1,7 @@
 import { DEFAULT_CONFIG, DIRECTIONS, RESOURCE_TYPES, TILE_TYPES } from "./config.js";
 import { clamp, hueToColor, randomChoice } from "./utils.js";
 import { sampleGuidedInput } from "./guided-input.js";
+import {deferUnpaidOperating} from './energy-accounting.js';
 
 function resourceYield(resource, strengths) {
   const digestion = strengths[5] ?? 0;
@@ -121,7 +122,7 @@ export class Organism {
     if (world.isBurning(this.x, this.y)) {
       this.alive = false;
       this.deathReason = "fire";
-      return { consumedEnergy };
+      return { consumedEnergy,energyFlow };
     }
 
     const currentTile = world.getTile(this.x, this.y);
@@ -346,6 +347,7 @@ export class Organism {
   }
 
   finishAct(result, config) {
+    if (config.strictEnergyAccounting) deferUnpaidOperating(this,result);
     const energyCapacity = config.reproductionThreshold * 1.8 * (this.genomeProfile.powers[3] ?? 1) * (config.energyCapacityMultiplier ?? 1);
     result.overflowEnergy = Math.max(0, this.energy - energyCapacity);
     result.energyFlow.losses.capacityOverflow += result.overflowEnergy;

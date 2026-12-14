@@ -1,6 +1,7 @@
 // Bounded, inspectable world cycling for the exploratory intelligence branch.
 // A cycle changes environmental parameters, never organism code or learned data.
 import { Organism } from "./organism.js";
+import {labRecipe,applyLabGenes} from './evolution-lab.js';
 import {inheritResourcePolicy} from './resource-policy.js';
 import {inheritExperienceMemory} from './experience-memory.js';
 
@@ -81,6 +82,7 @@ export class ReincarnationController {
   }
 
   chooseRecipe() {
+    if(this.autonomousLab)return labRecipe(this);
     const recipes = this.recipes();
     // Explore every recipe once, then revisit the best-scoring recipe with a
     // new seed. This is a transparent bandit-like search, not pre-trained data.
@@ -197,6 +199,7 @@ export class ReincarnationController {
   }
 
   applyRecipe(simulation, recipe, carried = null) {
+    applyLabGenes(simulation,recipe);
     simulation.config.bond.resourceFundedSurvival.enabled = Boolean(recipe.resourceFunded);
     simulation.config.bond.usefulWorkReward.enabled = this.workRewardsEnabled;
     simulation.config.bond.adaptiveShrinking.enabled = this.adaptiveShrinkingEnabled;
@@ -292,6 +295,10 @@ export class ReincarnationController {
     this.history.push(completed);
     if (this.history.length > this.maximumHistory) this.history.shift();
     this.lastResult = completed;
+    if(this.autonomousLab) {
+      const unique=new Map([...(this.labArchive??[]),completed].map(r=>[r.generation,r]));
+      this.labArchive=[...unique.values()].sort((a,b)=>b.selectionScore-a.selectionScore).slice(0,3);
+    }
     this.generation += 1;
     this.cycle += 1;
     const next = this.chooseRecipe();
@@ -308,6 +315,7 @@ export class ReincarnationController {
       generation: this.generation,
       cycle: this.cycle,
       currentRecipe: this.recipe,
+      autonomousLab: Boolean(this.autonomousLab),
       evolutionEnabled: this.evolutionEnabled,
       workRewardsEnabled: this.workRewardsEnabled,
       adaptiveShrinkingEnabled: this.adaptiveShrinkingEnabled,

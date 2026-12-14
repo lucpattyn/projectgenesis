@@ -17,7 +17,7 @@ try{
   try{state=await(await fetch(base+'/api/state',{signal:AbortSignal.timeout(1000)})).json();break;}catch{await delay(50);}
  }
  assert.ok(state,logs);assert.equal(state.ecology.reproduction.carryingCapacity,245);
- assert.deepEqual(state.energyBudget,{baseMoveCost:1,foodUnitsPerOrganism:3,partialHarvest:false});
+ assert.deepEqual(state.energyBudget,{accountingMode:'legacy',baseMoveCost:1,foodUnitsPerOrganism:3,partialHarvest:false});
  const viewer=await(await fetch(base+'/api/state?view=viewer')).json();assert.deepEqual(viewer.energyBudget,state.energyBudget);
  assert.equal(state.bonding.localMessaging.mode,'reference');assert.equal(state.bonding.experienceMemory.mode,'off');
  assert.equal(state.guidedStructuralIntelligence.supportedDevelopment.enabled,false);

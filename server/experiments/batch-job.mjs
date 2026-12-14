@@ -11,6 +11,7 @@ import {messageSnapshot,validateMessaging} from '../simulation/local-messaging.j
 import {prepareResourcePolicies,resourcePolicySnapshot,validateResourcePolicy} from '../simulation/resource-policy.js';
 import {experienceMemorySnapshot,validateExperienceMemory} from '../simulation/experience-memory.js';
 import {validateDelivery} from '../simulation/pantry-delivery.js';
+import {accountingSnapshot,strictAccounting,operatingDebt} from '../simulation/energy-accounting.js';
 
 const sum=object=>Object.values(object??{}).reduce((a,b)=>a+b,0);
 const deaths=sim=>sim.energyEconomics.deaths;
@@ -47,6 +48,10 @@ export function runJob(job,{onFinal}={}) {
       nurseryAfterParentDeath50:0,nurseryAfterAgeDeath50:0,nurseryHandoverCensored:0,nurseryMissingParent:0};
     let opening=pantrySnapshot(sim).stored??0,peakHeap=process.memoryUsage().heapUsed;
     function check() {
+      if(strictAccounting(sim)) {
+        assert.ok(Math.abs(accountingSnapshot(sim).reconciliationError)<1e-6,'Actor operating ledger does not reconcile');
+        assert.ok(sim.organisms.every(m=>m.energy>=0&&operatingDebt(m)<1e-9),'Unpaid debt survived a tick boundary');
+      }
       const e=experienceMemorySnapshot(sim),fee=sim.config.bond.experienceMemory.eventCost;
       if(e.mode!=='off'){
         assert.ok(Math.abs((e.recordCost??0)-(e.admitted??0)*fee)<1e-7,'Experience admission fee mismatch');
@@ -157,6 +162,7 @@ export function runJob(job,{onFinal}={}) {
       }
       if(elapsed<job.ticks&&sim.simulationTicks>=job.cycleTicks) {
         check();const outgoing=controller.score(sim),outgoingMessages=messageSnapshot(sim),outgoingPolicies=resourcePolicySnapshot(sim),outgoingExperience=experienceMemorySnapshot(sim);
+        const outgoingAccounting=strictAccounting(sim)?accountingSnapshot(sim):null;
         controller.observe(sim);sim.stop();
         const incomingPolicies=resourcePolicySnapshot(sim);
         const incomingExperience=experienceMemorySnapshot(sim);
@@ -165,6 +171,7 @@ export function runJob(job,{onFinal}={}) {
         metrics.policyCycleInheritances+=incomingPolicies.inherited??0;
         metrics.policyMutations+=incomingPolicies.mutations??0;
         cycles.push({elapsed,outgoing,messages:outgoingMessages,resourcePolicies:outgoingPolicies,incomingPolicies,outgoingExperience,incomingExperience,
+          ...(outgoingAccounting?{energyAccounting:outgoingAccounting}:{}),
           carry:structuredClone(controller.lastCarry),recipe:structuredClone(controller.recipe)});
         opening=pantrySnapshot(sim).stored??0;
         // Carry preserves private observation IDs. Cycle removal is NOT counted
@@ -177,6 +184,7 @@ export function runJob(job,{onFinal}={}) {
     assert.equal(experienceBornSeen.size,metrics.experienceCommittedBirths,'Enacted memory birth observation mismatch');
     const outcome={...metrics,...observer.summary(),finalPopulation:sim.organisms.length,finalBonds:sim.bonds.size,
       finalCycle:controller.cycle,finalTick:sim.simulationTicks,initialConfig,finalConfig:structuredClone(sim.config),
+      ...(strictAccounting(sim)?{finalEnergyAccounting:accountingSnapshot(sim)}:{}),
       rows,cycles,initialPolicies,finalExperienceMemory:experienceMemorySnapshot(sim),finalPolicies:resourcePolicySnapshot(sim),finalMessages:messageSnapshot(sim),finalPantry:pantrySnapshot(sim),finalHarvest:{...sim.organismHarvestStats},finalWaste:{...sim.wasteBasketStats},finalReserveAccess:{...sim.reserveAccessStats},
       nurseryPendingAtHorizon:nurseryPending.length,nurseryHandoverPendingAtHorizon:handoverPending.length,
       experienceBirthPendingAtHorizon:experienceBornPending.length,

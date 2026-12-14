@@ -184,7 +184,7 @@ export function prepareFoodPantries(sim) {
  // Snapshot needs: incoming food cannot be relayed repeatedly in one tick.
  for(const member of deliveryOrder(sim,[...members.values()])) {
   const target=operatingTarget(sim,member);
-  let need=Math.max(0,target-member.energy);
+  let need=Math.max(0,target-member.energy+operatingDebt(member));
   for(const donor of [member,...neighbors.get(member.id)]) {
    const efficiency=donor===member?1:sim.config.bond.adaptiveMorphology.flowEfficiency;
    const donorNeed=donor===member?0:Math.max(0,operatingTarget(sim,donor)-donor.energy);
@@ -195,7 +195,7 @@ export function prepareFoodPantries(sim) {
     const withdrawn=Math.min(available,need/efficiency,
       localPantryMode(sim)&&donor!==member?remainingBandwidth(sim,donor):Infinity);if(withdrawn<=0)continue;
     if(localPantryMode(sim)&&donor!==member)spendBandwidth(sim,donor,withdrawn);
-    pouch[color]-=withdrawn;member.energy+=withdrawn*efficiency;need-=withdrawn*efficiency;
+    pouch[color]-=withdrawn;creditEnergy(sim,member,withdrawn*efficiency);need-=withdrawn*efficiency;
     recordSupportExperience(sim,donor,member,withdrawn*efficiency);
     s.memberDelivered+=withdrawn*efficiency;s.transferLoss+=withdrawn*(1-efficiency);
     if(target>2*(member.lastOperatingExpense??0))s.anticipatoryDelivered+=withdrawn*efficiency;
@@ -296,3 +296,4 @@ export function pantrySnapshot(sim) {
   stockedChambers:chambers.filter(chamber=>COLORS.some(color=>chamber.contents[color]>.01)).length,
   grainEnergy:sim.config.organism.foodEnergy/8};
 }
+import {creditEnergy,operatingDebt} from './energy-accounting.js';

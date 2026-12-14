@@ -71,7 +71,10 @@ export function applyLoopCirculation(sim) {
     const donors=members.map((m,i)=>({m,amount:Math.max(0,opening[i]-result.balances[i])}));
     const receivers=members.map((m,i)=>({m,amount:Math.max(0,result.balances[i]-opening[i])}));
     // Apply the entire immutable plan at once. No member can participate again.
-    for(let i=0;i<members.length;i++)members[i].energy=result.balances[i];
+    for(let i=0;i<members.length;i++) {
+      members[i].energy=result.balances[i];
+      settleOperatingDebt(sim,members[i]);
+    }
     for(const donor of donors) {
       const lost=donor.amount*(1-policy.efficiency);
       donor.m.energyLedger.losses.loopCirculation=(donor.m.energyLedger.losses.loopCirculation??0)+lost;
@@ -177,3 +180,4 @@ export function noteUsefulClosure(sim,first,second) {
 }
 
 export function noteClosureMove(sim) { stats(sim).closureGuidedMoves++; }
+import {settleOperatingDebt} from './energy-accounting.js';

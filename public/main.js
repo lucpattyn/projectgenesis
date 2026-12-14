@@ -413,7 +413,7 @@ function syncControls(snapshot) {
       worldConfigHint.textContent = `World ${snapshot.settings.worldNumber} · seed ${snapshot.settings.universeSeed} · ${recipe} · ${discovery} · ${navigation} · ${carryText}`;
       const budget=snapshot.energyBudget;
       if(budget&&(budget.foodUnitsPerOrganism!==2.5||budget.baseMoveCost!==1||budget.partialHarvest))
-        worldConfigHint.textContent+=` · birth budget ${budget.foodUnitsPerOrganism} food-units/member · move base ${budget.baseMoveCost} · retain meals ${budget.partialHarvest?'on':'off'}`;
+        worldConfigHint.textContent+=` · birth budget ${budget.foodUnitsPerOrganism} food-units/member · move base ${budget.baseMoveCost} · retain meals ${budget.partialHarvest?'on':'off'} · accounting ${budget.accountingMode??'legacy'}`;
       const inherited = reincarnation.inheritance;
       if (snapshot.bonding?.adaptiveMorphology?.enabled) worldConfigHint.textContent += ` · adaptive shape · field: ${snapshot.morphologyEnvironment?.source??'initializing'}`;
       if (inherited?.descendants) worldConfigHint.textContent += ` · descendants ${inherited.descendants} (${inherited.mutations} mutations)`;

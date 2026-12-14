@@ -170,6 +170,8 @@ export const BASE_CONFIG = {
     }
   },
   energeticEconomics: {
+    // Legacy remains available for historical research comparisons.
+    accountingMode: 'legacy',
     // Observation only: these intervals never alter organism behavior or world physics.
     intervalTicks: 100,
     maximumIntervals: 40,

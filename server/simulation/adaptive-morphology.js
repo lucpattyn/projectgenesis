@@ -95,7 +95,7 @@ export function prepareAdaptiveMorphology(simulation) {
       : Math.max(simulation.getReproductionEnergyFloor(donor),simulation.config.bond.supportThreshold);
     const request=emergency ? (emergencyTarget-receiver.energy)/policy.flowEfficiency : policy.edgeFlow;
     const amount=Math.min(request,Math.max(0,(donor.energy-receiver.energy)/2),Math.max(0,donor.energy-donorFloor));
-    donor.energy-=amount; receiver.energy+=amount*policy.flowEfficiency;
+    donor.energy-=amount; creditEnergy(simulation,receiver,amount*policy.flowEfficiency);
     if(emergency||simulation.config.bond.experienceMemory.ordinarySupportEnabled)
       recordSupportExperience(simulation,donor,receiver,amount*policy.flowEfficiency,emergency?'support':'ordinary');
     simulation.morphologyStats.shared+=amount*policy.flowEfficiency;
@@ -147,7 +147,7 @@ export function applyMorphologyEnvironment(simulation, member) {
   const harvested=Math.min(policy.maximumFieldHarvest,simulation.morphologyStock[at.row][at.column],Math.max(0,capacity-member.energy));
   simulation.morphologyStock[at.row][at.column]-=harvested;
   debitPatchHarvest(simulation,at.row,at.column,harvested);
-  member.energy+=harvested;
+  creditEnergy(simulation,member,harvested);
   simulation.morphologyStats.fieldIncome+=harvested;
   simulation.energyEconomics.income.environmentField=(simulation.energyEconomics.income.environmentField??0)+harvested;
   const cost=Math.min(member.energy,at.danger*policy.dangerCost);
@@ -181,7 +181,7 @@ export function routeFieldHarvest(simulation,source,harvested) {
     const spent=Math.min(remaining,Math.max(0,source.energy-floor),(simulation.config.bond.supportThreshold-recipient.energy)/policy.flowEfficiency);
     if(spent<=0)break;
     const delivered=spent*policy.flowEfficiency;
-    source.energy-=spent;recipient.energy+=delivered;remaining-=spent;
+    source.energy-=spent;creditEnergy(simulation,recipient,delivered);remaining-=spent;
     simulation.recordEnergyAllocation(source,'fieldMemberSupport',spent);
     simulation.morphologyStats.fieldMemberSupport=(simulation.morphologyStats.fieldMemberSupport??0)+delivered;
     simulation.energyEconomics.losses.fieldSupport=(simulation.energyEconomics.losses.fieldSupport??0)+spent-delivered;
@@ -194,3 +194,4 @@ export function routeFieldHarvest(simulation,source,harvested) {
   if(funding>0)simulation.rewardUsefulBondWork(source,new Set(neighbors),funding,'field-bond-funding');
   simulation.emitCollectivePulse(source,'field-harvest',Math.min(1,harvested/10),{x:source.x,y:source.y});
 }
+import {creditEnergy} from './energy-accounting.js';

@@ -80,8 +80,8 @@ export function harvestPassingOrganisms(simulation) {
     collector.energy -= policy.captureCost;
     let available = delivered, bodyDelivered = 0, bondFunding = 0,storedDelivered=0;
     const feed = target => {
-      const amount = Math.min(available,Math.max(0,target-collector.energy));
-      collector.energy += amount; available -= amount; bodyDelivered += amount;
+      const amount = Math.min(available,Math.max(0,target-collector.energy+operatingDebt(collector)));
+      creditEnergy(simulation,collector,amount); available -= amount; bodyDelivered += amount;
     };
     if(banking){
       // BLUE denotes long-keeping recovered energy, not newly grown blue food.
@@ -114,3 +114,4 @@ export function harvestPassingOrganisms(simulation) {
     });
   }
 }
+import {creditEnergy,operatingDebt} from './energy-accounting.js';

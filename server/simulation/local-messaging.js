@@ -71,7 +71,7 @@ export function processLocalMessaging(sim,network) {
    if(entry.origin===member.id) {
     const amount=Math.min(entry.amount,Math.max(0,operatingTarget(sim,member)-member.energy));
     const useful=Math.min(amount,Math.max(0,route.packet.amount-route.used));
-    member.energy+=useful;stats(sim).memberDelivered+=useful;s.usefulConsumed+=useful;route.used+=useful;
+    creditEnergy(sim,member,useful);stats(sim).memberDelivered+=useful;s.usefulConsumed+=useful;route.used+=useful;
     s.arrived+=entry.amount;s.arrivalCount++;s.latencySum+=tick-entry.created;
     const rest=entry.amount-useful;stock(member)[entry.color]+=rest;s.released+=rest;
     foodMarker(sim,member,member,useful,entry.color,'pantry-release');entry.amount=0;
@@ -180,3 +180,4 @@ export function processLocalMessaging(sim,network) {
   }
  }
 }
+import {creditEnergy} from './energy-accounting.js';
