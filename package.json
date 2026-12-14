@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server/index.js",
     "start:lab": "node --max-old-space-size=1024 --env-file=config/mac-lab.env scripts/start-mac-lab.mjs",
-    "test:lab": "node test/evolution-lab.mjs && npm run test:accounting",
+    "test:lab": "node test/evolution-lab.mjs && node test/lab-validation.mjs && npm run test:accounting",
+    "test:lab:restart": "node test/validated-lab-startup.mjs",
     "start:accounting": "node --env-file=config/demo-stable.env scripts/start-accounting-demo.mjs",
     "test:accounting": "node test/strict-energy-accounting.mjs && node test/strict-accounting-startup.mjs",
     "start:demo": "node --env-file=config/demo-stable.env server/index.js",

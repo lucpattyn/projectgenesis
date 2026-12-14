@@ -2,6 +2,7 @@
 // A cycle changes environmental parameters, never organism code or learned data.
 import { Organism } from "./organism.js";
 import {labRecipe,applyLabGenes} from './evolution-lab.js';
+import {enqueueValidation,validationState} from './lab-validation.js';
 import {inheritResourcePolicy} from './resource-policy.js';
 import {inheritExperienceMemory} from './experience-memory.js';
 
@@ -295,6 +296,7 @@ export class ReincarnationController {
     this.history.push(completed);
     if (this.history.length > this.maximumHistory) this.history.shift();
     this.lastResult = completed;
+    if(this.validatedLab)enqueueValidation(this,this.recipe,simulation.config);
     if(this.autonomousLab) {
       const unique=new Map([...(this.labArchive??[]),completed].map(r=>[r.generation,r]));
       this.labArchive=[...unique.values()].sort((a,b)=>b.selectionScore-a.selectionScore).slice(0,3);
@@ -316,6 +318,7 @@ export class ReincarnationController {
       cycle: this.cycle,
       currentRecipe: this.recipe,
       autonomousLab: Boolean(this.autonomousLab),
+      ...(this.validatedLab?{validation:{...validationState(this),queue:validationState(this).queue.map(({id,round,seeds,candidate,parent})=>({id,round,seeds,candidate:candidate.name,parent:parent.name}))}}:{}),
       evolutionEnabled: this.evolutionEnabled,
       workRewardsEnabled: this.workRewardsEnabled,
       adaptiveShrinkingEnabled: this.adaptiveShrinkingEnabled,

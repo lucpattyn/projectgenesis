@@ -415,6 +415,8 @@ function syncControls(snapshot) {
       if(budget&&(budget.foodUnitsPerOrganism!==2.5||budget.baseMoveCost!==1||budget.partialHarvest))
         worldConfigHint.textContent+=` · birth budget ${budget.foodUnitsPerOrganism} food-units/member · move base ${budget.baseMoveCost} · retain meals ${budget.partialHarvest?'on':'off'} · accounting ${budget.accountingMode??'legacy'}`;
       const inherited = reincarnation.inheritance;
+      const validation=reincarnation.validation;
+      if(validation)worldConfigHint.textContent+=` · recipe parent ${validation.champion.name} · tests queued ${validation.queue.length} · last ${validation.results.at(-1)?.status??'pending'}`;
       if (snapshot.bonding?.adaptiveMorphology?.enabled) worldConfigHint.textContent += ` · adaptive shape · field: ${snapshot.morphologyEnvironment?.source??'initializing'}`;
       if (inherited?.descendants) worldConfigHint.textContent += ` · descendants ${inherited.descendants} (${inherited.mutations} mutations)`;
       const mutation = currentRecipe.mutation;

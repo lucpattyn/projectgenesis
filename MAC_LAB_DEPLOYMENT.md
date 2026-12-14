@@ -1,13 +1,13 @@
 # Genesis: always-on Mac evolutionary laboratory
 
-Branch: `codex/mac-evolution-lab`. Node **24 LTS**; no Python, AI subscription, API keys or npm dependencies required. This is an experimental evolutionary system, not demonstrated general intelligence.
+Branch: `codex/mac-validated-evolution`. Node **24 LTS**; no Python, AI subscription, API keys or npm dependencies required. This is an experimental evolutionary system, not demonstrated general intelligence. This version adds [matched background evaluation](MATCHED_EVOLUTION_VALIDATION.md).
 
 ## Deploy on your Mac mini
 
 Install Git and Node 24 (for example `brew install git node@24`, then put that Node on PATH). Check `node --version` prints `v24…`.
 
 ```sh
-git clone --branch codex/mac-evolution-lab https://github.com/lucpattyn/projectgenesis.git
+git clone --branch codex/mac-validated-evolution https://github.com/lucpattyn/projectgenesis.git
 cd projectgenesis
 npm run test:lab
 npm run start:lab
@@ -44,15 +44,17 @@ To disable future login startup, unload it and remove only `$HOME/Library/Launch
 
 Every 1,000 ticks it records a result, retains surviving connected structures using the existing carry mechanism, changes seed, and starts another environment with fresh organisms alongside survivors. Existing ages, energy limitations, pantry stores, ordinary genome mutation and descendant resource-saving traits remain relevant; no immortal bonds or free reserve bonus is added.
 
-The lab changes **behaviour**, not executable code: local reshape sensitivity and the requested neighbour energy-sharing rate. Successful recipes influence subsequent mutations. A quarter of selections explore independently; three leading recipes remain archived and the recent 24-cycle history is retained. Individual saving policies also mutate and inherit through the existing evolved resource policy. Environment seeds vary but growth budget, food attempts and stride multiplier remain fixed, preventing recipe search from simply choosing a larger energy subsidy. Environmental replenishment/reset founder energy remain explicitly external inputs.
+The lab changes **behaviour**, not executable code: local reshape sensitivity and the requested neighbour energy-sharing rate. Only a matched-test-promoted champion becomes the parent of later recipe mutations; one quarter of mutations explore a wider bounded coefficient range. The live-world top-three archive is retained for observation, not allowed to bypass validation. Individual saving policies also mutate and inherit through the existing evolved resource policy. Environment seeds vary but growth budget, food attempts and stride multiplier remain fixed, preventing recipe search from simply choosing a larger energy subsidy. Environmental replenishment/reset founder energy remain explicitly external inputs.
 
-The existing normalized selection score considers population retention, bond retention, gate work and facets. It is a heuristic, not a proof of optimal energy efficiency. Scores are affected by different seeds and inherited starting populations. This is **exploratory online selection**, not a matched multi-seed benchmark establishing a universal best algorithm. That validation is the next research stage.
+The existing live selection score remains visible but no longer decides recipe promotion in validated mode. Parent and candidate are evaluated for 1,000 ticks in three matched fresh-world seeds, with a possible three-seed retry. Promotion requires bond-time improvement and starvation, cost and useful-work guardrails. These are heuristic tests, not a proof of optimal intelligence or efficiency. Only recipe coefficients are validated; individual saving traits still undergo ordinary ecological selection.
 
 Strict accounting makes same-tick receipts pay outstanding operating costs first and funds facet capital from body surplus. Unpaid costs at death are visible, not silently reported as paid. This repairs two paths; it is not a proof of closed-system thermodynamic conservation for the whole simulator. Prices, food yields and lifespan are not discounted by this deployment.
 
 ## Saved data and recovery
 
-`data/mac-lab/world.checkpoint.json` plus `.previous` preserve world, cycle controller, search RNG, archive, organisms and private traits. Checkpoints are atomic every 100 ticks and on orderly shutdown. Abrupt power loss may lose progress since the last successful save. `cycles.jsonl` records completed cycles and next mutations; it rotates at approximately 5 MB with one previous file. `service-error.log` reports startup/checkpoint errors and rotates at startup above 1 MB. Journals are audit summaries, not deterministic full replays or an unlimited research archive. Back up this directory while the service is stopped.
+`data/mac-lab/validated-world.checkpoint.json` plus `.previous` preserve world, cycle controller, search RNG, champion, pending evaluations, organisms and private traits. Checkpoints are atomic every 100 ticks, after completed evaluations and on orderly shutdown. Interrupted evaluations restart their bounded job rather than pretending it finished. Abrupt power loss may lose progress since the last successful save. `cycles.jsonl` records completed cycles; `evaluations.jsonl` records paired measurements/decisions. Each rotates at approximately 5 MB with one previous file. `service-error.log` reports errors and rotates at startup above 1 MB. Journals are audit summaries, not deterministic full replays or an unlimited research archive. Back up this directory while the service is stopped.
+
+Upgrading from `codex/mac-evolution-lab`: unload the service first and back up `data/mac-lab`. The new preset deliberately uses a **new checkpoint filename** because simulation/evaluator code changed. It starts a fresh validated run and leaves `world.checkpoint.json` untouched; old worlds require the old source, not a forced migration. Switch to the new branch, run the tests and reinstall the LaunchAgent. No old checkpoint is silently relabelled as validated.
 
 The UI's configuration hint identifies strict accounting; cycle recipes/mutations are in `/api/state` → `reincarnation` and completed results in the journal. `energeticEconomics.accounting` exposes paid/unpaid actor expenses and reconciliation error. A zero reconciliation error checks that ledger identity only.
 

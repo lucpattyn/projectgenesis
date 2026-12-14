@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import {gzip} from 'node:zlib';
 import {promisify} from 'node:util';
 import { readFile } from "node:fs/promises";
-import { extname, join, normalize, resolve } from "node:path";
+import { extname, join, normalize, resolve, dirname } from "node:path";
 import {checkpointFingerprint,captureCheckpoint,restoreCheckpoint,checkpointWriter,loadCheckpoint} from './checkpoints.js';
 import {viewerState} from './viewer-state.js';
 import { DEFAULT_CONFIG } from "./simulation/config.js";
@@ -17,6 +17,7 @@ import {validateResourcePolicy} from './simulation/resource-policy.js';
 import {validateExperienceMemory} from './simulation/experience-memory.js';
 import {validateDelivery} from './simulation/pantry-delivery.js';
 import {validateAccounting} from './simulation/energy-accounting.js';
+import {validationRunner} from './lab-validation-runner.mjs';
 import {mkdir,appendFile,stat,rename} from 'node:fs/promises';
 
 const serverSessionId = randomUUID();
@@ -70,13 +71,15 @@ const reincarnation = new ReincarnationController({ cycleTicks: 1000,
   seed: Number(process.env.GENESIS_SEED??(adaptiveEnabled?160104:DEFAULT_CONFIG.universe.initialSeed)), enabled: true,
   adaptiveMorphologyEnabled: adaptiveEnabled });
 reincarnation.autonomousLab=process.env.GENESIS_AUTONOMOUS_LAB==='1';
+reincarnation.validatedLab=reincarnation.autonomousLab&&process.env.GENESIS_LAB_VALIDATION==='1';
 let labJournal=Promise.resolve();
-const journalPath=resolve('data/mac-lab/cycles.jsonl');
+const labDataDir=process.env.GENESIS_CHECKPOINT_PATH?dirname(resolve(process.env.GENESIS_CHECKPOINT_PATH)):resolve('data/mac-lab');
+const journalPath=join(labDataDir,'cycles.jsonl');
 function journalCycle() {
   if(!reincarnation.autonomousLab)return;
   const row={time:new Date().toISOString(),result:reincarnation.lastResult,carry:reincarnation.lastCarry,next:reincarnation.recipe};
   labJournal=labJournal.then(async()=>{
-    await mkdir(resolve('data/mac-lab'),{recursive:true});
+    await mkdir(labDataDir,{recursive:true});
     try {if((await stat(journalPath)).size>5_000_000)await rename(journalPath,journalPath+'.previous');}catch(error){if(error.code!=='ENOENT')throw error;}
     await appendFile(journalPath,JSON.stringify(row)+'\n');
   }).catch(error=>console.error('Cycle journal failed:',error.message));
@@ -118,6 +121,16 @@ validateDelivery(simulation);
 validateResourcePolicy(simulation);
 validateExperienceMemory(simulation);
 validateAccounting(simulation);
+const labValidation=validationRunner(reincarnation,async result=>{
+  console.log(`Lab evaluation ${result.id}: ${result.status}`);
+  labJournal=labJournal.then(async()=>{
+    const path=join(labDataDir,'evaluations.jsonl');
+    await mkdir(labDataDir,{recursive:true});
+    try{if((await stat(path)).size>5_000_000)await rename(path,path+'.previous');}catch(error){if(error.code!=='ENOENT')throw error;}
+    await appendFile(path,JSON.stringify({time:new Date().toISOString(),...result})+'\n');
+  }).catch(console.error);
+  await labJournal;await queueCheckpoint();
+});
 if(reincarnation.autonomousLab) {
   simulation.tickIntervalMs=100; // Ten scheduling opportunities/sec, speed one.
   simulation.setSpeed(1);
@@ -476,6 +489,7 @@ const server = createServer(async (request, response) => {
 let shuttingDown=false;
 async function shutdown() {
   if(shuttingDown)return;shuttingDown=true;simulation.stop();
+  await labValidation.stop();
   const closed=new Promise(resolve=>server.close(resolve));
   server.closeAllConnections();
   try {

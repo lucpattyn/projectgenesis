@@ -1,6 +1,18 @@
 // Behaviour search only: no mutation of energy supply, prices or executable code.
+import {validationState} from './lab-validation.js';
 export const LAB_GENES={reshapeMinimumGain:[0.01,0.3,0.025],edgeFlow:[0.1,2,0.15]};
 export function labRecipe(controller) {
+ if(controller.validatedLab) {
+  const champion=validationState(controller).champion;
+  const keys=Object.keys(LAB_GENES),key=keys[Math.floor(controller.random()*keys.length)];
+  const [lo,hi,step]=LAB_GENES[key],genes={...champion.labGenes},before=genes[key];
+  const explore=controller.random()<.25;
+  genes[key]=Number((explore?lo+controller.random()*(hi-lo):Math.max(lo,Math.min(hi,before+(controller.random()<.5?-step:step)))).toFixed(5));
+  if(genes[key]===before)genes[key]=Number((before===lo?lo+step:Math.max(lo,before-step)).toFixed(5));
+  return {name:`validated-${controller.generation}`,resourceFunded:true,gateDiscovery:true,navigation:true,dormantBonds:true,
+   foodGrowthRate:.36,foodAttempts:6,movementCostMultiplier:.9,labGenes:genes,validationParent:structuredClone(champion),
+   parentRecipe:champion.name,mutation:{parameter:key,before,after:genes[key]}};
+ }
  const history=[...controller.history,...(controller.labArchive??[])].filter(r=>r.recipe?.labGenes);
  const ranked=[...history].sort((a,b)=>b.selectionScore-a.selectionScore);
  const exploratory=!ranked.length||controller.random()<0.25;

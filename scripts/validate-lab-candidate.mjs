@@ -1,0 +1,26 @@
+import {Simulation} from '../server/simulation/simulation.js';
+import {ReincarnationController} from '../server/simulation/reincarnation.js';
+import {MORPHOLOGY_PROFILES} from '../server/simulation/adaptive-morphology.js';
+import {enqueueValidation,validationState} from '../server/simulation/lab-validation.js';
+import {validationRunner} from '../server/lab-validation-runner.mjs';
+import {mkdir,writeFile} from 'node:fs/promises';
+const sim=new Simulation();sim.stop();
+Object.assign(sim.config.bond.adaptiveMorphology,MORPHOLOGY_PROFILES['adaptive-foraging']);
+Object.assign(sim.config.bond.foodPantries,{enabled:true,reliableReservesEnabled:true,adaptiveReuseEnabled:true});
+Object.assign(sim.config.bond.loopCirculation,{enabled:true,closureEnabled:true});
+sim.config.bond.organismHarvest.enabled=true;
+sim.config.bond.resourcePolicy.mode='evolved';sim.config.energeticEconomics.accountingMode='strict';
+const c=new ReincarnationController({seed:160104,adaptiveMorphologyEnabled:true});c.autonomousLab=true;c.validatedLab=true;
+const recipe=c.chooseRecipe();c.applyRecipe(sim,recipe);sim.stop();enqueueValidation(c,recipe,sim.config);
+let finish;const completed=new Promise(resolve=>{finish=resolve;});
+const runner=validationRunner(c,async result=>{
+ console.log(JSON.stringify(result));
+ await mkdir('data/lab-validation-test',{recursive:true});await writeFile('data/lab-validation-test/result.json',JSON.stringify(result,null,2));
+ finish(result);
+});
+const keepAlive=setInterval(()=>{},1000);
+const result=await completed;clearInterval(keepAlive);await runner.stop();
+if(result.status==='error')throw Error(result.error);
+if(result.pairs.length!==3)throw Error('Expected three matched seeds');
+console.log(`Full background validation completed: ${result.status}; queue=${validationState(c).queue.length}`);
+process.exit(0);
