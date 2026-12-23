@@ -22,7 +22,7 @@ export async function checkpointFingerprint() {
   for(const name of names){digest.update(name);digest.update((await readFile(join(directory,name),'utf8')).replaceAll('\r\n','\n'));}
   digest.update((await readFile(new URL('./checkpoints.js',import.meta.url),'utf8')).replaceAll('\r\n','\n'));
   digest.update((await readFile(new URL('./index.js',import.meta.url),'utf8')).replaceAll('\r\n','\n'));
-  for(const name of ['lab-validation-runner.mjs','experiments/lab-evaluator.mjs','experiments/lab-evaluator-worker.mjs'])
+  for(const name of ['lab-validation-runner.mjs','experiments/lab-evaluator.mjs','experiments/lab-evaluator-worker.mjs','daily-review.mjs'])
     digest.update((await readFile(new URL(name,import.meta.url),'utf8')).replaceAll('\r\n','\n'));
   return digest.digest('hex');
 }

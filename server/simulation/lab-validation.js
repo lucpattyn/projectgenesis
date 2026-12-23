@@ -6,7 +6,7 @@ export function enqueueValidation(c,recipe,config) {
  const s=validationState(c);
  if(s.queue.length>=4){s.skipped++;return;}
  const id=s.nextId++;
- s.queue.push({id,candidate:structuredClone(recipe),parent:structuredClone(recipe.validationParent??s.champion),
+ s.queue.push({id,habitat:recipe.habitat??null,candidate:structuredClone(recipe),parent:structuredClone(recipe.validationParent??s.champion),
   config:structuredClone(config),round:1,seeds:[0,1,2].map(i=>(904001+id*7919+i*101)>>>0),ticks:1000});
 }
 export function judgePairs(pairs) {
@@ -24,12 +24,13 @@ export function judgePairs(pairs) {
 export function acceptValidation(c,job,pairs) {
  const s=validationState(c),all=[...(job.previousPairs??[]),...pairs],decision=judgePairs(all);
  s.queue=s.queue.filter(j=>j.id!==job.id);
- const stale=JSON.stringify(s.champion.labGenes)!==JSON.stringify(job.parent.labGenes);
+ const slot=job.habitat?s.habitats[job.habitat]:s;
+ const stale=JSON.stringify(slot.champion.labGenes)!==JSON.stringify(job.parent.labGenes);
  if(stale&&decision.status==='promoted')decision.status='stale-parent';
- if(decision.status==='promoted')s.champion={name:job.candidate.name,labGenes:{...job.candidate.labGenes},validationId:job.id};
+ if(decision.status==='promoted')slot.champion={name:job.candidate.name,labGenes:{...job.candidate.labGenes},validationId:job.id};
  if(decision.status==='uncertain'&&job.round===1&&s.queue.length<4)
   s.queue.push({...job,round:2,previousPairs:all,seeds:job.seeds.map(seed=>(seed+104729)>>>0)});
- s.results.push({id:job.id,round:job.round,candidate:job.candidate,parent:job.parent,...decision,pairs:all});
+ s.results.push({id:job.id,habitat:job.habitat,round:job.round,candidate:job.candidate,parent:job.parent,...decision,pairs:all});
  if(s.results.length>24)s.results.shift();
  return s.results.at(-1);
 }

@@ -416,7 +416,8 @@ function syncControls(snapshot) {
         worldConfigHint.textContent+=` · birth budget ${budget.foodUnitsPerOrganism} food-units/member · move base ${budget.baseMoveCost} · retain meals ${budget.partialHarvest?'on':'off'} · accounting ${budget.accountingMode??'legacy'}`;
       const inherited = reincarnation.inheritance;
       const validation=reincarnation.validation;
-      if(validation)worldConfigHint.textContent+=` · recipe parent ${validation.champion.name} · tests queued ${validation.queue.length} · last ${validation.results.at(-1)?.status??'pending'}`;
+      if(validation)worldConfigHint.textContent+=` · recipe parent ${(validation.habitats?.[currentRecipe.habitat]?.champion??validation.champion).name} · tests queued ${validation.queue.length} · last ${validation.results.at(-1)?.status??'pending'}`;
+      if(currentRecipe.ecosystem)worldConfigHint.textContent+=` · habitat ${currentRecipe.habitat} · new-edge degree cap ${currentRecipe.labGenes.maximumDegree} · edge flow ${currentRecipe.labGenes.edgeFlow} · pantry ${currentRecipe.labGenes.transferPerTick} · learning ${currentRecipe.labGenes.learningEnabled?'on':'control-off'} · field routing ${currentRecipe.labGenes.fieldHarvestRoutingEnabled?'on':'off'} · ${currentRecipe.mutations.length} trait changes · daily ${currentRecipe.dailyProposalId??'none'}`;
       if (snapshot.bonding?.adaptiveMorphology?.enabled) worldConfigHint.textContent += ` · adaptive shape · field: ${snapshot.morphologyEnvironment?.source??'initializing'}`;
       if (inherited?.descendants) worldConfigHint.textContent += ` · descendants ${inherited.descendants} (${inherited.mutations} mutations)`;
       const mutation = currentRecipe.mutation;

@@ -1353,8 +1353,8 @@ export class Simulation {
   }
 
   recordEnergyAllocation(organism, category, amount) {
-    organism.energyLedger.allocations[category] += amount;
-    this.energyEconomics.allocations[category] += amount;
+    organism.energyLedger.allocations[category] = (organism.energyLedger.allocations[category]??0)+amount;
+    this.energyEconomics.allocations[category] = (this.energyEconomics.allocations[category]??0)+amount;
   }
 
   captureStructuralOverflow(organism, result) {

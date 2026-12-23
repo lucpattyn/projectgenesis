@@ -3,6 +3,7 @@
 import { Organism } from "./organism.js";
 import {labRecipe,applyLabGenes} from './evolution-lab.js';
 import {enqueueValidation,validationState} from './lab-validation.js';
+import {applyHabitat} from './ecosystem-lab.js';
 import {inheritResourcePolicy} from './resource-policy.js';
 import {inheritExperienceMemory} from './experience-memory.js';
 
@@ -200,6 +201,7 @@ export class ReincarnationController {
   }
 
   applyRecipe(simulation, recipe, carried = null) {
+    applyHabitat(simulation,recipe);
     applyLabGenes(simulation,recipe);
     simulation.config.bond.resourceFundedSurvival.enabled = Boolean(recipe.resourceFunded);
     simulation.config.bond.usefulWorkReward.enabled = this.workRewardsEnabled;
@@ -218,6 +220,7 @@ export class ReincarnationController {
     simulation.config.guidedStructuralIntelligence.supportedDevelopment.unconditionalSupportEnabled = false;
     this.recipe = { ...recipe };
     simulation.setSeed(this.seed + this.generation * 9973 + this.cycle * 101);
+    applyHabitat(simulation,recipe,true);
     this.inheritance = { descendants: 0, mutations: 0 };
     if (this.evolutionEnabled && carried?.members.length) {
       // Replace half of the declared fresh population with descendants. Their
@@ -263,6 +266,14 @@ export class ReincarnationController {
       + Math.min(1, simulation.getFacets().length / Math.max(1, stats.population))).toFixed(4));
     return {
       selectionScore,
+      ...(this.ecosystemLab?{energyEvidence:{
+        paid:Object.values(simulation.energyEconomics.expenses).reduce((a,b)=>a+b,0),
+        income:Object.values(simulation.energyEconomics.income).reduce((a,b)=>a+b,0),
+        losses:Object.values(simulation.energyEconomics.losses).reduce((a,b)=>a+b,0),
+        pantryFed:simulation.pantryStats?.memberDelivered??0,pantryBondFuel:simulation.pantryStats?.bondDelivered??0,
+        spoilage:simulation.pantryStats?.spoiled??0,fieldMemberSupport:simulation.morphologyStats?.fieldMemberSupport??0,
+        deathReasons:{...simulation.energyEconomics.deaths},
+        largestComponent:Math.max(0,...simulation.getBondGroups().map(group=>group.length))}}:{}),
       tick: stats.tick,
       population: stats.population,
       births: stats.births,
@@ -304,7 +315,9 @@ export class ReincarnationController {
     this.generation += 1;
     this.cycle += 1;
     const next = this.chooseRecipe();
-    this.nextReason = next.mutation ? `Testing ${next.mutation.parameter} mutation from ${next.parentRecipe}` : "sampling initial environmental recipes";
+    this.nextReason = next.ecosystem
+      ? `${next.dailyProposalId?`Daily proposal ${next.dailyProposalId}: `:''}testing ${next.mutations.length} traits in ${next.habitat} against its habitat parent`
+      : next.mutation ? `Testing ${next.mutation.parameter} mutation from ${next.parentRecipe}` : "sampling initial environmental recipes";
     this.applyRecipe(simulation, next, carried);
     return true;
   }
@@ -318,6 +331,7 @@ export class ReincarnationController {
       cycle: this.cycle,
       currentRecipe: this.recipe,
       autonomousLab: Boolean(this.autonomousLab),
+      ...(this.ecosystemLab?{ecosystemLab:true,dailyReviewStatus:this.dailyReviewStatus??'awaiting daily review',pendingDailyProposal:this.pendingDailyProposal??null,lastDailyProposal:this.lastDailyProposal??null}:{}),
       ...(this.validatedLab?{validation:{...validationState(this),queue:validationState(this).queue.map(({id,round,seeds,candidate,parent})=>({id,round,seeds,candidate:candidate.name,parent:parent.name}))}}:{}),
       evolutionEnabled: this.evolutionEnabled,
       workRewardsEnabled: this.workRewardsEnabled,

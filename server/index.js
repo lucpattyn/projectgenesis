@@ -18,6 +18,7 @@ import {validateExperienceMemory} from './simulation/experience-memory.js';
 import {validateDelivery} from './simulation/pantry-delivery.js';
 import {validateAccounting} from './simulation/energy-accounting.js';
 import {validationRunner} from './lab-validation-runner.mjs';
+import {validateProposal} from './simulation/ecosystem-lab.js';
 import {mkdir,appendFile,stat,rename} from 'node:fs/promises';
 
 const serverSessionId = randomUUID();
@@ -72,6 +73,7 @@ const reincarnation = new ReincarnationController({ cycleTicks: 1000,
   adaptiveMorphologyEnabled: adaptiveEnabled });
 reincarnation.autonomousLab=process.env.GENESIS_AUTONOMOUS_LAB==='1';
 reincarnation.validatedLab=reincarnation.autonomousLab&&process.env.GENESIS_LAB_VALIDATION==='1';
+reincarnation.ecosystemLab=reincarnation.validatedLab&&process.env.GENESIS_ECOSYSTEM_LAB==='1';
 let labJournal=Promise.resolve();
 const labDataDir=process.env.GENESIS_CHECKPOINT_PATH?dirname(resolve(process.env.GENESIS_CHECKPOINT_PATH)):resolve('data/mac-lab');
 const journalPath=join(labDataDir,'cycles.jsonl');
@@ -121,6 +123,18 @@ validateDelivery(simulation);
 validateResourcePolicy(simulation);
 validateExperienceMemory(simulation);
 validateAccounting(simulation);
+let dailyReading=false;
+const dailyPoll=setInterval(async()=>{
+ if(!reincarnation.ecosystemLab||dailyReading)return;dailyReading=true;
+ try {
+  const path=join(labDataDir,'daily-proposal.json');if((await stat(path)).size>16000)throw Error('Daily proposal too large');
+  const proposal=validateProposal(JSON.parse(await readFile(path,'utf8')));
+  if(proposal.id!==reincarnation.lastDailyProposal?.id&&proposal.id!==reincarnation.pendingDailyProposal?.id) {
+   reincarnation.pendingDailyProposal=proposal;reincarnation.dailyReviewStatus='queued for next cycle';await queueCheckpoint();
+  }
+ }catch(error){if(error.code!=='ENOENT')reincarnation.dailyReviewStatus=error.message;}
+ finally{dailyReading=false;}
+},10000);dailyPoll.unref();
 const labValidation=validationRunner(reincarnation,async result=>{
   console.log(`Lab evaluation ${result.id}: ${result.status}`);
   labJournal=labJournal.then(async()=>{
@@ -489,6 +503,7 @@ const server = createServer(async (request, response) => {
 let shuttingDown=false;
 async function shutdown() {
   if(shuttingDown)return;shuttingDown=true;simulation.stop();
+  clearInterval(dailyPoll);
   await labValidation.stop();
   const closed=new Promise(resolve=>server.close(resolve));
   server.closeAllConnections();
